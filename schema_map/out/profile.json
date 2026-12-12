@@ -1,0 +1,1170 @@
+{
+ "ab_tests": {
+  "db": "ab_tests.sqlite",
+  "rows": 210,
+  "columns": {
+   "comparison_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 98,
+    "patterns": [
+     [
+      "ab-test_#",
+      210
+     ]
+    ],
+    "samples": [
+     "ab-test_01",
+     "ab-test_107"
+    ]
+   },
+   "arm_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2,
+    "patterns": [
+     [
+      "arm_#",
+      210
+     ]
+    ],
+    "samples": [
+     "arm_01",
+     "arm_02"
+    ]
+   },
+   "delivery_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 210,
+    "patterns": [
+     [
+      "delivery_#",
+      210
+     ]
+    ],
+    "samples": [
+     "delivery_01",
+     "delivery_02"
+    ]
+   },
+   "assignment_method": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 195,
+    "patterns": [
+     [
+      "text",
+      210
+     ]
+    ],
+    "samples": [
+     "Arm A drew its control group at random f…",
+     "Arm B received a randomized share of “ne…"
+    ]
+   },
+   "changed_element": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 126,
+    "patterns": [
+     [
+      "text",
+      210
+     ]
+    ],
+    "samples": [
+     "This is the Starbucks control in Boston.…",
+     "This is the Starbucks treatment in Bosto…"
+    ]
+   },
+   "held_fixed": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 118,
+    "patterns": [
+     [
+      "text",
+      210
+     ]
+    ],
+    "samples": [
+     "Both arms shared copy, CTA label, offer,…",
+     "Both arms shared copy, CTA label, offer,…"
+    ]
+   },
+   "reported_on": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 66,
+    "patterns": [
+     [
+      "#-#-#",
+      210
+     ]
+    ],
+    "samples": [
+     "2026-06-03",
+     "2026-07-12"
+    ]
+   }
+  }
+ },
+ "ad_limits": {
+  "db": "ad_limits.sqlite",
+  "rows": 792,
+  "columns": {
+   "limit_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 792,
+    "patterns": [
+     [
+      "ad-limit_#",
+      792
+     ]
+    ],
+    "samples": [
+     "ad-limit_01",
+     "ad-limit_02"
+    ]
+   },
+   "scope_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 324,
+    "patterns": [
+     [
+      "scope_#",
+      792
+     ]
+    ],
+    "samples": [
+     "scope_110",
+     "scope_114"
+    ]
+   },
+   "ad_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 94,
+    "patterns": [
+     [
+      "ad_#",
+      792
+     ]
+    ],
+    "samples": [
+     "ad_12",
+     "ad_71"
+    ]
+   },
+   "max_spend_usd": {
+    "type": "REAL",
+    "nulls": 0,
+    "distinct": 76,
+    "patterns": [
+     [
+      "float",
+      792
+     ]
+    ],
+    "samples": [
+     "55.0",
+     "0.0"
+    ]
+   },
+   "remaining_capacity": {
+    "type": "INTEGER",
+    "nulls": 774,
+    "distinct": 2,
+    "patterns": [
+     [
+      "int",
+      18
+     ]
+    ],
+    "samples": [
+     "12",
+     "0"
+    ]
+   },
+   "effective_on": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 155,
+    "patterns": [
+     [
+      "#-#-#",
+      792
+     ]
+    ],
+    "samples": [
+     "2026-06-05",
+     "2026-05-10"
+    ]
+   },
+   "reported_on": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 141,
+    "patterns": [
+     [
+      "#-#-#",
+      792
+     ]
+    ],
+    "samples": [
+     "2026-06-05",
+     "2026-05-10"
+    ]
+   },
+   "reason": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 263,
+    "patterns": [
+     [
+      "text",
+      792
+     ]
+    ],
+    "samples": [
+     "Boston operations cleared up to $55 of a…",
+     "The creative names the other market's pa…"
+    ]
+   }
+  }
+ },
+ "ads": {
+  "db": "ads.sqlite",
+  "rows": 221,
+  "columns": {
+   "ad_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 221,
+    "patterns": [
+     [
+      "ad_#",
+      221
+     ]
+    ],
+    "samples": [
+     "ad_01",
+     "ad_02"
+    ]
+   },
+   "campaign_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 30,
+    "patterns": [
+     [
+      "campaign_#",
+      221
+     ]
+    ],
+    "samples": [
+     "campaign_01",
+     "campaign_02"
+    ]
+   },
+   "ad_copy": {
+    "type": "TEXT",
+    "nulls": 3,
+    "distinct": 168,
+    "patterns": [
+     [
+      "text",
+      218
+     ]
+    ],
+    "samples": [
+     "Bring four eligible phones and see wheth…",
+     "Discover the Calico Critters Red Roof Co…"
+    ]
+   },
+   "cta": {
+    "type": "TEXT",
+    "nulls": 18,
+    "distinct": 19,
+    "patterns": [
+     [
+      "text",
+      187
+     ],
+     [
+      "Download",
+      16
+     ]
+    ],
+    "samples": [
+     "Shop Now",
+     "Shop now"
+    ]
+   },
+   "media_path": {
+    "type": "TEXT",
+    "nulls": 8,
+    "distinct": 80,
+    "patterns": [
+     [
+      "text",
+      213
+     ]
+    ],
+    "samples": [
+     "media/att/bring-your-phone-still-1448495…",
+     "media/barnes-and-noble/calico-critters-c…"
+    ]
+   },
+   "ad_source": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2,
+    "patterns": [
+     [
+      "campaign",
+      207
+     ],
+     [
+      "peer",
+      14
+     ]
+    ],
+    "samples": [
+     "campaign",
+     "peer"
+    ]
+   },
+   "brand": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 40,
+    "patterns": [
+     [
+      "text",
+      18
+     ],
+     [
+      "Flipkart",
+      11
+     ],
+     [
+      "IKEA",
+      9
+     ]
+    ],
+    "samples": [
+     "AT&T",
+     "Barnes & Noble"
+    ]
+   }
+  }
+ },
+ "case_scopes": {
+  "db": "case_scopes.sqlite",
+  "rows": 1239,
+  "columns": {
+   "scope_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 1239,
+    "patterns": [
+     [
+      "scope_#",
+      1239
+     ]
+    ],
+    "samples": [
+     "scope_01",
+     "scope_02"
+    ]
+   },
+   "case_id": {
+    "type": "TEXT",
+    "nulls": 45,
+    "distinct": 537,
+    "patterns": [
+     [
+      "case_#",
+      1194
+     ]
+    ],
+    "samples": [
+     "case_10",
+     "case_06"
+    ]
+   },
+   "country": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 20,
+    "patterns": [
+     [
+      "US",
+      897
+     ],
+     [
+      "IN",
+      137
+     ],
+     [
+      "GB",
+      120
+     ]
+    ],
+    "samples": [
+     "KR",
+     "US"
+    ]
+   },
+   "region": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 63,
+    "patterns": [
+     [
+      "text",
+      543
+     ],
+     [
+      "Northeast",
+      155
+     ],
+     [
+      "California",
+      87
+     ]
+    ],
+    "samples": [
+     "Seoul",
+     "United States"
+    ]
+   },
+   "audience": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 225,
+    "patterns": [
+     [
+      "text",
+      1239
+     ]
+    ],
+    "samples": [
+     "working professionals considering a fold…",
+     "platform engineering leads"
+    ]
+   },
+   "platform": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 6,
+    "patterns": [
+     [
+      "Facebook",
+      683
+     ],
+     [
+      "Instagram",
+      275
+     ],
+     [
+      "LinkedIn",
+      110
+     ]
+    ],
+    "samples": [
+     "Facebook",
+     "Instagram"
+    ]
+   },
+   "channel": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 16,
+    "patterns": [
+     [
+      "facebook_feed",
+      668
+     ],
+     [
+      "instagram_feed",
+      213
+     ],
+     [
+      "linkedin_feed",
+      110
+     ]
+    ],
+    "samples": [
+     "facebook_feed",
+     "instagram_reels"
+    ]
+   },
+   "device": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 3,
+    "patterns": [
+     [
+      "mobile",
+      943
+     ],
+     [
+      "desktop",
+      254
+     ],
+     [
+      "tablet",
+      42
+     ]
+    ],
+    "samples": [
+     "mobile",
+     "desktop"
+    ]
+   },
+   "os": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 8,
+    "patterns": [
+     [
+      "iOS",
+      551
+     ],
+     [
+      "Android",
+      412
+     ],
+     [
+      "web",
+      182
+     ]
+    ],
+    "samples": [
+     "iOS",
+     "web"
+    ]
+   },
+   "language": {
+    "type": "TEXT",
+    "nulls": 2,
+    "distinct": 24,
+    "patterns": [
+     [
+      "en-US",
+      909
+     ],
+     [
+      "en-IN",
+      128
+     ],
+     [
+      "en-GB",
+      114
+     ]
+    ],
+    "samples": [
+     "ko-KR",
+     "en-US"
+    ]
+   },
+   "age_band": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 20,
+    "patterns": [
+     [
+      "#-#",
+      620
+     ],
+     [
+      "#+",
+      585
+     ],
+     [
+      "#–#",
+      34
+     ]
+    ],
+    "samples": [
+     "25–44",
+     "18+"
+    ]
+   },
+   "eligible": {
+    "type": "INTEGER",
+    "nulls": 45,
+    "distinct": 2,
+    "patterns": [
+     [
+      "int",
+      1194
+     ]
+    ],
+    "samples": [
+     "0",
+     "1"
+    ]
+   },
+   "max_spend_usd": {
+    "type": "REAL",
+    "nulls": 593,
+    "distinct": 58,
+    "patterns": [
+     [
+      "float",
+      646
+     ]
+    ],
+    "samples": [
+     "74.0",
+     "86.0"
+    ]
+   }
+  }
+ },
+ "delivery_report": {
+  "db": "delivery_report.sqlite",
+  "rows": 2155,
+  "columns": {
+   "delivery_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2155,
+    "patterns": [
+     [
+      "delivery_#",
+      2155
+     ]
+    ],
+    "samples": [
+     "delivery_01",
+     "delivery_02"
+    ]
+   },
+   "scope_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 1236,
+    "patterns": [
+     [
+      "scope_#",
+      2155
+     ]
+    ],
+    "samples": [
+     "scope_110",
+     "scope_29"
+    ]
+   },
+   "delivery_date": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 344,
+    "patterns": [
+     [
+      "#-#-#",
+      2155
+     ]
+    ],
+    "samples": [
+     "2026-05-26",
+     "2026-05-27"
+    ]
+   },
+   "impressions": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 1976,
+    "patterns": [
+     [
+      "int",
+      2155
+     ]
+    ],
+    "samples": [
+     "6400",
+     "7550"
+    ]
+   },
+   "clicks": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 1360,
+    "patterns": [
+     [
+      "int",
+      2155
+     ]
+    ],
+    "samples": [
+     "168",
+     "132"
+    ]
+   },
+   "interactions": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 1449,
+    "patterns": [
+     [
+      "int",
+      2155
+     ]
+    ],
+    "samples": [
+     "245",
+     "164"
+    ]
+   },
+   "video_starts": {
+    "type": "INTEGER",
+    "nulls": 1252,
+    "distinct": 758,
+    "patterns": [
+     [
+      "int",
+      903
+     ]
+    ],
+    "samples": [
+     "1040",
+     "1180"
+    ]
+   },
+   "spend_usd": {
+    "type": "REAL",
+    "nulls": 0,
+    "distinct": 962,
+    "patterns": [
+     [
+      "float",
+      2155
+     ]
+    ],
+    "samples": [
+     "72.0",
+     "90.0"
+    ]
+   },
+   "ad_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 221,
+    "patterns": [
+     [
+      "ad_#",
+      2155
+     ]
+    ],
+    "samples": [
+     "ad_13",
+     "ad_12"
+    ]
+   }
+  }
+ },
+ "outcome_reports": {
+  "db": "outcome_reports.sqlite",
+  "rows": 4571,
+  "columns": {
+   "report_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 4571,
+    "patterns": [
+     [
+      "outcome-report_#",
+      4571
+     ]
+    ],
+    "samples": [
+     "outcome-report_01",
+     "outcome-report_02"
+    ]
+   },
+   "delivery_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2155,
+    "patterns": [
+     [
+      "delivery_#",
+      4571
+     ]
+    ],
+    "samples": [
+     "delivery_01",
+     "delivery_02"
+    ]
+   },
+   "event": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 82,
+    "patterns": [
+     [
+      "text",
+      810
+     ],
+     [
+      "guide_form_submitted",
+      125
+     ],
+     [
+      "first_fulfilled_attributed_app_order",
+      89
+     ]
+    ],
+    "samples": [
+     "attributed_new_install",
+     "first_fulfilled_attributed_app_order"
+    ]
+   },
+   "stage": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2,
+    "patterns": [
+     [
+      "funnel",
+      2289
+     ],
+     [
+      "outcome",
+      2282
+     ]
+    ],
+    "samples": [
+     "funnel",
+     "outcome"
+    ]
+   },
+   "count": {
+    "type": "INTEGER",
+    "nulls": 62,
+    "distinct": 861,
+    "patterns": [
+     [
+      "int",
+      4509
+     ]
+    ],
+    "samples": [
+     "25",
+     "12"
+    ]
+   },
+   "reported_on": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 492,
+    "patterns": [
+     [
+      "#-#-#",
+      4571
+     ]
+    ],
+    "samples": [
+     "2026-05-29",
+     "2026-05-30"
+    ]
+   },
+   "settles_on": {
+    "type": "TEXT",
+    "nulls": 4509,
+    "distinct": 57,
+    "patterns": [
+     [
+      "#-#-#",
+      62
+     ]
+    ],
+    "samples": [
+     "2026-03-23",
+     "2026-08-18"
+    ]
+   },
+   "measurement_definition": {
+    "type": "TEXT",
+    "nulls": 4049,
+    "distinct": 166,
+    "patterns": [
+     [
+      "text",
+      522
+     ]
+    ],
+    "samples": [
+     "Tracked starts of the next step in the p…",
+     "One paid Garmin unit fulfilled before th…"
+    ]
+   }
+  }
+ },
+ "secondary_reports": {
+  "db": "secondary_reports.sqlite",
+  "rows": 2193,
+  "columns": {
+   "report_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2193,
+    "patterns": [
+     [
+      "secondary-report_#",
+      2193
+     ]
+    ],
+    "samples": [
+     "secondary-report_01",
+     "secondary-report_02"
+    ]
+   },
+   "delivery_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 2096,
+    "patterns": [
+     [
+      "delivery_#",
+      2193
+     ]
+    ],
+    "samples": [
+     "delivery_01",
+     "delivery_02"
+    ]
+   },
+   "metric": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 61,
+    "patterns": [
+     [
+      "seven_day_uninstall_rate",
+      145
+     ],
+     [
+      "failed_guide_delivery_rate",
+      96
+     ],
+     [
+      "late_gift_fulfillment_rate",
+      83
+     ]
+    ],
+    "samples": [
+     "seven_day_uninstall_rate",
+     "kit_request_rejection_rate"
+    ]
+   },
+   "numerator": {
+    "type": "INTEGER",
+    "nulls": 77,
+    "distinct": 117,
+    "patterns": [
+     [
+      "int",
+      2116
+     ]
+    ],
+    "samples": [
+     "3",
+     "1"
+    ]
+   },
+   "denominator": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 617,
+    "patterns": [
+     [
+      "int",
+      2193
+     ]
+    ],
+    "samples": [
+     "25",
+     "30"
+    ]
+   },
+   "window_days": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 7,
+    "patterns": [
+     [
+      "int",
+      2193
+     ]
+    ],
+    "samples": [
+     "7",
+     "3"
+    ]
+   },
+   "reported_on": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 431,
+    "patterns": [
+     [
+      "#-#-#",
+      2193
+     ]
+    ],
+    "samples": [
+     "2026-06-03",
+     "2026-06-04"
+    ]
+   },
+   "settles_on": {
+    "type": "TEXT",
+    "nulls": 2116,
+    "distinct": 39,
+    "patterns": [
+     [
+      "#-#-#",
+      77
+     ]
+    ],
+    "samples": [
+     "2026-06-08",
+     "2026-01-18"
+    ]
+   }
+  }
+ },
+ "video_segment_metrics": {
+  "db": "video_segment_metrics.sqlite",
+  "rows": 594,
+  "columns": {
+   "segment_report_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 594,
+    "patterns": [
+     [
+      "video-segment_#",
+      594
+     ]
+    ],
+    "samples": [
+     "video-segment_01",
+     "video-segment_02"
+    ]
+   },
+   "delivery_id": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 270,
+    "patterns": [
+     [
+      "delivery_#",
+      594
+     ]
+    ],
+    "samples": [
+     "delivery_03",
+     "delivery_45"
+    ]
+   },
+   "segment_start_ms": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 79,
+    "patterns": [
+     [
+      "int",
+      594
+     ]
+    ],
+    "samples": [
+     "0",
+     "3000"
+    ]
+   },
+   "segment_end_ms": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 110,
+    "patterns": [
+     [
+      "int",
+      594
+     ]
+    ],
+    "samples": [
+     "3000",
+     "4000"
+    ]
+   },
+   "playbacks_at_start": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 433,
+    "patterns": [
+     [
+      "int",
+      594
+     ]
+    ],
+    "samples": [
+     "1180",
+     "690"
+    ]
+   },
+   "playbacks_at_end": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 411,
+    "patterns": [
+     [
+      "int",
+      594
+     ]
+    ],
+    "samples": [
+     "690",
+     "580"
+    ]
+   },
+   "cta_clicks": {
+    "type": "INTEGER",
+    "nulls": 0,
+    "distinct": 86,
+    "patterns": [
+     [
+      "int",
+      594
+     ]
+    ],
+    "samples": [
+     "14",
+     "36"
+    ]
+   },
+   "reported_on": {
+    "type": "TEXT",
+    "nulls": 0,
+    "distinct": 60,
+    "patterns": [
+     [
+      "#-#-#",
+      594
+     ]
+    ],
+    "samples": [
+     "2026-05-28",
+     "2026-05-17"
+    ]
+   }
+  }
+ }
+}

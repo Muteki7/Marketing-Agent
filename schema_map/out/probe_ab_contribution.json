@@ -1,0 +1,103 @@
+{
+ "abtest_number_equals_case_number": {
+  "true": 98
+ },
+ "abtest_number_mismatches": [],
+ "cross_scope": [
+  {
+   "cmp": "ab-test_219",
+   "arms": [
+    [
+     "arm_01",
+     "scope_137",
+     1,
+     "iPhone users browsing pickup at nea"
+    ],
+    [
+     "arm_02",
+     "scope_137",
+     1,
+     "iPhone users browsing pickup at nea"
+    ],
+    [
+     "arm_02",
+     "scope_139",
+     0,
+     "Open prospecting outside the assign"
+    ]
+   ]
+  },
+  {
+   "cmp": "ab-test_596",
+   "arms": [
+    [
+     "arm_01",
+     "scope_162",
+     1,
+     "People switching to Fold8 who want "
+    ],
+    [
+     "arm_02",
+     "scope_162",
+     1,
+     "People switching to Fold8 who want "
+    ],
+    [
+     "arm_02",
+     "scope_164",
+     0,
+     "Open prospecting outside the assign"
+    ]
+   ]
+  },
+  {
+   "cmp": "ab-test_52",
+   "arms": [
+    [
+     "arm_01",
+     "scope_191",
+     1,
+     "Shoppers living near a participatin"
+    ],
+    [
+     "arm_02",
+     "scope_191",
+     1,
+     "Shoppers living near a participatin"
+    ],
+    [
+     "arm_02",
+     "scope_193",
+     0,
+     "Open prospecting outside the assign"
+    ]
+   ]
+  },
+  {
+   "cmp": "ab-test_541",
+   "arms": [
+    [
+     "arm_01",
+     "scope_250",
+     1,
+     "Developers working through their fi"
+    ],
+    [
+     "arm_02",
+     "scope_250",
+     1,
+     "Developers working through their fi"
+    ],
+    [
+     "arm_02",
+     "scope_252",
+     0,
+     "Open prospecting outside the assign"
+    ]
+   ]
+  }
+ ],
+ "contribution_hits": {
+  "ad_limits.reason": 36
+ }
+}

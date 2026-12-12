@@ -1,0 +1,35 @@
+# Kept out of version control as the challenge docs require:
+#   AGENTS.md:     "Keep the log, staged traces, and generated submission files out of version control."
+#   SUBMISSION.md: "Prepare these three files at the repository root and keep them out of version control."
+# Paths start with "/" so they match only at the repository root.
+
+# Development transcript (AGENTS.md)
+/log.txt
+
+# Staged coding-agent traces (AGENTS.md, agent_trace_instructions.md)
+/agent-trace/
+/agent-trace.zip
+
+# Generated submission files (SUBMISSION.md).
+# dataset/output.csv is the supplied header template and stays tracked.
+/code.zip
+/output.csv
+/chat_transcript.zip
+/submission-stage/
+
+# SUBMISSION.md also excludes these from code.zip; keep them out of git too.
+# Credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Installed dependencies and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+# Editor files
+.vscode/
+.idea/

@@ -1,0 +1,448 @@
+{
+ "missing_value_cases": [
+  {
+   "case": "case_36",
+   "set": "scored",
+   "incentive": "",
+   "question_money": [
+    "$125 block for Target",
+    "$22 per qualifying unit for ad_09 and $25 f"
+   ],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 320 of the total."
+   ],
+   "events": [
+    "featured_units_ordered",
+    "net_fulfilled_featured_apple_unit"
+   ]
+  },
+  {
+   "case": "case_44",
+   "set": "scored",
+   "incentive": "",
+   "question_money": [
+    "$125 block for Barnes & Noble",
+    "$22 per qualifying unit for ad_50 and $25 f"
+   ],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 220 of the total."
+   ],
+   "events": [
+    "playset_order_placed",
+    "retained_eligible_playset_order"
+   ]
+  },
+  {
+   "case": "case_59",
+   "set": "scored",
+   "incentive": "0.55",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 240 of the total."
+   ],
+   "events": [
+    "featured_drink_order_placed",
+    "fulfilled_paid_featured_tiramisu_drink_order"
+   ]
+  },
+  {
+   "case": "case_145",
+   "set": "scored",
+   "incentive": "2.00",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 270 of the total."
+   ],
+   "events": [
+    "air_monarch_order_placed",
+    "retained_eligible_air_monarch_iv_order"
+   ]
+  },
+  {
+   "case": "case_158",
+   "set": "scored",
+   "incentive": "",
+   "question_money": [
+    "$155 block for Bose",
+    "$22 per qualifying unit for ad_123 and $25 "
+   ],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 340 of the total."
+   ],
+   "events": [
+    "coastal_order_placed",
+    "retained_eligible_coastal_collection_order"
+   ]
+  },
+  {
+   "case": "case_245",
+   "set": "scored",
+   "incentive": "0.75",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 230 of the total."
+   ],
+   "events": [
+    "case_order_placed",
+    "retained_eligible_stack_case_order"
+   ]
+  },
+  {
+   "case": "case_282",
+   "set": "scored",
+   "incentive": "0.65",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 230 of the total."
+   ],
+   "events": [
+    "case_order_placed",
+    "retained_eligible_stack_case_order"
+   ]
+  },
+  {
+   "case": "case_291",
+   "set": "scored",
+   "incentive": "0.65",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 310 of the total."
+   ],
+   "events": [
+    "featured_bar_order_placed",
+    "retained_order_with_featured_creme_bar"
+   ]
+  },
+  {
+   "case": "case_296",
+   "set": "scored",
+   "incentive": "",
+   "question_money": [
+    "$155 block for Bose",
+    "$18 per qualifying unit for ad_123 and $25 "
+   ],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 340 of the total."
+   ],
+   "events": [
+    "coastal_order_placed",
+    "retained_eligible_coastal_collection_order"
+   ]
+  },
+  {
+   "case": "case_343",
+   "set": "scored",
+   "incentive": "0.80",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 320 of the total."
+   ],
+   "events": [
+    "first_grocery_cart_started",
+    "fulfilled_eligible_first_grocery_order"
+   ]
+  },
+  {
+   "case": "case_346",
+   "set": "scored",
+   "incentive": "3.00",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 270 of the total."
+   ],
+   "events": [
+    "air_monarch_order_placed",
+    "retained_eligible_air_monarch_iv_order"
+   ]
+  },
+  {
+   "case": "case_470",
+   "set": "scored",
+   "incentive": "0.60",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 240 of the total."
+   ],
+   "events": [
+    "featured_drink_order_placed",
+    "fulfilled_paid_featured_tiramisu_drink_order"
+   ]
+  },
+  {
+   "case": "case_518",
+   "set": "scored",
+   "incentive": "0.70",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 310 of the total."
+   ],
+   "events": [
+    "featured_bar_order_placed",
+    "retained_order_with_featured_creme_bar"
+   ]
+  },
+  {
+   "case": "case_532",
+   "set": "scored",
+   "incentive": "",
+   "question_money": [
+    "$125 block for Target",
+    "$18 per qualifying unit for ad_09 and $25 f"
+   ],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 320 of the total."
+   ],
+   "events": [
+    "featured_units_ordered",
+    "net_fulfilled_featured_apple_unit"
+   ]
+  },
+  {
+   "case": "case_569",
+   "set": "scored",
+   "incentive": "",
+   "question_money": [
+    "$125 block for Barnes & Noble",
+    "$18 per qualifying unit for ad_50 and $25 f"
+   ],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 220 of the total."
+   ],
+   "events": [
+    "playset_order_placed",
+    "retained_eligible_playset_order"
+   ]
+  },
+  {
+   "case": "case_626",
+   "set": "scored",
+   "incentive": "1.25",
+   "question_money": [],
+   "brief_money": [
+    "- **Testing allowance** Up to USD 320 of the total."
+   ],
+   "events": [
+    "first_grocery_cart_started",
+    "fulfilled_eligible_first_grocery_order"
+   ]
+  }
+ ],
+ "pooled_pairs": [
+  {
+   "ad": "ad_146",
+   "scope": "scope_135",
+   "case": "case_412",
+   "deliveries": [
+    "delivery_536",
+    "delivery_537"
+   ],
+   "ab": [
+    "ab-test_412",
+    "ab-test_412"
+   ]
+  },
+  {
+   "ad": "ad_156",
+   "scope": "scope_160",
+   "case": "case_107",
+   "deliveries": [
+    "delivery_574",
+    "delivery_575"
+   ],
+   "ab": [
+    "ab-test_107",
+    "ab-test_107"
+   ]
+  },
+  {
+   "ad": "ad_167",
+   "scope": "scope_189",
+   "case": "case_457",
+   "deliveries": [
+    "delivery_618",
+    "delivery_619"
+   ],
+   "ab": [
+    "ab-test_457",
+    "ab-test_457"
+   ]
+  },
+  {
+   "ad": "ad_173",
+   "scope": "scope_206",
+   "case": "case_449",
+   "deliveries": [
+    "delivery_644",
+    "delivery_645"
+   ],
+   "ab": [
+    "ab-test_449",
+    "ab-test_449"
+   ]
+  },
+  {
+   "ad": "ad_173",
+   "scope": "scope_208",
+   "case": "case_161",
+   "deliveries": [
+    "delivery_648",
+    "delivery_649"
+   ],
+   "ab": [
+    "ab-test_161",
+    "ab-test_161"
+   ]
+  },
+  {
+   "ad": "ad_184",
+   "scope": "scope_239",
+   "case": "case_565",
+   "deliveries": [
+    "delivery_694",
+    "delivery_695"
+   ],
+   "ab": [
+    "ab-test_565",
+    "ab-test_565"
+   ]
+  },
+  {
+   "ad": "ad_184",
+   "scope": "scope_241",
+   "case": "case_58",
+   "deliveries": [
+    "delivery_698",
+    "delivery_699"
+   ],
+   "ab": [
+    "ab-test_58",
+    "ab-test_58"
+   ]
+  },
+  {
+   "ad": "ad_187",
+   "scope": "scope_248",
+   "case": "case_355",
+   "deliveries": [
+    "delivery_708",
+    "delivery_709"
+   ],
+   "ab": [
+    "ab-test_355",
+    "ab-test_355"
+   ]
+  },
+  {
+   "ad": "ad_188",
+   "scope": "scope_1453",
+   "case": "case_638",
+   "deliveries": [
+    "delivery_2469",
+    "delivery_2470"
+   ],
+   "ab": [
+    "ab-test_638",
+    "ab-test_638"
+   ]
+  },
+  {
+   "ad": "ad_188",
+   "scope": "scope_1455",
+   "case": "case_639",
+   "deliveries": [
+    "delivery_2473",
+    "delivery_2475"
+   ],
+   "ab": [
+    "ab-test_639",
+    "ab-test_639"
+   ]
+  }
+ ],
+ "ab_pooled_arms": [
+  {
+   "cmp": "ab-test_412",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_412"
+  },
+  {
+   "cmp": "ab-test_219",
+   "arm": "arm_02",
+   "same_ad_scope": false,
+   "case": "case_219"
+  },
+  {
+   "cmp": "ab-test_107",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_107"
+  },
+  {
+   "cmp": "ab-test_596",
+   "arm": "arm_02",
+   "same_ad_scope": false,
+   "case": "case_596"
+  },
+  {
+   "cmp": "ab-test_457",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_457"
+  },
+  {
+   "cmp": "ab-test_52",
+   "arm": "arm_02",
+   "same_ad_scope": false,
+   "case": "case_52"
+  },
+  {
+   "cmp": "ab-test_449",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_449"
+  },
+  {
+   "cmp": "ab-test_161",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_161"
+  },
+  {
+   "cmp": "ab-test_565",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_565"
+  },
+  {
+   "cmp": "ab-test_58",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_58"
+  },
+  {
+   "cmp": "ab-test_355",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_355"
+  },
+  {
+   "cmp": "ab-test_541",
+   "arm": "arm_02",
+   "same_ad_scope": false,
+   "case": "case_541"
+  },
+  {
+   "cmp": "ab-test_638",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_638"
+  },
+  {
+   "cmp": "ab-test_639",
+   "arm": "arm_02",
+   "same_ad_scope": true,
+   "case": "case_639"
+  }
+ ]
+}

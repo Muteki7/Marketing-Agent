@@ -1,0 +1,48 @@
+{
+ "source_exists": {
+  "('case', True)": 37,
+  "('ab-test', True)": 2,
+  "('outcome-report', True)": 269,
+  "('secondary-report', True)": 270,
+  "('ad-limit', True)": 10,
+  "('scope', True)": 67,
+  "('video-segment', True)": 4,
+  "('delivery', True)": 78,
+  "('ad', True)": 15
+ },
+ "outcome_cited_is": {
+  "latest<=as_of": 269
+ },
+ "outcome_cited_stage": {
+  "outcome": 269
+ },
+ "secondary_cited_is": {
+  "latest<=as_of": 270
+ },
+ "secondary_cited_pending": {
+  "False": 206,
+  "True": 64
+ },
+ "secondary_cited_metric_matches_request": {
+  "True": 270
+ },
+ "adlimit_cited_dates": {
+  "('eff <=as_of', 'rep <=as_of', 'versions=1')": 10
+ },
+ "deliveries_per_metric_row": {
+  "1": 270
+ },
+ "alloc_scope_case_eligible": {
+  "(True, 1)": 59
+ },
+ "alloc_le_scope_cap": {
+  "True": 59
+ },
+ "spend_reproduces": {
+  "True": 266
+ },
+ "outcomes_reproduce(latest<=as_of, summed)": {
+  "True": 266
+ },
+ "adlimit_version_examples": []
+}

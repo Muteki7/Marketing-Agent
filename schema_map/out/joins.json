@@ -1,0 +1,216 @@
+{
+ "requests_to_scopes": {
+  "child_rows": 1239,
+  "child_nonnull": 1194,
+  "child_null": 45,
+  "matched_rows": 1194,
+  "match_rate": 1.0,
+  "unmatched_rows": 0,
+  "unmatched_examples": [],
+  "parent_keys": 537,
+  "parent_keys_used": 537,
+  "parent_coverage": 1.0,
+  "cardinality": "one-to-many (parent→child: max 4 child rows per key; parent key duplicated up to 1x)",
+  "card_short": "one-to-many"
+ },
+ "scopes_per_case": {
+  "min": 1,
+  "max": 4,
+  "dist": [
+   [
+    1,
+    50
+   ],
+   [
+    2,
+    356
+   ],
+   [
+    3,
+    92
+   ],
+   [
+    4,
+    39
+   ]
+  ],
+  "requests_without_scope": [],
+  "requests_without_eligible_scope": [],
+  "n_requests_without_eligible_scope": 0
+ },
+ "caseless_scopes": {
+  "n": 45,
+  "delivery_ad_sources": {
+   "peer": 45
+  },
+  "ad_source_x_caseless": [
+   [
+    [
+     "campaign",
+     false
+    ],
+    2110
+   ],
+   [
+    [
+     "peer",
+     true
+    ],
+    45
+   ]
+  ]
+ },
+ "briefs": {
+  "n": 30,
+  "briefs_without_single_label": [],
+  "distinct_ids": 30,
+  "requests_campaigns_without_brief": [],
+  "briefs_not_in_requests": [],
+  "ads_campaigns_without_brief": [],
+  "map": {
+   "campaign_18": "amazon.md",
+   "campaign_16": "amul.md",
+   "campaign_08": "apple.md",
+   "campaign_06": "att.md",
+   "campaign_11": "barnes-and-noble.md",
+   "campaign_26": "bose.md",
+   "campaign_04": "cadbury.md",
+   "campaign_22": "chagee.md",
+   "campaign_29": "cursor.md",
+   "campaign_07": "dailyobjects.md",
+   "campaign_14": "draftkings.md",
+   "campaign_13": "fanout.md",
+   "campaign_19": "flipkart.md",
+   "campaign_30": "github.md",
+   "campaign_27": "hersheys.md",
+   "campaign_01": "ikea.md",
+   "campaign_25": "jbl.md",
+   "campaign_28": "linkedin.md",
+   "campaign_24": "lovable.md",
+   "campaign_20": "nike.md",
+   "campaign_10": "nvidia.md",
+   "campaign_05": "postman.md",
+   "campaign_21": "puma.md",
+   "campaign_12": "ramp.md",
+   "campaign_15": "red-bull.md",
+   "campaign_17": "renault.md",
+   "campaign_09": "samsung.md",
+   "campaign_03": "starbucks.md",
+   "campaign_23": "stripe.md",
+   "campaign_02": "target.md"
+  },
+  "filename_vs_client_brand_mismatch": [
+   [
+    "campaign_06",
+    "att.md",
+    {
+     "AT&T": 8
+    }
+   ]
+  ]
+ },
+ "campaign_consistency": [
+  [
+   [
+    "campaign",
+    "same campaign"
+   ],
+   2110
+  ],
+  [
+   [
+    "peer",
+    "caseless scope"
+   ],
+   45
+  ]
+ ],
+ "ad_limits": {
+  "pair_in_delivery": 792,
+  "rows": 792,
+  "distinct_pairs": 424,
+  "versions_per_pair": [
+   [
+    1,
+    230
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    174
+   ]
+  ],
+  "scope_eligible": {
+   "1": 792
+  },
+  "ad_campaign_matches_case": {
+   "true": 792
+  },
+  "effective_after_reported": 68
+ },
+ "ab_tests": {
+  "comparisons": 98,
+  "arms_per_cmp": {
+   "2": 98
+  },
+  "deliveries_per_cmp": {
+   "2": 84,
+   "3": 14
+  },
+  "all_arms_same_scope": {
+   "true": 94,
+   "false": 4
+  },
+  "distinct_cases_per_cmp": {
+   "1": 98
+  },
+  "distinct_ads_per_cmp": {
+   "2": 98
+  },
+  "arm_scope_has_case": {
+   "true": 210
+  }
+ },
+ "video_segments": {
+  "deliveries": 270,
+  "media_ext_of_ad": {
+   "mp4": 270
+  },
+  "delivery_has_video_starts": {
+   "true": 270
+  },
+  "segments_per_delivery": [
+   [
+    2,
+    222
+   ],
+   [
+    3,
+    42
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "video_starts_vs_mp4": [
+  [
+   [
+    true,
+    true
+   ],
+   903
+  ],
+  [
+   [
+    false,
+    false
+   ],
+   1252
+  ]
+ ]
+}

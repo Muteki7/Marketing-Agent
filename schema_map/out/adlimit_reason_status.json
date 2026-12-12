@@ -1,0 +1,21 @@
+{
+ "status_x_effective": {
+  "('next_cycle', 'eff>as_of')": 56,
+  "('not_approved', 'eff<=as_of')": 12,
+  "('not_approved', 'eff>as_of')": 14,
+  "('other', 'eff<=as_of')": 109,
+  "('other', 'eff>as_of')": 46,
+  "('provisional', 'eff<=as_of')": 102,
+  "('revised', 'eff<=as_of')": 34,
+  "('revised', 'eff>as_of')": 6,
+  "('signed', 'eff<=as_of')": 351,
+  "('signed', 'eff>as_of')": 62
+ },
+ "status_of_latest_effective_version": {
+  "signed": 295,
+  "other": 91,
+  "revised": 34,
+  "not_approved": 4
+ },
+ "rows_with_contribution_terms": 20
+}

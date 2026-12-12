@@ -1,0 +1,86 @@
+[
+ {
+  "source": "ab_tests.sqlite",
+  "table": "ab_tests",
+  "columns": 7,
+  "rows": 210
+ },
+ {
+  "source": "ad_limits.sqlite",
+  "table": "ad_limits",
+  "columns": 8,
+  "rows": 792
+ },
+ {
+  "source": "ads.sqlite",
+  "table": "ads",
+  "columns": 7,
+  "rows": 221
+ },
+ {
+  "source": "case_scopes.sqlite",
+  "table": "case_scopes",
+  "columns": 13,
+  "rows": 1239
+ },
+ {
+  "source": "delivery_report.sqlite",
+  "table": "delivery_report",
+  "columns": 9,
+  "rows": 2155
+ },
+ {
+  "source": "outcome_reports.sqlite",
+  "table": "outcome_reports",
+  "columns": 8,
+  "rows": 4571
+ },
+ {
+  "source": "secondary_reports.sqlite",
+  "table": "secondary_reports",
+  "columns": 8,
+  "rows": 2193
+ },
+ {
+  "source": "video_segment_metrics.sqlite",
+  "table": "video_segment_metrics",
+  "columns": 8,
+  "rows": 594
+ },
+ {
+  "source": "marketing_requests.csv",
+  "table": "(csv)",
+  "columns": 13,
+  "rows": 500
+ },
+ {
+  "source": "sample_marketing_requests.csv",
+  "table": "(csv)",
+  "columns": 13,
+  "rows": 37
+ },
+ {
+  "source": "sample_output.csv",
+  "table": "(csv)",
+  "columns": 8,
+  "rows": 37
+ },
+ {
+  "source": "output.csv",
+  "table": "(csv)",
+  "columns": 8,
+  "rows": 0
+ },
+ {
+  "source": "campaign_briefs/",
+  "table": "(markdown)",
+  "columns": null,
+  "rows": 30
+ },
+ {
+  "source": "media/",
+  "table": "(files)",
+  "columns": null,
+  "rows": 88
+ }
+]

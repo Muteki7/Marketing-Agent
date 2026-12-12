@@ -1,0 +1,48 @@
+{
+ "deliveries_per_ad_scope": [
+  [
+   1,
+   2135
+  ],
+  [
+   2,
+   10
+  ]
+ ],
+ "pending_settled_before_asof": {
+  "('has later snapshot', 'later<=as_of')": 30
+ },
+ "cases_secondary_metric_absent": [],
+ "deliveries_without_success_event": {
+  "n": 42,
+  "eligible": {
+   "0": 42
+  },
+  "rows_they_have": {
+   "2": 20,
+   "1": 22
+  }
+ },
+ "ad_limit_version_patterns": {
+  "('E<=R<=', 'E<=R<=', 'E>R>')": 106,
+  "('E<=R<=', 'E<=R<=', 'E>R<=')": 68,
+  "('E<=R<=', 'E<=R<=')": 10,
+  "('E<=R<=', 'E>R>')": 10
+ },
+ "eligible_no_cap": {
+  "n": 80,
+  "with_ad_limits": 62
+ },
+ "cases_with_region_both_eligible_and_not": 100,
+ "net_value": {
+  "total": 54,
+  "missing_value": 16,
+  "missing_with_dollar_in_question": 6
+ },
+ "outcome_id_parity_vs_stage": {
+  "(1, 'funnel')": 1525,
+  "(0, 'outcome')": 1515,
+  "(0, 'funnel')": 764,
+  "(1, 'outcome')": 767
+ }
+}

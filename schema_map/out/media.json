@@ -1,0 +1,759 @@
+{
+ "files": 88,
+ "referenced_paths": 88,
+ "paths_per_cell": [
+  [
+   1,
+   207
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   8,
+   3
+  ]
+ ],
+ "ads_with_media": 213,
+ "missing": [],
+ "unreferenced": [],
+ "paths_shared_by_multiple_ads": 64,
+ "media": {
+  "media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+   "name": "grocery-feeding-a-household-1075967455322605.mp4",
+   "type": "mp4",
+   "size_bytes": 396607,
+   "referenced_by": 4,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 450
+  },
+  "media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+   "name": "grocery-fiber-staples-1651592216504856.mp4",
+   "type": "mp4",
+   "size_bytes": 366430,
+   "referenced_by": 3,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 450
+  },
+  "media/amul/nashik-scooping-parlour-1931441694681199.jpg": {
+   "name": "nashik-scooping-parlour-1931441694681199.jpg",
+   "type": "jpg",
+   "size_bytes": 43232,
+   "referenced_by": 4,
+   "width": 480,
+   "height": 600
+  },
+  "media/amul/parbhani-parlour-1705825387657865.jpg": {
+   "name": "parbhani-parlour-1705825387657865.jpg",
+   "type": "jpg",
+   "size_bytes": 60292,
+   "referenced_by": 2,
+   "width": 600,
+   "height": 600
+  },
+  "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg": {
+   "name": "aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+   "type": "jpg",
+   "size_bytes": 77247,
+   "referenced_by": 1,
+   "width": 1080,
+   "height": 1920
+  },
+  "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg": {
+   "name": "aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+   "type": "jpg",
+   "size_bytes": 77587,
+   "referenced_by": 1,
+   "width": 1080,
+   "height": 1920
+  },
+  "media/apple/android-trade-in-1059952120380116.jpg": {
+   "name": "android-trade-in-1059952120380116.jpg",
+   "type": "jpg",
+   "size_bytes": 15238,
+   "referenced_by": 5,
+   "width": 600,
+   "height": 600
+  },
+  "media/apple/iphone-trade-in-1446205074020714.jpg": {
+   "name": "iphone-trade-in-1446205074020714.jpg",
+   "type": "jpg",
+   "size_bytes": 15217,
+   "referenced_by": 3,
+   "width": 600,
+   "height": 600
+  },
+  "media/att/bring-your-phone-still-1448495016928983.jpg": {
+   "name": "bring-your-phone-still-1448495016928983.jpg",
+   "type": "jpg",
+   "size_bytes": 31201,
+   "referenced_by": 4,
+   "width": 338,
+   "height": 600
+  },
+  "media/att/bring-your-phone-video-1001434886017838.mp4": {
+   "name": "bring-your-phone-video-1001434886017838.mp4",
+   "type": "mp4",
+   "size_bytes": 224529,
+   "referenced_by": 4,
+   "duration_s": 12.005,
+   "width": 360,
+   "height": 360
+  },
+  "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+   "name": "calico-critters-country-home-1589523562945412.mp4",
+   "type": "mp4",
+   "size_bytes": 953376,
+   "referenced_by": 2,
+   "duration_s": 30.016,
+   "width": 360,
+   "height": 640
+  },
+  "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+   "name": "calico-critters-cozy-cottage-1540755104503237.mp4",
+   "type": "mp4",
+   "size_bytes": 523062,
+   "referenced_by": 3,
+   "duration_s": 15.019,
+   "width": 640,
+   "height": 360
+  },
+  "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg": {
+   "name": "garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+   "type": "jpg",
+   "size_bytes": 43953,
+   "referenced_by": 1,
+   "width": 600,
+   "height": 600
+  },
+  "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+   "name": "coastal-quietcomfort-headphones-4530401040552792.mp4",
+   "type": "mp4",
+   "size_bytes": 509367,
+   "referenced_by": 2,
+   "duration_s": 13.142,
+   "width": 360,
+   "height": 450
+  },
+  "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg": {
+   "name": "coastal-sport-open-earbuds-2400310990780695.jpg",
+   "type": "jpg",
+   "size_bytes": 40986,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+   "name": "secret-santa-jeff-15s-1869056634436699.mp4",
+   "type": "mp4",
+   "size_bytes": 429478,
+   "referenced_by": 1,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 640
+  },
+  "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+   "name": "secret-santa-jeff-6s-1654608049659933.mp4",
+   "type": "mp4",
+   "size_bytes": 189048,
+   "referenced_by": 5,
+   "duration_s": 6.059,
+   "width": 360,
+   "height": 640
+  },
+  "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+   "name": "secret-santa-shushing-santa-10s-4489686971290814.mp4",
+   "type": "mp4",
+   "size_bytes": 200522,
+   "referenced_by": 1,
+   "duration_s": 10.006,
+   "width": 360,
+   "height": 640
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg": {
+   "name": "tiramisu-teas-1-1714832280077078-01.jpg",
+   "type": "jpg",
+   "size_bytes": 34507,
+   "referenced_by": 5,
+   "width": 480,
+   "height": 600
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg": {
+   "name": "tiramisu-teas-1-1714832280077078-02.jpg",
+   "type": "jpg",
+   "size_bytes": 35060,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg": {
+   "name": "tiramisu-teas-1-1714832280077078-03.jpg",
+   "type": "jpg",
+   "size_bytes": 37917,
+   "referenced_by": 2,
+   "width": 480,
+   "height": 600
+  },
+  "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg": {
+   "name": "tiramisu-teas-2-1891550318706123-01.jpg",
+   "type": "jpg",
+   "size_bytes": 34507,
+   "referenced_by": 1,
+   "width": 480,
+   "height": 600
+  },
+  "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg": {
+   "name": "tiramisu-teas-2-1891550318706123-02.jpg",
+   "type": "jpg",
+   "size_bytes": 35060,
+   "referenced_by": 1,
+   "width": 480,
+   "height": 600
+  },
+  "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg": {
+   "name": "tiramisu-teas-2-1891550318706123-03.jpg",
+   "type": "jpg",
+   "size_bytes": 37917,
+   "referenced_by": 1,
+   "width": 480,
+   "height": 600
+  },
+  "media/cursor/demo-first-review-1533986461599660.mp4": {
+   "name": "demo-first-review-1533986461599660.mp4",
+   "type": "mp4",
+   "size_bytes": 464381,
+   "referenced_by": 3,
+   "duration_s": 26.368,
+   "width": 360,
+   "height": 360
+  },
+  "media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+   "name": "review-agent-work-faster-1594766782215046.mp4",
+   "type": "mp4",
+   "size_bytes": 705324,
+   "referenced_by": 5,
+   "duration_s": 27.862,
+   "width": 360,
+   "height": 640
+  },
+  "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+   "name": "stack-leatherette-camera-control-1737526587462512.mp4",
+   "type": "mp4",
+   "size_bytes": 1734667,
+   "referenced_by": 2,
+   "duration_s": 49.634,
+   "width": 360,
+   "height": 640
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+   "type": "jpg",
+   "size_bytes": 26259,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+   "type": "jpg",
+   "size_bytes": 25499,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+   "type": "jpg",
+   "size_bytes": 24195,
+   "referenced_by": 4,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+   "type": "jpg",
+   "size_bytes": 26224,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+   "type": "jpg",
+   "size_bytes": 26504,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+   "type": "jpg",
+   "size_bytes": 19445,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+   "type": "jpg",
+   "size_bytes": 21824,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg": {
+   "name": "stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+   "type": "jpg",
+   "size_bytes": 20382,
+   "referenced_by": 3,
+   "width": 480,
+   "height": 600
+  },
+  "media/draftkings/battle-royale-app-1697032385453118.jpg": {
+   "name": "battle-royale-app-1697032385453118.jpg",
+   "type": "jpg",
+   "size_bytes": 28951,
+   "referenced_by": 4,
+   "width": 338,
+   "height": 600
+  },
+  "media/draftkings/football-season-app-1321092556798997.jpg": {
+   "name": "football-season-app-1321092556798997.jpg",
+   "type": "jpg",
+   "size_bytes": 27870,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  },
+  "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg": {
+   "name": "app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+   "type": "jpg",
+   "size_bytes": 183713,
+   "referenced_by": 1,
+   "width": 1080,
+   "height": 1440
+  },
+  "media/flipkart/apparel-first-order-2747340085716616.jpg": {
+   "name": "apparel-first-order-2747340085716616.jpg",
+   "type": "jpg",
+   "size_bytes": 15465,
+   "referenced_by": 9,
+   "width": 600,
+   "height": 600
+  },
+  "media/flipkart/pet-accessory-first-order-4829636330599991.jpg": {
+   "name": "pet-accessory-first-order-4829636330599991.jpg",
+   "type": "jpg",
+   "size_bytes": 26143,
+   "referenced_by": 2,
+   "width": 600,
+   "height": 396
+  },
+  "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg": {
+   "name": "e-transit-custom-grant-1446723580690528.jpg",
+   "type": "jpg",
+   "size_bytes": 54739,
+   "referenced_by": 1,
+   "width": 600,
+   "height": 600
+  },
+  "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg": {
+   "name": "ranger-72-hour-test-drive-1346224535237521.jpg",
+   "type": "jpg",
+   "size_bytes": 25198,
+   "referenced_by": 1,
+   "width": 338,
+   "height": 600
+  },
+  "media/github/automate-release-notes-1123269653856922.mp4": {
+   "name": "automate-release-notes-1123269653856922.mp4",
+   "type": "mp4",
+   "size_bytes": 206824,
+   "referenced_by": 5,
+   "duration_s": 11.968,
+   "width": 360,
+   "height": 360
+  },
+  "media/github/one-patch-every-repo-1029248403561261.mp4": {
+   "name": "one-patch-every-repo-1029248403561261.mp4",
+   "type": "mp4",
+   "size_bytes": 369800,
+   "referenced_by": 2,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 640
+  },
+  "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg": {
+   "name": "mint-series-drinks-preview-1803877917548951.jpg",
+   "type": "jpg",
+   "size_bytes": 159145,
+   "referenced_by": 1,
+   "width": 720,
+   "height": 1280
+  },
+  "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg": {
+   "name": "hilight-messaging-feature-preview-1961730711459941.jpg",
+   "type": "jpg",
+   "size_bytes": 21573,
+   "referenced_by": 1,
+   "width": 640,
+   "height": 1136
+  },
+  "media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+   "name": "creme-bars-15s-1419606686685883.mp4",
+   "type": "mp4",
+   "size_bytes": 776461,
+   "referenced_by": 4,
+   "duration_s": 15.018,
+   "width": 360,
+   "height": 450
+  },
+  "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+   "name": "creme-bars-6s-1071196952278470.mp4",
+   "type": "mp4",
+   "size_bytes": 380378,
+   "referenced_by": 3,
+   "duration_s": 6.058,
+   "width": 360,
+   "height": 450
+  },
+  "media/ikea/free-kit-family-context-1336231831609815.jpg": {
+   "name": "free-kit-family-context-1336231831609815.jpg",
+   "type": "jpg",
+   "size_bytes": 26369,
+   "referenced_by": 5,
+   "width": 338,
+   "height": 600
+  },
+  "media/ikea/wall-anchoring-dresser-1642332730796213.jpg": {
+   "name": "wall-anchoring-dresser-1642332730796213.jpg",
+   "type": "jpg",
+   "size_bytes": 26081,
+   "referenced_by": 1,
+   "width": 338,
+   "height": 600
+  },
+  "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg": {
+   "name": "wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+   "type": "jpg",
+   "size_bytes": 26081,
+   "referenced_by": 1,
+   "width": 338,
+   "height": 600
+  },
+  "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg": {
+   "name": "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+   "type": "jpg",
+   "size_bytes": 23759,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  },
+  "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+   "name": "soundgear-sisters-getaway-1148597707925628.mp4",
+   "type": "mp4",
+   "size_bytes": 2994973,
+   "referenced_by": 3,
+   "duration_s": 43.072,
+   "width": 360,
+   "height": 640
+  },
+  "media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+   "name": "soundgear-sisters-training-1022795287549995.mp4",
+   "type": "mp4",
+   "size_bytes": 3775385,
+   "referenced_by": 4,
+   "duration_s": 53.939,
+   "width": 360,
+   "height": 640
+  },
+  "media/lindt/christmas-gifts-delivered-1155160400293009.jpg": {
+   "name": "christmas-gifts-delivered-1155160400293009.jpg",
+   "type": "jpg",
+   "size_bytes": 51600,
+   "referenced_by": 1,
+   "width": 480,
+   "height": 600
+  },
+  "media/linkedin/designed-to-work-1117316390974202.jpg": {
+   "name": "designed-to-work-1117316390974202.jpg",
+   "type": "jpg",
+   "size_bytes": 31184,
+   "referenced_by": 3,
+   "width": 338,
+   "height": 600
+  },
+  "media/linkedin/views-without-conversions-1132163459198338.jpg": {
+   "name": "views-without-conversions-1132163459198338.jpg",
+   "type": "jpg",
+   "size_bytes": 30936,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  },
+  "media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+   "name": "tools-that-fit-15s-2671352843267916.mp4",
+   "type": "mp4",
+   "size_bytes": 253247,
+   "referenced_by": 7,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 450
+  },
+  "media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+   "name": "tools-that-fit-35s-1553684446562893.mp4",
+   "type": "mp4",
+   "size_bytes": 1507262,
+   "referenced_by": 1,
+   "duration_s": 34.634,
+   "width": 360,
+   "height": 640
+  },
+  "media/meesho/first-order-offer-953573607005202.jpg": {
+   "name": "first-order-offer-953573607005202.jpg",
+   "type": "jpg",
+   "size_bytes": 22965,
+   "referenced_by": 1,
+   "width": 512,
+   "height": 386
+  },
+  "media/meesho/returning-shopper-offer-1452758810354364.jpg": {
+   "name": "returning-shopper-offer-1452758810354364.jpg",
+   "type": "jpg",
+   "size_bytes": 21278,
+   "referenced_by": 1,
+   "width": 512,
+   "height": 452
+  },
+  "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg": {
+   "name": "holiday-footwear-in-store-29554070647538336.jpg",
+   "type": "jpg",
+   "size_bytes": 27962,
+   "referenced_by": 1,
+   "width": 600,
+   "height": 600
+  },
+  "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg": {
+   "name": "air-monarch-on-and-off-field-1362780035846833.jpg",
+   "type": "jpg",
+   "size_bytes": 20313,
+   "referenced_by": 4,
+   "width": 600,
+   "height": 600
+  },
+  "media/nike/air-monarch-work-3422506447952881.jpg": {
+   "name": "air-monarch-work-3422506447952881.jpg",
+   "type": "jpg",
+   "size_bytes": 17124,
+   "referenced_by": 3,
+   "width": 600,
+   "height": 600
+  },
+  "media/nvidia/ai-factory-build-1713723466935127.jpg": {
+   "name": "ai-factory-build-1713723466935127.jpg",
+   "type": "jpg",
+   "size_bytes": 49800,
+   "referenced_by": 4,
+   "width": 480,
+   "height": 600
+  },
+  "media/nvidia/ai-factory-roi-1124811817134233.jpg": {
+   "name": "ai-factory-roi-1124811817134233.jpg",
+   "type": "jpg",
+   "size_bytes": 56290,
+   "referenced_by": 2,
+   "width": 600,
+   "height": 600
+  },
+  "media/postman/api-platform-finserv-guide-4126846444292440.jpg": {
+   "name": "api-platform-finserv-guide-4126846444292440.jpg",
+   "type": "jpg",
+   "size_bytes": 42200,
+   "referenced_by": 3,
+   "width": 600,
+   "height": 600
+  },
+  "media/postman/api-platform-guide-908447204974668.jpg": {
+   "name": "api-platform-guide-908447204974668.jpg",
+   "type": "jpg",
+   "size_bytes": 41351,
+   "referenced_by": 5,
+   "width": 600,
+   "height": 600
+  },
+  "media/puma/app-early-access-1829335934289583.jpg": {
+   "name": "app-early-access-1829335934289583.jpg",
+   "type": "jpg",
+   "size_bytes": 28906,
+   "referenced_by": 3,
+   "width": 600,
+   "height": 314
+  },
+  "media/puma/app-exclusive-drops-1080446293931056.jpg": {
+   "name": "app-exclusive-drops-1080446293931056.jpg",
+   "type": "jpg",
+   "size_bytes": 21194,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  },
+  "media/ramp/ai-cost-ownership-2699190287187759.jpg": {
+   "name": "ai-cost-ownership-2699190287187759.jpg",
+   "type": "jpg",
+   "size_bytes": 22547,
+   "referenced_by": 4,
+   "width": 480,
+   "height": 600
+  },
+  "media/ramp/ai-spend-visibility-29895819873336825.jpg": {
+   "name": "ai-spend-visibility-29895819873336825.jpg",
+   "type": "jpg",
+   "size_bytes": 23492,
+   "referenced_by": 2,
+   "width": 480,
+   "height": 600
+  },
+  "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+   "name": "festive-plans-1-1141689365129194.mp4",
+   "type": "mp4",
+   "size_bytes": 646494,
+   "referenced_by": 3,
+   "duration_s": 6.016,
+   "width": 360,
+   "height": 640
+  },
+  "media/red-bull/festive-plans-2-4732549503647523.mp4": {
+   "name": "festive-plans-2-4732549503647523.mp4",
+   "type": "mp4",
+   "size_bytes": 523867,
+   "referenced_by": 2,
+   "duration_s": 6.016,
+   "width": 360,
+   "height": 450
+  },
+  "media/renault/discover-kangoo-28046608111677272.jpg": {
+   "name": "discover-kangoo-28046608111677272.jpg",
+   "type": "jpg",
+   "size_bytes": 14596,
+   "referenced_by": 4,
+   "width": 338,
+   "height": 600
+  },
+  "media/renault/kangoo-electric-test-drive-958576530566999.jpg": {
+   "name": "kangoo-electric-test-drive-958576530566999.jpg",
+   "type": "jpg",
+   "size_bytes": 23901,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  },
+  "media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+   "name": "fold8-keep-group-chats-1127073049896464.mp4",
+   "type": "mp4",
+   "size_bytes": 371425,
+   "referenced_by": 3,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 450
+  },
+  "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+   "name": "fold8-quick-share-2640137879781161.mp4",
+   "type": "mp4",
+   "size_bytes": 397702,
+   "referenced_by": 4,
+   "duration_s": 15.019,
+   "width": 360,
+   "height": 450
+  },
+  "media/square/merchant-payment-setup-1430259711995845.jpg": {
+   "name": "merchant-payment-setup-1430259711995845.jpg",
+   "type": "jpg",
+   "size_bytes": 25428,
+   "referenced_by": 1,
+   "width": 480,
+   "height": 600
+  },
+  "media/square/stored-card-invoice-workflow-1035355455972728.jpg": {
+   "name": "stored-card-invoice-workflow-1035355455972728.jpg",
+   "type": "jpg",
+   "size_bytes": 34345,
+   "referenced_by": 1,
+   "width": 480,
+   "height": 600
+  },
+  "media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+   "name": "payment-and-rewards-1154833236943632.mp4",
+   "type": "mp4",
+   "size_bytes": 227914,
+   "referenced_by": 2,
+   "duration_s": 10.006,
+   "width": 360,
+   "height": 640
+  },
+  "media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+   "name": "scheduled-pickup-1094349916323568.mp4",
+   "type": "mp4",
+   "size_bytes": 259367,
+   "referenced_by": 5,
+   "duration_s": 10.006,
+   "width": 360,
+   "height": 640
+  },
+  "media/stripe/get-paid-without-code-956203527035969.mp4": {
+   "name": "get-paid-without-code-956203527035969.mp4",
+   "type": "mp4",
+   "size_bytes": 456849,
+   "referenced_by": 3,
+   "duration_s": 25.92,
+   "width": 360,
+   "height": 640
+  },
+  "media/stripe/share-a-payment-link-1683921193299585.mp4": {
+   "name": "share-a-payment-link-1683921193299585.mp4",
+   "type": "mp4",
+   "size_bytes": 1441001,
+   "referenced_by": 6,
+   "duration_s": 46.315,
+   "width": 360,
+   "height": 640
+  },
+  "media/target/airpods-max-product-still-1136690552479592.jpg": {
+   "name": "airpods-max-product-still-1136690552479592.jpg",
+   "type": "jpg",
+   "size_bytes": 12123,
+   "referenced_by": 1,
+   "width": 600,
+   "height": 600
+  },
+  "media/target/airpods-max-sound-waves-3648227128660176.jpg": {
+   "name": "airpods-max-sound-waves-3648227128660176.jpg",
+   "type": "jpg",
+   "size_bytes": 11723,
+   "referenced_by": 1,
+   "width": 338,
+   "height": 600
+  },
+  "media/target/apple-holiday-assortment-1332346628909092.jpg": {
+   "name": "apple-holiday-assortment-1332346628909092.jpg",
+   "type": "jpg",
+   "size_bytes": 18440,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  },
+  "media/target/apple-watch-series-12-1413050974101019.jpg": {
+   "name": "apple-watch-series-12-1413050974101019.jpg",
+   "type": "jpg",
+   "size_bytes": 21990,
+   "referenced_by": 2,
+   "width": 338,
+   "height": 600
+  }
+ },
+ "segments_vs_length": {
+  "within video": 594
+ }
+}

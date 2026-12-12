@@ -1,0 +1,130 @@
+{
+ "outcome_pending_pattern": {
+  "(False, False)": 4509,
+  "(True, True)": 62
+ },
+ "secondary_pending_pattern": {
+  "(False, False)": 2116,
+  "(True, True)": 77
+ },
+ "outcome_rows_per_delivery": [
+  [
+   1,
+   22
+  ],
+  [
+   2,
+   1874
+  ],
+  [
+   3,
+   235
+  ],
+  [
+   4,
+   24
+  ]
+ ],
+ "outcome_rows_per_delivery_event": [
+  [
+   1,
+   4235
+  ],
+  [
+   2,
+   165
+  ],
+  [
+   3,
+   2
+  ]
+ ],
+ "event_vs_success_event": {
+  "('funnel', 'other event')": 2244,
+  "('outcome', 'event==success_event')": 2237,
+  "peer": 90
+ },
+ "outcome_stage_other_events_top": [],
+ "deliveries_with_success_event_row": {
+  "true": 2068,
+  "false": 42
+ },
+ "metric_vs_secondary_metric": {
+  "metric==secondary_metric": 2135,
+  "peer": 28,
+  "other metric": 30
+ },
+ "metric_mismatch_top": [
+  [
+   [
+    "rejected_eligible_area_claim_rate",
+    "approved_poster_share_of_qr_entries"
+   ],
+   6
+  ],
+  [
+   [
+    "workflow_verification_failure_rate",
+    "correct_practice_org_share_of_workflow_starts"
+   ],
+   6
+  ],
+  [
+   [
+    "qualified_demo_no_show_rate",
+    "target_company_share_of_booked_demos"
+   ],
+   6
+  ],
+  [
+   [
+    "failed_guide_delivery_rate",
+    "intended_audience_share_of_delivered_guides"
+   ],
+   6
+  ],
+  [
+   [
+    "live_mode_misrouting_rate",
+    "first_attempt_assigned_test_link_share"
+   ],
+   6
+  ]
+ ],
+ "outcome_reported_vs_asof": {
+  "<=as_of": 4427,
+  "as_of<..<=deadline": 22,
+  ">deadline": 32
+ },
+ "outcome_settles_vs_asof": {
+  "<=as_of": 30,
+  ">deadline": 32
+ },
+ "secondary_reported_vs_asof": {
+  "<=as_of": 2094,
+  ">deadline": 11,
+  "as_of<..<=deadline": 60
+ },
+ "secondary_settles_vs_asof": {
+  ">deadline": 16,
+  "as_of<..<=deadline": 61
+ },
+ "delivery_date_vs_asof": {
+  "<=as_of": 2110
+ },
+ "ab_reported_vs_asof": {
+  "<=as_of": 210
+ },
+ "ad_limit_effective_vs_asof": {
+  "<=as_of": 608,
+  "as_of<..<=deadline": 116,
+  ">deadline": 68
+ },
+ "ad_limit_reported_vs_asof": {
+  "<=as_of": 676,
+  "as_of<..<=deadline": 116
+ },
+ "video_reported_vs_asof": {
+  "<=as_of": 594
+ }
+}

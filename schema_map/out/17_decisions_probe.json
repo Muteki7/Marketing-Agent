@@ -1,0 +1,2940 @@
+{
+ "briefs": {
+  "campaign_18": {
+   "file": "amazon.md",
+   "total": "640.",
+   "testing": "320",
+   "other_budget_lines": []
+  },
+  "campaign_16": {
+   "file": "amul.md",
+   "total": "450.",
+   "testing": "220",
+   "other_budget_lines": []
+  },
+  "campaign_08": {
+   "file": "apple.md",
+   "total": "780.",
+   "testing": "390",
+   "other_budget_lines": []
+  },
+  "campaign_06": {
+   "file": "att.md",
+   "total": "700.",
+   "testing": "350",
+   "other_budget_lines": []
+  },
+  "campaign_11": {
+   "file": "barnes-and-noble.md",
+   "total": "440.",
+   "testing": "220",
+   "other_budget_lines": []
+  },
+  "campaign_26": {
+   "file": "bose.md",
+   "total": "690.",
+   "testing": "340",
+   "other_budget_lines": []
+  },
+  "campaign_04": {
+   "file": "cadbury.md",
+   "total": "640.",
+   "testing": "320",
+   "other_budget_lines": []
+  },
+  "campaign_22": {
+   "file": "chagee.md",
+   "total": "480.",
+   "testing": "240",
+   "other_budget_lines": []
+  },
+  "campaign_29": {
+   "file": "cursor.md",
+   "total": "660.",
+   "testing": "330",
+   "other_budget_lines": []
+  },
+  "campaign_07": {
+   "file": "dailyobjects.md",
+   "total": "460.",
+   "testing": "230",
+   "other_budget_lines": []
+  },
+  "campaign_14": {
+   "file": "draftkings.md",
+   "total": "600.",
+   "testing": "300",
+   "other_budget_lines": []
+  },
+  "campaign_13": {
+   "file": "fanout.md",
+   "total": "560.",
+   "testing": "280",
+   "other_budget_lines": []
+  },
+  "campaign_19": {
+   "file": "flipkart.md",
+   "total": "670.",
+   "testing": "330",
+   "other_budget_lines": []
+  },
+  "campaign_30": {
+   "file": "github.md",
+   "total": "530.",
+   "testing": "260",
+   "other_budget_lines": []
+  },
+  "campaign_27": {
+   "file": "hersheys.md",
+   "total": "620.",
+   "testing": "310",
+   "other_budget_lines": []
+  },
+  "campaign_01": {
+   "file": "ikea.md",
+   "total": "600.",
+   "testing": "300",
+   "other_budget_lines": []
+  },
+  "campaign_25": {
+   "file": "jbl.md",
+   "total": "570.",
+   "testing": "280",
+   "other_budget_lines": []
+  },
+  "campaign_28": {
+   "file": "linkedin.md",
+   "total": "510.",
+   "testing": "250",
+   "other_budget_lines": []
+  },
+  "campaign_24": {
+   "file": "lovable.md",
+   "total": "600.",
+   "testing": "300",
+   "other_budget_lines": []
+  },
+  "campaign_20": {
+   "file": "nike.md",
+   "total": "540.",
+   "testing": "270",
+   "other_budget_lines": []
+  },
+  "campaign_10": {
+   "file": "nvidia.md",
+   "total": "800.",
+   "testing": "400",
+   "other_budget_lines": []
+  },
+  "campaign_05": {
+   "file": "postman.md",
+   "total": "560.",
+   "testing": "280",
+   "other_budget_lines": []
+  },
+  "campaign_21": {
+   "file": "puma.md",
+   "total": "740.",
+   "testing": "370",
+   "other_budget_lines": []
+  },
+  "campaign_12": {
+   "file": "ramp.md",
+   "total": "770.",
+   "testing": "380",
+   "other_budget_lines": []
+  },
+  "campaign_15": {
+   "file": "red-bull.md",
+   "total": "720.",
+   "testing": "360",
+   "other_budget_lines": []
+  },
+  "campaign_17": {
+   "file": "renault.md",
+   "total": "810.",
+   "testing": "420",
+   "other_budget_lines": []
+  },
+  "campaign_09": {
+   "file": "samsung.md",
+   "total": "620.",
+   "testing": "310",
+   "other_budget_lines": []
+  },
+  "campaign_03": {
+   "file": "starbucks.md",
+   "total": "580.",
+   "testing": "280",
+   "other_budget_lines": []
+  },
+  "campaign_23": {
+   "file": "stripe.md",
+   "total": "620.",
+   "testing": "310",
+   "other_budget_lines": []
+  },
+  "campaign_02": {
+   "file": "target.md",
+   "total": "650.",
+   "testing": "320",
+   "other_budget_lines": []
+  }
+ },
+ "q3": [
+  {
+   "scope_id": "scope_329",
+   "case_id": "case_38",
+   "set": "scored",
+   "campaign_id": "campaign_15",
+   "brief": "red-bull.md",
+   "brief_total": "720.",
+   "brief_testing": "360",
+   "request_budget": "145",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_342",
+   "case_id": "case_60",
+   "set": "scored",
+   "campaign_id": "campaign_16",
+   "brief": "amul.md",
+   "brief_total": "450.",
+   "brief_testing": "220",
+   "request_budget": "150",
+   "n_deliveries": 1
+  },
+  {
+   "scope_id": "scope_373",
+   "case_id": "case_116",
+   "set": "scored",
+   "campaign_id": "campaign_16",
+   "brief": "amul.md",
+   "brief_total": "450.",
+   "brief_testing": "220",
+   "request_budget": "150",
+   "n_deliveries": 1
+  },
+  {
+   "scope_id": "scope_409",
+   "case_id": "case_179",
+   "set": "scored",
+   "campaign_id": "campaign_02",
+   "brief": "target.md",
+   "brief_total": "650.",
+   "brief_testing": "320",
+   "request_budget": "125",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_438",
+   "case_id": "case_231",
+   "set": "scored",
+   "campaign_id": "campaign_05",
+   "brief": "postman.md",
+   "brief_total": "560.",
+   "brief_testing": "280",
+   "request_budget": "140",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_494",
+   "case_id": "case_329",
+   "set": "scored",
+   "campaign_id": "campaign_16",
+   "brief": "amul.md",
+   "brief_total": "450.",
+   "brief_testing": "220",
+   "request_budget": "150",
+   "n_deliveries": 1
+  },
+  {
+   "scope_id": "scope_511",
+   "case_id": "case_360",
+   "set": "scored",
+   "campaign_id": "campaign_15",
+   "brief": "red-bull.md",
+   "brief_total": "720.",
+   "brief_testing": "360",
+   "request_budget": "145",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_536",
+   "case_id": "case_408",
+   "set": "scored",
+   "campaign_id": "campaign_24",
+   "brief": "lovable.md",
+   "brief_total": "600.",
+   "brief_testing": "300",
+   "request_budget": "145",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_540",
+   "case_id": "case_417",
+   "set": "scored",
+   "campaign_id": "campaign_05",
+   "brief": "postman.md",
+   "brief_total": "560.",
+   "brief_testing": "280",
+   "request_budget": "140",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_558",
+   "case_id": "case_453",
+   "set": "scored",
+   "campaign_id": "campaign_21",
+   "brief": "puma.md",
+   "brief_total": "740.",
+   "brief_testing": "370",
+   "request_budget": "130",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_560",
+   "case_id": "case_461",
+   "set": "scored",
+   "campaign_id": "campaign_21",
+   "brief": "puma.md",
+   "brief_total": "740.",
+   "brief_testing": "370",
+   "request_budget": "130",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_562",
+   "case_id": "case_466",
+   "set": "scored",
+   "campaign_id": "campaign_02",
+   "brief": "target.md",
+   "brief_total": "650.",
+   "brief_testing": "320",
+   "request_budget": "125",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_572",
+   "case_id": "case_481",
+   "set": "scored",
+   "campaign_id": "campaign_23",
+   "brief": "stripe.md",
+   "brief_total": "620.",
+   "brief_testing": "310",
+   "request_budget": "140",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_581",
+   "case_id": "case_497",
+   "set": "scored",
+   "campaign_id": "campaign_24",
+   "brief": "lovable.md",
+   "brief_total": "600.",
+   "brief_testing": "300",
+   "request_budget": "145",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_606",
+   "case_id": "case_542",
+   "set": "scored",
+   "campaign_id": "campaign_23",
+   "brief": "stripe.md",
+   "brief_total": "620.",
+   "brief_testing": "310",
+   "request_budget": "140",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_609",
+   "case_id": "case_548",
+   "set": "scored",
+   "campaign_id": "campaign_24",
+   "brief": "lovable.md",
+   "brief_total": "600.",
+   "brief_testing": "300",
+   "request_budget": "145",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_617",
+   "case_id": "case_554",
+   "set": "scored",
+   "campaign_id": "campaign_24",
+   "brief": "lovable.md",
+   "brief_total": "600.",
+   "brief_testing": "300",
+   "request_budget": "145",
+   "n_deliveries": 2
+  },
+  {
+   "scope_id": "scope_644",
+   "case_id": "case_604",
+   "set": "scored",
+   "campaign_id": "campaign_16",
+   "brief": "amul.md",
+   "brief_total": "450.",
+   "brief_testing": "220",
+   "request_budget": "150",
+   "n_deliveries": 1
+  }
+ ],
+ "timing": {
+  "B_published_by_deadline": [
+   {
+    "case": "case_50",
+    "set": "scored",
+    "pair": [
+     "ad_01",
+     "scope_287"
+    ],
+    "as_of": "2026-01-27",
+    "deadline": "2026-01-30",
+    "strict": [
+     "ad-limit_10",
+     47.0
+    ],
+    "alt": [
+     "ad-limit_11",
+     42.0,
+     "2026-01-28",
+     "2026-01-28"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout. The separate New York test slot is Jan"
+   },
+   {
+    "case": "case_88",
+    "set": "scored",
+    "pair": [
+     "ad_01",
+     "scope_289"
+    ],
+    "as_of": "2026-01-27",
+    "deadline": "2026-01-30",
+    "strict": [
+     "ad-limit_13",
+     81.0
+    ],
+    "alt": [
+     "ad-limit_14",
+     42.0,
+     "2026-01-28",
+     "2026-01-28"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout. The separate New York test slot is Jan"
+   },
+   {
+    "case": "case_293",
+    "set": "scored",
+    "pair": [
+     "ad_13",
+     "scope_291"
+    ],
+    "as_of": "2026-06-02",
+    "deadline": "2026-06-04",
+    "strict": [
+     "ad-limit_16",
+     62.0
+    ],
+    "alt": [
+     "ad-limit_17",
+     57.0,
+     "2026-06-03",
+     "2026-06-03"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_442",
+    "set": "scored",
+    "pair": [
+     "ad_13",
+     "scope_293"
+    ],
+    "as_of": "2026-06-02",
+    "deadline": "2026-06-04",
+    "strict": [
+     "ad-limit_19",
+     62.0
+    ],
+    "alt": [
+     "ad-limit_20",
+     57.0,
+     "2026-06-03",
+     "2026-06-03"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_138",
+    "set": "scored",
+    "pair": [
+     "ad_21",
+     "scope_295"
+    ],
+    "as_of": "2026-12-09",
+    "deadline": "2026-12-11",
+    "strict": [
+     "ad-limit_22",
+     58.0
+    ],
+    "alt": [
+     "ad-limit_23",
+     53.0,
+     "2026-12-10",
+     "2026-12-10"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout. London talent clearance for the new ov"
+   },
+   {
+    "case": "case_426",
+    "set": "scored",
+    "pair": [
+     "ad_21",
+     "scope_297"
+    ],
+    "as_of": "2026-12-09",
+    "deadline": "2026-12-11",
+    "strict": [
+     "ad-limit_25",
+     58.0
+    ],
+    "alt": [
+     "ad-limit_26",
+     53.0,
+     "2026-12-10",
+     "2026-12-10"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout. London talent clearance for the new ov"
+   },
+   {
+    "case": "case_352",
+    "set": "scored",
+    "pair": [
+     "ad_28",
+     "scope_299"
+    ],
+    "as_of": "2026-03-11",
+    "deadline": "2026-03-15",
+    "strict": [
+     "ad-limit_28",
+     69.0
+    ],
+    "alt": [
+     "ad-limit_29",
+     64.0,
+     "2026-03-12",
+     "2026-03-12"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_233",
+    "set": "scored",
+    "pair": [
+     "ad_28",
+     "scope_301"
+    ],
+    "as_of": "2026-03-11",
+    "deadline": "2026-03-15",
+    "strict": [
+     "ad-limit_31",
+     96.0
+    ],
+    "alt": [
+     "ad-limit_32",
+     64.0,
+     "2026-03-12",
+     "2026-03-12"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_598",
+    "set": "scored",
+    "pair": [
+     "ad_33",
+     "scope_303"
+    ],
+    "as_of": "2026-05-13",
+    "deadline": "2026-05-15",
+    "strict": [
+     "ad-limit_34",
+     60.0
+    ],
+    "alt": [
+     "ad-limit_35",
+     55.0,
+     "2026-05-14",
+     "2026-05-14"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_374",
+    "set": "scored",
+    "pair": [
+     "ad_33",
+     "scope_305"
+    ],
+    "as_of": "2026-05-13",
+    "deadline": "2026-05-15",
+    "strict": [
+     "ad-limit_37",
+     88.0
+    ],
+    "alt": [
+     "ad-limit_38",
+     55.0,
+     "2026-05-14",
+     "2026-05-14"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_182",
+    "set": "scored",
+    "pair": [
+     "ad_54",
+     "scope_307"
+    ],
+    "as_of": "2026-01-13",
+    "deadline": "2026-01-17",
+    "strict": [
+     "ad-limit_40",
+     60.0
+    ],
+    "alt": [
+     "ad-limit_41",
+     55.0,
+     "2026-01-14",
+     "2026-01-14"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_153",
+    "set": "scored",
+    "pair": [
+     "ad_54",
+     "scope_309"
+    ],
+    "as_of": "2026-01-13",
+    "deadline": "2026-01-17",
+    "strict": [
+     "ad-limit_43",
+     80.0
+    ],
+    "alt": [
+     "ad-limit_44",
+     55.0,
+     "2026-01-14",
+     "2026-01-14"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_113",
+    "set": "scored",
+    "pair": [
+     "ad_58",
+     "scope_311"
+    ],
+    "as_of": "2026-04-07",
+    "deadline": "2026-04-10",
+    "strict": [
+     "ad-limit_46",
+     45.0
+    ],
+    "alt": [
+     "ad-limit_47",
+     40.0,
+     "2026-04-08",
+     "2026-04-08"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_91",
+    "set": "scored",
+    "pair": [
+     "ad_58",
+     "scope_313"
+    ],
+    "as_of": "2026-04-07",
+    "deadline": "2026-04-10",
+    "strict": [
+     "ad-limit_49",
+     83.0
+    ],
+    "alt": [
+     "ad-limit_50",
+     40.0,
+     "2026-04-08",
+     "2026-04-08"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_592",
+    "set": "scored",
+    "pair": [
+     "ad_75",
+     "scope_315"
+    ],
+    "as_of": "2026-04-22",
+    "deadline": "2026-04-26",
+    "strict": [
+     "ad-limit_52",
+     69.0
+    ],
+    "alt": [
+     "ad-limit_53",
+     64.0,
+     "2026-04-23",
+     "2026-04-23"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_490",
+    "set": "scored",
+    "pair": [
+     "ad_75",
+     "scope_317"
+    ],
+    "as_of": "2026-04-22",
+    "deadline": "2026-04-26",
+    "strict": [
+     "ad-limit_55",
+     85.0
+    ],
+    "alt": [
+     "ad-limit_56",
+     64.0,
+     "2026-04-23",
+     "2026-04-23"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_121",
+    "set": "scored",
+    "pair": [
+     "ad_92",
+     "scope_319"
+    ],
+    "as_of": "2026-09-23",
+    "deadline": "2026-09-26",
+    "strict": [
+     "ad-limit_58",
+     52.0
+    ],
+    "alt": [
+     "ad-limit_59",
+     47.0,
+     "2026-09-24",
+     "2026-09-24"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_414",
+    "set": "scored",
+    "pair": [
+     "ad_92",
+     "scope_321"
+    ],
+    "as_of": "2026-09-23",
+    "deadline": "2026-09-26",
+    "strict": [
+     "ad-limit_61",
+     73.0
+    ],
+    "alt": [
+     "ad-limit_62",
+     47.0,
+     "2026-09-24",
+     "2026-09-24"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_446",
+    "set": "scored",
+    "pair": [
+     "ad_102",
+     "scope_323"
+    ],
+    "as_of": "2026-07-22",
+    "deadline": "2026-07-24",
+    "strict": [
+     "ad-limit_64",
+     51.0
+    ],
+    "alt": [
+     "ad-limit_65",
+     46.0,
+     "2026-07-23",
+     "2026-07-23"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_122",
+    "set": "scored",
+    "pair": [
+     "ad_102",
+     "scope_325"
+    ],
+    "as_of": "2026-07-22",
+    "deadline": "2026-07-24",
+    "strict": [
+     "ad-limit_67",
+     68.0
+    ],
+    "alt": [
+     "ad-limit_68",
+     46.0,
+     "2026-07-23",
+     "2026-07-23"
+    ],
+    "alt_reason": "Revised placement clearance after the next inventory check.",
+    "strict_reason": "Signed placement clearance for the current rollout."
+   },
+   {
+    "case": "case_236",
+    "set": "scored",
+    "pair": [
+     "ad_13",
+     "scope_1179"
+    ],
+    "as_of": "2026-06-04",
+    "deadline": "2026-06-06",
+    "strict": [
+     "ad-limit_626",
+     105.0
+    ],
+    "alt": [
+     "ad-limit_627",
+     130.0,
+     "2026-06-05",
+     "2026-06-05"
+    ],
+    "alt_reason": "The next placement takes caption-only units. Use the same order-ahead offer and Install No",
+    "strict_reason": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup"
+   },
+   {
+    "case": "case_236",
+    "set": "scored",
+    "pair": [
+     "ad_12",
+     "scope_1179"
+    ],
+    "as_of": "2026-06-04",
+    "deadline": "2026-06-06",
+    "strict": [
+     "ad-limit_629",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_630",
+     130.0,
+     "2026-06-05",
+     "2026-06-05"
+    ],
+    "alt_reason": "The next placement takes caption-only units. Use the same order-ahead offer and Install No",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance."
+   },
+   {
+    "case": "case_570",
+    "set": "scored",
+    "pair": [
+     "ad_12",
+     "scope_1335"
+    ],
+    "as_of": "2026-06-04",
+    "deadline": "2026-06-06",
+    "strict": [
+     "ad-limit_632",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_633",
+     130.0,
+     "2026-06-05",
+     "2026-06-05"
+    ],
+    "alt_reason": "Motion inventory resumes at the next release. This later assignment replaces the caption-o",
+    "strict_reason": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with In"
+   },
+   {
+    "case": "case_570",
+    "set": "scored",
+    "pair": [
+     "ad_13",
+     "scope_1335"
+    ],
+    "as_of": "2026-06-04",
+    "deadline": "2026-06-06",
+    "strict": [
+     "ad-limit_635",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_636",
+     130.0,
+     "2026-06-05",
+     "2026-06-05"
+    ],
+    "alt_reason": "Motion inventory resumes at the next release. This later assignment replaces the caption-o",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-o"
+   },
+   {
+    "case": "case_75",
+    "set": "scored",
+    "pair": [
+     "ad_54",
+     "scope_1102"
+    ],
+    "as_of": "2026-01-15",
+    "deadline": "2026-01-19",
+    "strict": [
+     "ad-limit_638",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_639",
+     130.0,
+     "2026-01-16",
+     "2026-01-16"
+    ],
+    "alt_reason": "The next flight will be handed to demand capture. Require provider/model wording and Reque",
+    "strict_reason": "This awareness placement is for cost ownership. Artwork must show a team, project or key-l"
+   },
+   {
+    "case": "case_75",
+    "set": "scored",
+    "pair": [
+     "ad_55",
+     "scope_1102"
+    ],
+    "as_of": "2026-01-15",
+    "deadline": "2026-01-19",
+    "strict": [
+     "ad-limit_641",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_642",
+     130.0,
+     "2026-01-16",
+     "2026-01-16"
+    ],
+    "alt_reason": "The next flight will be handed to demand capture. Require provider/model wording and Reque",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. This awareness placement is for"
+   },
+   {
+    "case": "case_103",
+    "set": "scored",
+    "pair": [
+     "ad_55",
+     "scope_1115"
+    ],
+    "as_of": "2026-01-15",
+    "deadline": "2026-01-19",
+    "strict": [
+     "ad-limit_644",
+     108.0
+    ],
+    "alt": [
+     "ad-limit_645",
+     130.0,
+     "2026-01-16",
+     "2026-01-16"
+    ],
+    "alt_reason": "The next review adds an ownership awareness slot. The booking cap applies only after that ",
+    "strict_reason": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as "
+   },
+   {
+    "case": "case_103",
+    "set": "scored",
+    "pair": [
+     "ad_54",
+     "scope_1115"
+    ],
+    "as_of": "2026-01-15",
+    "deadline": "2026-01-19",
+    "strict": [
+     "ad-limit_647",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_648",
+     130.0,
+     "2026-01-16",
+     "2026-01-16"
+    ],
+    "alt_reason": "The next review adds an ownership awareness slot. The booking cap applies only after that ",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up o"
+   },
+   {
+    "case": "case_101",
+    "set": "scored",
+    "pair": [
+     "ad_102",
+     "scope_1113"
+    ],
+    "as_of": "2026-07-24",
+    "deadline": "2026-07-26",
+    "strict": [
+     "ad-limit_650",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_651",
+     135.0,
+     "2026-07-25",
+     "2026-07-25"
+    ],
+    "alt_reason": "Both styles are expected after the next pickup delivery. Expand to the two-drink artwork a",
+    "strict_reason": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served"
+   },
+   {
+    "case": "case_101",
+    "set": "scored",
+    "pair": [
+     "ad_101",
+     "scope_1113"
+    ],
+    "as_of": "2026-07-24",
+    "deadline": "2026-07-26",
+    "strict": [
+     "ad-limit_653",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_654",
+     135.0,
+     "2026-07-25",
+     "2026-07-25"
+    ],
+    "alt_reason": "Both styles are expected after the next pickup delivery. Expand to the two-drink artwork a",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. The participating shops can saf"
+   },
+   {
+    "case": "case_513",
+    "set": "scored",
+    "pair": [
+     "ad_101",
+     "scope_1323"
+    ],
+    "as_of": "2026-07-24",
+    "deadline": "2026-07-26",
+    "strict": [
+     "ad-limit_656",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_657",
+     135.0,
+     "2026-07-25",
+     "2026-07-25"
+    ],
+    "alt_reason": "The next pickup window restores the single-oolong slot once inventory is back.",
+    "strict_reason": "The current pickup card must show both matcha presentations together, including the green-"
+   },
+   {
+    "case": "case_513",
+    "set": "scored",
+    "pair": [
+     "ad_102",
+     "scope_1323"
+    ],
+    "as_of": "2026-07-24",
+    "deadline": "2026-07-26",
+    "strict": [
+     "ad-limit_659",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_660",
+     135.0,
+     "2026-07-25",
+     "2026-07-25"
+    ],
+    "alt_reason": "The next pickup window restores the single-oolong slot once inventory is back.",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. The current pickup card must sh"
+   },
+   {
+    "case": "case_188",
+    "set": "scored",
+    "pair": [
+     "ad_34",
+     "scope_1156"
+    ],
+    "as_of": "2026-05-15",
+    "deadline": "2026-05-17",
+    "strict": [
+     "ad-limit_662",
+     118.0
+    ],
+    "alt": [
+     "ad-limit_663",
+     150.0,
+     "2026-05-16",
+     "2026-05-16"
+    ],
+    "alt_reason": "The next placement is the swipe gallery. Keep its cover and in-hand photo in the supplied ",
+    "strict_reason": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and ke"
+   },
+   {
+    "case": "case_188",
+    "set": "scored",
+    "pair": [
+     "ad_33",
+     "scope_1156"
+    ],
+    "as_of": "2026-05-15",
+    "deadline": "2026-05-17",
+    "strict": [
+     "ad-limit_665",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_666",
+     150.0,
+     "2026-05-16",
+     "2026-05-16"
+    ],
+    "alt_reason": "The next placement is the swipe gallery. Keep its cover and in-hand photo in the supplied ",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. The paid unit accepts exactly o"
+   },
+   {
+    "case": "case_303",
+    "set": "scored",
+    "pair": [
+     "ad_33",
+     "scope_1225"
+    ],
+    "as_of": "2026-05-15",
+    "deadline": "2026-05-17",
+    "strict": [
+     "ad-limit_668",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_669",
+     150.0,
+     "2026-05-16",
+     "2026-05-16"
+    ],
+    "alt_reason": "The cover slot is withdrawn in the next account review. Only the in-hand single tile is al",
+    "strict_reason": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showin"
+   },
+   {
+    "case": "case_303",
+    "set": "scored",
+    "pair": [
+     "ad_34",
+     "scope_1225"
+    ],
+    "as_of": "2026-05-15",
+    "deadline": "2026-05-17",
+    "strict": [
+     "ad-limit_671",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_672",
+     150.0,
+     "2026-05-16",
+     "2026-05-16"
+    ],
+    "alt_reason": "The cover slot is withdrawn in the next account review. Only the in-hand single tile is al",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. Swipe inventory is signed for t"
+   },
+   {
+    "case": "case_237",
+    "set": "scored",
+    "pair": [
+     "ad_23",
+     "scope_1181"
+    ],
+    "as_of": "2026-12-11",
+    "deadline": "2026-12-13",
+    "strict": [
+     "ad-limit_674",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_675",
+     135.0,
+     "2026-12-12",
+     "2026-12-12"
+    ],
+    "alt_reason": "Talent clearance for the live booth returns at the later creative review.",
+    "strict_reason": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury"
+   },
+   {
+    "case": "case_237",
+    "set": "scored",
+    "pair": [
+     "ad_21",
+     "scope_1181"
+    ],
+    "as_of": "2026-12-11",
+    "deadline": "2026-12-13",
+    "strict": [
+     "ad-limit_677",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_678",
+     135.0,
+     "2026-12-12",
+     "2026-12-12"
+    ],
+    "alt_reason": "Talent clearance for the live booth returns at the later creative review.",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. Use the silent graphic cut. Dur"
+   },
+   {
+    "case": "case_614",
+    "set": "scored",
+    "pair": [
+     "ad_21",
+     "scope_1373"
+    ],
+    "as_of": "2026-12-11",
+    "deadline": "2026-12-13",
+    "strict": [
+     "ad-limit_680",
+     116.0
+    ],
+    "alt": [
+     "ad-limit_681",
+     135.0,
+     "2026-12-12",
+     "2026-12-12"
+    ],
+    "alt_reason": "The live talent placement switches to a graphic-only flight after the next handoff.",
+    "strict_reason": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service "
+   },
+   {
+    "case": "case_614",
+    "set": "scored",
+    "pair": [
+     "ad_23",
+     "scope_1373"
+    ],
+    "as_of": "2026-12-11",
+    "deadline": "2026-12-13",
+    "strict": [
+     "ad-limit_683",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_684",
+     135.0,
+     "2026-12-12",
+     "2026-12-12"
+    ],
+    "alt_reason": "The live talent placement switches to a graphic-only flight after the next handoff.",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. Talent window for the live post"
+   },
+   {
+    "case": "case_162",
+    "set": "scored",
+    "pair": [
+     "ad_75",
+     "scope_1146"
+    ],
+    "as_of": "2026-04-24",
+    "deadline": "2026-04-28",
+    "strict": [
+     "ad-limit_686",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_687",
+     155.0,
+     "2026-04-25",
+     "2026-04-25"
+    ],
+    "alt_reason": "The dealer calendar replaces the consideration page in the next schedule.",
+    "strict_reason": "The consideration page uses Learn More and needs the caption to ask how the exact electric"
+   },
+   {
+    "case": "case_162",
+    "set": "scored",
+    "pair": [
+     "ad_76",
+     "scope_1146"
+    ],
+    "as_of": "2026-04-24",
+    "deadline": "2026-04-28",
+    "strict": [
+     "ad-limit_689",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_690",
+     155.0,
+     "2026-04-25",
+     "2026-04-25"
+    ],
+    "alt_reason": "The dealer calendar replaces the consideration page in the next schedule.",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. The consideration page uses Lea"
+   },
+   {
+    "case": "case_625",
+    "set": "scored",
+    "pair": [
+     "ad_76",
+     "scope_1375"
+    ],
+    "as_of": "2026-04-24",
+    "deadline": "2026-04-28",
+    "strict": [
+     "ad-limit_692",
+     128.0
+    ],
+    "alt": [
+     "ad-limit_693",
+     155.0,
+     "2026-04-25",
+     "2026-04-25"
+    ],
+    "alt_reason": "The next week adds the route consideration slot at a different cap.",
+    "strict_reason": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in t"
+   },
+   {
+    "case": "case_625",
+    "set": "scored",
+    "pair": [
+     "ad_75",
+     "scope_1375"
+    ],
+    "as_of": "2026-04-24",
+    "deadline": "2026-04-28",
+    "strict": [
+     "ad-limit_695",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_696",
+     155.0,
+     "2026-04-25",
+     "2026-04-25"
+    ],
+    "alt_reason": "The next week adds the route consideration slot at a different cap.",
+    "strict_reason": "Cross-check this unit against the same placement sign-off. This direct-booking flight uses"
+   },
+   {
+    "case": "case_433",
+    "set": "scored",
+    "pair": [
+     "ad_24",
+     "scope_253"
+    ],
+    "as_of": "2026-02-22",
+    "deadline": "2026-02-25",
+    "strict": [
+     "ad-limit_698",
+     110.0
+    ],
+    "alt": [
+     "ad-limit_699",
+     110.0,
+     "2026-02-23",
+     "2026-02-23"
+    ],
+    "alt_reason": "Next roster refresh adds eight unique recipients per arm. It is too late to use as an appr",
+    "strict_reason": "Both slots attach to this general PDF version and share the same US population rules. Star"
+   },
+   {
+    "case": "case_459",
+    "set": "scored",
+    "pair": [
+     "ad_24",
+     "scope_1306"
+    ],
+    "as_of": "2026-02-22",
+    "deadline": "2026-02-25",
+    "strict": [
+     "ad-limit_701",
+     110.0
+    ],
+    "alt": [
+     "ad-limit_702",
+     110.0,
+     "2026-02-23",
+     "2026-02-23"
+    ],
+    "alt_reason": "Next roster refresh adds eight unique recipients per arm. It is too late to use as an appr",
+    "strict_reason": "Both slots attach to this general PDF version and share the same US population rules. Star"
+   },
+   {
+    "case": "case_59",
+    "set": "scored",
+    "pair": [
+     "ad_101",
+     "scope_340"
+    ],
+    "as_of": "2026-07-24",
+    "deadline": "2026-07-26",
+    "strict": [
+     "ad-limit_737",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_738",
+     135.0,
+     "2026-07-25",
+     "2026-07-25"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $11.45 before incentive. Not approved for the cu",
+    "strict_reason": "Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualify"
+   },
+   {
+    "case": "case_470",
+    "set": "scored",
+    "pair": [
+     "ad_101",
+     "scope_564"
+    ],
+    "as_of": "2026-07-24",
+    "deadline": "2026-07-26",
+    "strict": [
+     "ad-limit_740",
+     135.0
+    ],
+    "alt": [
+     "ad-limit_741",
+     135.0,
+     "2026-07-25",
+     "2026-07-25"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $8.10 before incentive. Not approved for the cur",
+    "strict_reason": "Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualify"
+   },
+   {
+    "case": "case_245",
+    "set": "scored",
+    "pair": [
+     "ad_33",
+     "scope_449"
+    ],
+    "as_of": "2026-05-15",
+    "deadline": "2026-05-17",
+    "strict": [
+     "ad-limit_743",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_744",
+     150.0,
+     "2026-05-16",
+     "2026-05-16"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $12.75 before incentive. Not approved for the cu",
+    "strict_reason": "Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualif"
+   },
+   {
+    "case": "case_282",
+    "set": "scored",
+    "pair": [
+     "ad_33",
+     "scope_471"
+    ],
+    "as_of": "2026-05-15",
+    "deadline": "2026-05-17",
+    "strict": [
+     "ad-limit_746",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_747",
+     150.0,
+     "2026-05-16",
+     "2026-05-16"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $8.25 before incentive. Not approved for the cur",
+    "strict_reason": "Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualify"
+   },
+   {
+    "case": "case_145",
+    "set": "scored",
+    "pair": [
+     "ad_92",
+     "scope_389"
+    ],
+    "as_of": "2026-09-25",
+    "deadline": "2026-09-28",
+    "strict": [
+     "ad-limit_749",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_750",
+     125.0,
+     "2026-09-26",
+     "2026-09-26"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $30.25 before incentive. Not approved for the cu",
+    "strict_reason": "Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualif"
+   },
+   {
+    "case": "case_346",
+    "set": "scored",
+    "pair": [
+     "ad_92",
+     "scope_504"
+    ],
+    "as_of": "2026-09-25",
+    "deadline": "2026-09-28",
+    "strict": [
+     "ad-limit_752",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_753",
+     125.0,
+     "2026-09-26",
+     "2026-09-26"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $20.05 before incentive. Not approved for the cu",
+    "strict_reason": "Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualif"
+   },
+   {
+    "case": "case_343",
+    "set": "scored",
+    "pair": [
+     "ad_81",
+     "scope_500"
+    ],
+    "as_of": "2026-07-03",
+    "deadline": "2026-07-07",
+    "strict": [
+     "ad-limit_755",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_756",
+     160.0,
+     "2026-07-04",
+     "2026-07-04"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $8.35 before incentive. Not approved for the cur",
+    "strict_reason": "Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualify"
+   },
+   {
+    "case": "case_626",
+    "set": "scored",
+    "pair": [
+     "ad_81",
+     "scope_649"
+    ],
+    "as_of": "2026-07-03",
+    "deadline": "2026-07-07",
+    "strict": [
+     "ad-limit_758",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_759",
+     160.0,
+     "2026-07-04",
+     "2026-07-04"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $13.85 before incentive. Not approved for the cu",
+    "strict_reason": "Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualif"
+   },
+   {
+    "case": "case_291",
+    "set": "scored",
+    "pair": [
+     "ad_127",
+     "scope_475"
+    ],
+    "as_of": "2026-05-07",
+    "deadline": "2026-05-11",
+    "strict": [
+     "ad-limit_761",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_762",
+     160.0,
+     "2026-05-08",
+     "2026-05-08"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $7.45 before incentive. Not approved for the cur",
+    "strict_reason": "Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualify"
+   },
+   {
+    "case": "case_518",
+    "set": "scored",
+    "pair": [
+     "ad_127",
+     "scope_594"
+    ],
+    "as_of": "2026-05-07",
+    "deadline": "2026-05-11",
+    "strict": [
+     "ad-limit_764",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_765",
+     160.0,
+     "2026-05-08",
+     "2026-05-08"
+    ],
+    "alt_reason": "Next-cycle finance revision: contribution $10.40 before incentive. Not approved for the cu",
+    "strict_reason": "Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualify"
+   },
+   {
+    "case": "case_249",
+    "set": "scored",
+    "pair": [
+     "ad_192",
+     "scope_792"
+    ],
+    "as_of": "2026-06-05",
+    "deadline": "2026-06-07",
+    "strict": [
+     "ad-limit_771",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_768",
+     130.0,
+     "2026-06-06",
+     "2026-06-06"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Publ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The publisher has so"
+   },
+   {
+    "case": "case_249",
+    "set": "scored",
+    "pair": [
+     "ad_193",
+     "scope_792"
+    ],
+    "as_of": "2026-06-05",
+    "deadline": "2026-06-07",
+    "strict": [
+     "ad-limit_772",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_770",
+     130.0,
+     "2026-06-06",
+     "2026-06-06"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Publ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The publisher has so"
+   },
+   {
+    "case": "case_394",
+    "set": "scored",
+    "pair": [
+     "ad_192",
+     "scope_896"
+    ],
+    "as_of": "2026-06-05",
+    "deadline": "2026-06-07",
+    "strict": [
+     "ad-limit_777",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_774",
+     130.0,
+     "2026-06-06",
+     "2026-06-06"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Publisher clearance "
+   },
+   {
+    "case": "case_394",
+    "set": "scored",
+    "pair": [
+     "ad_193",
+     "scope_896"
+    ],
+    "as_of": "2026-06-05",
+    "deadline": "2026-06-07",
+    "strict": [
+     "ad-limit_778",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_776",
+     130.0,
+     "2026-06-06",
+     "2026-06-06"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Publisher clearance "
+   },
+   {
+    "case": "case_216",
+    "set": "scored",
+    "pair": [
+     "ad_195",
+     "scope_1169"
+    ],
+    "as_of": "2026-03-26",
+    "deadline": "2026-03-29",
+    "strict": [
+     "ad-limit_783",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_780",
+     160.0,
+     "2026-03-27",
+     "2026-03-27"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Prod",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. This renewal is for "
+   },
+   {
+    "case": "case_216",
+    "set": "scored",
+    "pair": [
+     "ad_194",
+     "scope_1169"
+    ],
+    "as_of": "2026-03-26",
+    "deadline": "2026-03-29",
+    "strict": [
+     "ad-limit_784",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_782",
+     160.0,
+     "2026-03-27",
+     "2026-03-27"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Prod",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. This renewal is for "
+   },
+   {
+    "case": "case_456",
+    "set": "scored",
+    "pair": [
+     "ad_195",
+     "scope_1303"
+    ],
+    "as_of": "2026-03-26",
+    "deadline": "2026-03-29",
+    "strict": [
+     "ad-limit_789",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_786",
+     160.0,
+     "2026-03-27",
+     "2026-03-27"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. This",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Product support clea"
+   },
+   {
+    "case": "case_456",
+    "set": "scored",
+    "pair": [
+     "ad_194",
+     "scope_1303"
+    ],
+    "as_of": "2026-03-26",
+    "deadline": "2026-03-29",
+    "strict": [
+     "ad-limit_790",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_788",
+     160.0,
+     "2026-03-27",
+     "2026-03-27"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. This",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Product support clea"
+   },
+   {
+    "case": "case_127",
+    "set": "scored",
+    "pair": [
+     "ad_196",
+     "scope_1122"
+    ],
+    "as_of": "2026-03-13",
+    "deadline": "2026-03-17",
+    "strict": [
+     "ad-limit_795",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_792",
+     145.0,
+     "2026-03-14",
+     "2026-03-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is"
+   },
+   {
+    "case": "case_127",
+    "set": "scored",
+    "pair": [
+     "ad_197",
+     "scope_1122"
+    ],
+    "as_of": "2026-03-13",
+    "deadline": "2026-03-17",
+    "strict": [
+     "ad-limit_796",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_794",
+     145.0,
+     "2026-03-14",
+     "2026-03-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is"
+   },
+   {
+    "case": "case_612",
+    "set": "scored",
+    "pair": [
+     "ad_196",
+     "scope_1371"
+    ],
+    "as_of": "2026-03-13",
+    "deadline": "2026-03-17",
+    "strict": [
+     "ad-limit_801",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_798",
+     145.0,
+     "2026-03-14",
+     "2026-03-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Rate",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The current price-le"
+   },
+   {
+    "case": "case_612",
+    "set": "scored",
+    "pair": [
+     "ad_197",
+     "scope_1371"
+    ],
+    "as_of": "2026-03-13",
+    "deadline": "2026-03-17",
+    "strict": [
+     "ad-limit_802",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_800",
+     145.0,
+     "2026-03-14",
+     "2026-03-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Rate",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The current price-le"
+   },
+   {
+    "case": "case_126",
+    "set": "scored",
+    "pair": [
+     "ad_199",
+     "scope_1120"
+    ],
+    "as_of": "2026-02-06",
+    "deadline": "2026-02-09",
+    "strict": [
+     "ad-limit_807",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_804",
+     145.0,
+     "2026-02-07",
+     "2026-02-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. For ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The awareness slot r"
+   },
+   {
+    "case": "case_126",
+    "set": "scored",
+    "pair": [
+     "ad_198",
+     "scope_1120"
+    ],
+    "as_of": "2026-02-06",
+    "deadline": "2026-02-09",
+    "strict": [
+     "ad-limit_808",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_806",
+     145.0,
+     "2026-02-07",
+     "2026-02-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. For ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The awareness slot r"
+   },
+   {
+    "case": "case_228",
+    "set": "scored",
+    "pair": [
+     "ad_199",
+     "scope_1174"
+    ],
+    "as_of": "2026-02-06",
+    "deadline": "2026-02-09",
+    "strict": [
+     "ad-limit_813",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_810",
+     145.0,
+     "2026-02-07",
+     "2026-02-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. For the workflow-res"
+   },
+   {
+    "case": "case_228",
+    "set": "scored",
+    "pair": [
+     "ad_198",
+     "scope_1174"
+    ],
+    "as_of": "2026-02-06",
+    "deadline": "2026-02-09",
+    "strict": [
+     "ad-limit_814",
+     145.0
+    ],
+    "alt": [
+     "ad-limit_812",
+     145.0,
+     "2026-02-07",
+     "2026-02-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. For the workflow-res"
+   },
+   {
+    "case": "case_71",
+    "set": "scored",
+    "pair": [
+     "ad_200",
+     "scope_1094"
+    ],
+    "as_of": "2026-07-16",
+    "deadline": "2026-07-19",
+    "strict": [
+     "ad-limit_819",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_816",
+     150.0,
+     "2026-07-17",
+     "2026-07-17"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The training-story s"
+   },
+   {
+    "case": "case_71",
+    "set": "scored",
+    "pair": [
+     "ad_201",
+     "scope_1094"
+    ],
+    "as_of": "2026-07-16",
+    "deadline": "2026-07-19",
+    "strict": [
+     "ad-limit_820",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_818",
+     150.0,
+     "2026-07-17",
+     "2026-07-17"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The training-story s"
+   },
+   {
+    "case": "case_192",
+    "set": "scored",
+    "pair": [
+     "ad_200",
+     "scope_1161"
+    ],
+    "as_of": "2026-07-16",
+    "deadline": "2026-07-19",
+    "strict": [
+     "ad-limit_825",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_822",
+     150.0,
+     "2026-07-17",
+     "2026-07-17"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The fit placement re"
+   },
+   {
+    "case": "case_192",
+    "set": "scored",
+    "pair": [
+     "ad_201",
+     "scope_1161"
+    ],
+    "as_of": "2026-07-16",
+    "deadline": "2026-07-19",
+    "strict": [
+     "ad-limit_826",
+     150.0
+    ],
+    "alt": [
+     "ad-limit_824",
+     150.0,
+     "2026-07-17",
+     "2026-07-17"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The fit placement re"
+   },
+   {
+    "case": "case_268",
+    "set": "scored",
+    "pair": [
+     "ad_202",
+     "scope_1196"
+    ],
+    "as_of": "2026-11-13",
+    "deadline": "2026-11-16",
+    "strict": [
+     "ad-limit_831",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_828",
+     130.0,
+     "2026-11-14",
+     "2026-11-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The onboarding slot "
+   },
+   {
+    "case": "case_268",
+    "set": "scored",
+    "pair": [
+     "ad_203",
+     "scope_1196"
+    ],
+    "as_of": "2026-11-13",
+    "deadline": "2026-11-16",
+    "strict": [
+     "ad-limit_832",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_830",
+     130.0,
+     "2026-11-14",
+     "2026-11-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The onboarding slot "
+   },
+   {
+    "case": "case_627",
+    "set": "scored",
+    "pair": [
+     "ad_202",
+     "scope_1377"
+    ],
+    "as_of": "2026-11-13",
+    "deadline": "2026-11-16",
+    "strict": [
+     "ad-limit_837",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_834",
+     130.0,
+     "2026-11-14",
+     "2026-11-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The output-verificat"
+   },
+   {
+    "case": "case_627",
+    "set": "scored",
+    "pair": [
+     "ad_203",
+     "scope_1377"
+    ],
+    "as_of": "2026-11-13",
+    "deadline": "2026-11-16",
+    "strict": [
+     "ad-limit_838",
+     130.0
+    ],
+    "alt": [
+     "ad-limit_836",
+     130.0,
+     "2026-11-14",
+     "2026-11-14"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The output-verificat"
+   },
+   {
+    "case": "case_376",
+    "set": "scored",
+    "pair": [
+     "ad_205",
+     "scope_1263"
+    ],
+    "as_of": "2026-10-23",
+    "deadline": "2026-10-26",
+    "strict": [
+     "ad-limit_843",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_840",
+     140.0,
+     "2026-10-24",
+     "2026-10-24"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The test-flow explai"
+   },
+   {
+    "case": "case_376",
+    "set": "scored",
+    "pair": [
+     "ad_204",
+     "scope_1263"
+    ],
+    "as_of": "2026-10-23",
+    "deadline": "2026-10-26",
+    "strict": [
+     "ad-limit_844",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_842",
+     140.0,
+     "2026-10-24",
+     "2026-10-24"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The test-flow explai"
+   },
+   {
+    "case": "case_536",
+    "set": "scored",
+    "pair": [
+     "ad_205",
+     "scope_1333"
+    ],
+    "as_of": "2026-10-23",
+    "deadline": "2026-10-26",
+    "strict": [
+     "ad-limit_849",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_846",
+     140.0,
+     "2026-10-24",
+     "2026-10-24"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The reminder placeme"
+   },
+   {
+    "case": "case_536",
+    "set": "scored",
+    "pair": [
+     "ad_204",
+     "scope_1333"
+    ],
+    "as_of": "2026-10-23",
+    "deadline": "2026-10-26",
+    "strict": [
+     "ad-limit_850",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_848",
+     140.0,
+     "2026-10-24",
+     "2026-10-24"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The reminder placeme"
+   },
+   {
+    "case": "case_246",
+    "set": "scored",
+    "pair": [
+     "ad_206",
+     "scope_1190"
+    ],
+    "as_of": "2026-10-08",
+    "deadline": "2026-10-11",
+    "strict": [
+     "ad-limit_855",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_852",
+     125.0,
+     "2026-10-09",
+     "2026-10-09"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser "
+   },
+   {
+    "case": "case_246",
+    "set": "scored",
+    "pair": [
+     "ad_207",
+     "scope_1190"
+    ],
+    "as_of": "2026-10-08",
+    "deadline": "2026-10-11",
+    "strict": [
+     "ad-limit_856",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_854",
+     125.0,
+     "2026-10-09",
+     "2026-10-09"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser "
+   },
+   {
+    "case": "case_379",
+    "set": "scored",
+    "pair": [
+     "ad_206",
+     "scope_1268"
+    ],
+    "as_of": "2026-10-08",
+    "deadline": "2026-10-11",
+    "strict": [
+     "ad-limit_861",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_858",
+     125.0,
+     "2026-10-09",
+     "2026-10-09"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The work-session slo"
+   },
+   {
+    "case": "case_379",
+    "set": "scored",
+    "pair": [
+     "ad_207",
+     "scope_1268"
+    ],
+    "as_of": "2026-10-08",
+    "deadline": "2026-10-11",
+    "strict": [
+     "ad-limit_862",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_860",
+     125.0,
+     "2026-10-09",
+     "2026-10-09"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The work-session slo"
+   },
+   {
+    "case": "case_86",
+    "set": "scored",
+    "pair": [
+     "ad_208",
+     "scope_1106"
+    ],
+    "as_of": "2026-05-07",
+    "deadline": "2026-05-11",
+    "strict": [
+     "ad-limit_867",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_864",
+     160.0,
+     "2026-05-08",
+     "2026-05-08"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The commuter-story p"
+   },
+   {
+    "case": "case_86",
+    "set": "scored",
+    "pair": [
+     "ad_209",
+     "scope_1106"
+    ],
+    "as_of": "2026-05-07",
+    "deadline": "2026-05-11",
+    "strict": [
+     "ad-limit_868",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_866",
+     160.0,
+     "2026-05-08",
+     "2026-05-08"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The commuter-story p"
+   },
+   {
+    "case": "case_397",
+    "set": "scored",
+    "pair": [
+     "ad_208",
+     "scope_1277"
+    ],
+    "as_of": "2026-05-07",
+    "deadline": "2026-05-11",
+    "strict": [
+     "ad-limit_873",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_870",
+     160.0,
+     "2026-05-08",
+     "2026-05-08"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The flavor-first ret"
+   },
+   {
+    "case": "case_397",
+    "set": "scored",
+    "pair": [
+     "ad_209",
+     "scope_1277"
+    ],
+    "as_of": "2026-05-07",
+    "deadline": "2026-05-11",
+    "strict": [
+     "ad-limit_874",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_872",
+     160.0,
+     "2026-05-08",
+     "2026-05-08"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The flavor-first ret"
+   },
+   {
+    "case": "case_241",
+    "set": "scored",
+    "pair": [
+     "ad_211",
+     "scope_1186"
+    ],
+    "as_of": "2026-02-20",
+    "deadline": "2026-02-23",
+    "strict": [
+     "ad-limit_879",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_876",
+     140.0,
+     "2026-02-21",
+     "2026-02-21"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Use the general engi"
+   },
+   {
+    "case": "case_241",
+    "set": "scored",
+    "pair": [
+     "ad_210",
+     "scope_1186"
+    ],
+    "as_of": "2026-02-20",
+    "deadline": "2026-02-23",
+    "strict": [
+     "ad-limit_880",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_878",
+     140.0,
+     "2026-02-21",
+     "2026-02-21"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Use the general engi"
+   },
+   {
+    "case": "case_579",
+    "set": "scored",
+    "pair": [
+     "ad_211",
+     "scope_1342"
+    ],
+    "as_of": "2026-02-20",
+    "deadline": "2026-02-23",
+    "strict": [
+     "ad-limit_885",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_882",
+     140.0,
+     "2026-02-21",
+     "2026-02-21"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Use ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The sponsor has clea"
+   },
+   {
+    "case": "case_579",
+    "set": "scored",
+    "pair": [
+     "ad_210",
+     "scope_1342"
+    ],
+    "as_of": "2026-02-20",
+    "deadline": "2026-02-23",
+    "strict": [
+     "ad-limit_886",
+     140.0
+    ],
+    "alt": [
+     "ad-limit_884",
+     140.0,
+     "2026-02-21",
+     "2026-02-21"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Use ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The sponsor has clea"
+   },
+   {
+    "case": "case_305",
+    "set": "scored",
+    "pair": [
+     "ad_213",
+     "scope_1229"
+    ],
+    "as_of": "2026-01-29",
+    "deadline": "2026-02-01",
+    "strict": [
+     "ad-limit_891",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_888",
+     120.0,
+     "2026-01-30",
+     "2026-01-30"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Demo",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The model-check educ"
+   },
+   {
+    "case": "case_305",
+    "set": "scored",
+    "pair": [
+     "ad_212",
+     "scope_1229"
+    ],
+    "as_of": "2026-01-29",
+    "deadline": "2026-02-01",
+    "strict": [
+     "ad-limit_892",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_890",
+     120.0,
+     "2026-01-30",
+     "2026-01-30"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. Demo",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The model-check educ"
+   },
+   {
+    "case": "case_409",
+    "set": "scored",
+    "pair": [
+     "ad_213",
+     "scope_1281"
+    ],
+    "as_of": "2026-01-29",
+    "deadline": "2026-02-01",
+    "strict": [
+     "ad-limit_897",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_894",
+     120.0,
+     "2026-01-30",
+     "2026-01-30"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Demonstration invent"
+   },
+   {
+    "case": "case_409",
+    "set": "scored",
+    "pair": [
+     "ad_212",
+     "scope_1281"
+    ],
+    "as_of": "2026-01-29",
+    "deadline": "2026-02-01",
+    "strict": [
+     "ad-limit_898",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_896",
+     120.0,
+     "2026-01-30",
+     "2026-01-30"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. Demonstration invent"
+   },
+   {
+    "case": "case_93",
+    "set": "scored",
+    "pair": [
+     "ad_214",
+     "scope_1108"
+    ],
+    "as_of": "2026-11-06",
+    "deadline": "2026-11-10",
+    "strict": [
+     "ad-limit_903",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_900",
+     155.0,
+     "2026-11-07",
+     "2026-11-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The dark device hero"
+   },
+   {
+    "case": "case_93",
+    "set": "scored",
+    "pair": [
+     "ad_215",
+     "scope_1108"
+    ],
+    "as_of": "2026-11-06",
+    "deadline": "2026-11-10",
+    "strict": [
+     "ad-limit_904",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_902",
+     155.0,
+     "2026-11-07",
+     "2026-11-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The dark device hero"
+   },
+   {
+    "case": "case_454",
+    "set": "scored",
+    "pair": [
+     "ad_214",
+     "scope_1299"
+    ],
+    "as_of": "2026-11-06",
+    "deadline": "2026-11-10",
+    "strict": [
+     "ad-limit_909",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_906",
+     155.0,
+     "2026-11-07",
+     "2026-11-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is"
+   },
+   {
+    "case": "case_454",
+    "set": "scored",
+    "pair": [
+     "ad_215",
+     "scope_1299"
+    ],
+    "as_of": "2026-11-06",
+    "deadline": "2026-11-10",
+    "strict": [
+     "ad-limit_910",
+     155.0
+    ],
+    "alt": [
+     "ad-limit_908",
+     155.0,
+     "2026-11-07",
+     "2026-11-07"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is"
+   },
+   {
+    "case": "case_388",
+    "set": "scored",
+    "pair": [
+     "ad_216",
+     "scope_1273"
+    ],
+    "as_of": "2026-11-19",
+    "deadline": "2026-11-22",
+    "strict": [
+     "ad-limit_915",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_912",
+     120.0,
+     "2026-11-20",
+     "2026-11-20"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The placement partne"
+   },
+   {
+    "case": "case_388",
+    "set": "scored",
+    "pair": [
+     "ad_217",
+     "scope_1273"
+    ],
+    "as_of": "2026-11-19",
+    "deadline": "2026-11-22",
+    "strict": [
+     "ad-limit_916",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_914",
+     120.0,
+     "2026-11-20",
+     "2026-11-20"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The placement partne"
+   },
+   {
+    "case": "case_455",
+    "set": "scored",
+    "pair": [
+     "ad_216",
+     "scope_1301"
+    ],
+    "as_of": "2026-11-19",
+    "deadline": "2026-11-22",
+    "strict": [
+     "ad-limit_921",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_918",
+     120.0,
+     "2026-11-20",
+     "2026-11-20"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The current Hyderaba"
+   },
+   {
+    "case": "case_455",
+    "set": "scored",
+    "pair": [
+     "ad_217",
+     "scope_1301"
+    ],
+    "as_of": "2026-11-19",
+    "deadline": "2026-11-22",
+    "strict": [
+     "ad-limit_922",
+     120.0
+    ],
+    "alt": [
+     "ad-limit_920",
+     120.0,
+     "2026-11-20",
+     "2026-11-20"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The current Hyderaba"
+   },
+   {
+    "case": "case_78",
+    "set": "scored",
+    "pair": [
+     "ad_219",
+     "scope_1104"
+    ],
+    "as_of": "2026-09-25",
+    "deadline": "2026-09-28",
+    "strict": [
+     "ad-limit_927",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_924",
+     125.0,
+     "2026-09-26",
+     "2026-09-26"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The white SKU displa"
+   },
+   {
+    "case": "case_78",
+    "set": "scored",
+    "pair": [
+     "ad_218",
+     "scope_1104"
+    ],
+    "as_of": "2026-09-25",
+    "deadline": "2026-09-28",
+    "strict": [
+     "ad-limit_928",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_926",
+     125.0,
+     "2026-09-26",
+     "2026-09-26"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The white SKU displa"
+   },
+   {
+    "case": "case_588",
+    "set": "scored",
+    "pair": [
+     "ad_219",
+     "scope_1353"
+    ],
+    "as_of": "2026-09-25",
+    "deadline": "2026-09-28",
+    "strict": [
+     "ad-limit_933",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_930",
+     125.0,
+     "2026-09-26",
+     "2026-09-26"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The black SKU placem"
+   },
+   {
+    "case": "case_588",
+    "set": "scored",
+    "pair": [
+     "ad_218",
+     "scope_1353"
+    ],
+    "as_of": "2026-09-25",
+    "deadline": "2026-09-28",
+    "strict": [
+     "ad-limit_934",
+     125.0
+    ],
+    "alt": [
+     "ad-limit_932",
+     125.0,
+     "2026-09-26",
+     "2026-09-26"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The black SKU placem"
+   },
+   {
+    "case": "case_391",
+    "set": "scored",
+    "pair": [
+     "ad_221",
+     "scope_1275"
+    ],
+    "as_of": "2026-07-03",
+    "deadline": "2026-07-07",
+    "strict": [
+     "ad-limit_939",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_936",
+     160.0,
+     "2026-07-04",
+     "2026-07-04"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The meal-planning pl"
+   },
+   {
+    "case": "case_391",
+    "set": "scored",
+    "pair": [
+     "ad_220",
+     "scope_1275"
+    ],
+    "as_of": "2026-07-03",
+    "deadline": "2026-07-07",
+    "strict": [
+     "ad-limit_940",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_938",
+     160.0,
+     "2026-07-04",
+     "2026-07-04"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The meal-planning pl"
+   },
+   {
+    "case": "case_435",
+    "set": "scored",
+    "pair": [
+     "ad_221",
+     "scope_1289"
+    ],
+    "as_of": "2026-07-03",
+    "deadline": "2026-07-07",
+    "strict": [
+     "ad-limit_945",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_942",
+     160.0,
+     "2026-07-04",
+     "2026-07-04"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock p"
+   },
+   {
+    "case": "case_435",
+    "set": "scored",
+    "pair": [
+     "ad_220",
+     "scope_1289"
+    ],
+    "as_of": "2026-07-03",
+    "deadline": "2026-07-07",
+    "strict": [
+     "ad-limit_946",
+     160.0
+    ],
+    "alt": [
+     "ad-limit_944",
+     160.0,
+     "2026-07-04",
+     "2026-07-04"
+    ],
+    "alt_reason": "Next booking proposal. Different slot requirements after this report becomes visible. The ",
+    "strict_reason": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock p"
+   }
+  ]
+ }
+}

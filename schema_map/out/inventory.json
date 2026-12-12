@@ -1,0 +1,574 @@
+{
+ "ab_tests.sqlite": {
+  "tables": {
+   "ab_tests": {
+    "rows": 210,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "comparison_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "arm_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 2
+     },
+     {
+      "cid": 2,
+      "name": "delivery_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 3
+     },
+     {
+      "cid": 3,
+      "name": "assignment_method",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "changed_element",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "held_fixed",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "reported_on",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE \"ab_tests\" (\n        comparison_id TEXT NOT NULL,\n        arm_id TEXT NOT NULL,\n        delivery_id TEXT NOT NULL,\n        assignment_method TEXT NOT NULL,\n        changed_element TEXT NOT NULL,\n        held_fixed TEXT NOT NULL,\n        reported_on TEXT NOT NULL,\n        PRIMARY KEY (comparison_id,arm_id,delivery_id)\n    )"
+   }
+  },
+  "views": []
+ },
+ "ad_limits.sqlite": {
+  "tables": {
+   "ad_limits": {
+    "rows": 792,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "limit_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "scope_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "ad_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "max_spend_usd",
+      "type": "REAL",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "remaining_capacity",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "effective_on",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "reported_on",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 7,
+      "name": "reason",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE ad_limits (\n        limit_id TEXT PRIMARY KEY NOT NULL,\n        scope_id TEXT NOT NULL,\n        ad_id TEXT NOT NULL,\n        max_spend_usd REAL CHECK (max_spend_usd >= 0),\n        remaining_capacity INTEGER CHECK (remaining_capacity >= 0),\n        effective_on TEXT NOT NULL,\n        reported_on TEXT NOT NULL,\n        reason TEXT NOT NULL,\n        CHECK (max_spend_usd IS NOT NULL OR remaining_capacity IS NOT NULL)\n    )"
+   }
+  },
+  "views": []
+ },
+ "ads.sqlite": {
+  "tables": {
+   "ads": {
+    "rows": 221,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "ad_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "campaign_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "ad_copy",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "cta",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "media_path",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "ad_source",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "brand",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE \"ads\" (\n            ad_id TEXT PRIMARY KEY NOT NULL,\n            campaign_id TEXT NOT NULL,\n            ad_copy TEXT,\n            cta TEXT,\n            media_path TEXT NOT NULL DEFAULT '',\n            ad_source TEXT NOT NULL CHECK (ad_source IN ('campaign','peer')),\n            brand TEXT NOT NULL,\n            UNIQUE (campaign_id, ad_id)\n        )"
+   }
+  },
+  "views": []
+ },
+ "case_scopes.sqlite": {
+  "tables": {
+   "case_scopes": {
+    "rows": 1239,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "scope_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "case_id",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "country",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "region",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "audience",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "platform",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "channel",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 7,
+      "name": "device",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 8,
+      "name": "os",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 9,
+      "name": "language",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 10,
+      "name": "age_band",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 11,
+      "name": "eligible",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 12,
+      "name": "max_spend_usd",
+      "type": "REAL",
+      "notnull": 0,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE case_scopes (\n        scope_id TEXT PRIMARY KEY NOT NULL,\n        case_id TEXT,\n        country TEXT NOT NULL,\n        region TEXT,\n        audience TEXT NOT NULL,\n        platform TEXT NOT NULL,\n        channel TEXT NOT NULL,\n        device TEXT,\n        os TEXT,\n        language TEXT,\n        age_band TEXT,\n        eligible INTEGER CHECK (eligible IN (0,1)),\n        max_spend_usd REAL CHECK (max_spend_usd >= 0),\n        CHECK (case_id IS NOT NULL AND eligible IS NOT NULL\n            OR case_id IS NULL AND eligible IS NULL AND max_spend_usd IS NULL)\n    )"
+   }
+  },
+  "views": []
+ },
+ "delivery_report.sqlite": {
+  "tables": {
+   "delivery_report": {
+    "rows": 2155,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "delivery_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "scope_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "delivery_date",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "impressions",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "clicks",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "interactions",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "video_starts",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 7,
+      "name": "spend_usd",
+      "type": "REAL",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 8,
+      "name": "ad_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE delivery_report (\n        delivery_id TEXT PRIMARY KEY NOT NULL,\n        scope_id TEXT NOT NULL,\n        delivery_date TEXT NOT NULL,\n        impressions INTEGER NOT NULL CHECK (impressions >= 0),\n        clicks INTEGER NOT NULL CHECK (clicks >= 0),\n        interactions INTEGER CHECK (interactions >= 0),\n        video_starts INTEGER CHECK (video_starts >= 0),\n        spend_usd REAL NOT NULL CHECK (spend_usd >= 0),\n        ad_id TEXT NOT NULL\n    )"
+   }
+  },
+  "views": []
+ },
+ "outcome_reports.sqlite": {
+  "tables": {
+   "outcome_reports": {
+    "rows": 4571,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "report_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "delivery_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "event",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "stage",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "count",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "reported_on",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "settles_on",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 7,
+      "name": "measurement_definition",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE outcome_reports (\n        report_id TEXT PRIMARY KEY NOT NULL,\n        delivery_id TEXT NOT NULL,\n        event TEXT NOT NULL,\n        stage TEXT NOT NULL CHECK (stage IN ('funnel','outcome')),\n        count INTEGER CHECK (count >= 0),\n        reported_on TEXT NOT NULL,\n        settles_on TEXT,\n        measurement_definition TEXT,\n        CHECK (settles_on IS NULL OR (count IS NULL AND settles_on >= reported_on)),\n        UNIQUE (delivery_id,event,reported_on)\n    )"
+   }
+  },
+  "views": []
+ },
+ "secondary_reports.sqlite": {
+  "tables": {
+   "secondary_reports": {
+    "rows": 2193,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "report_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "delivery_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "metric",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "numerator",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "denominator",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "window_days",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "reported_on",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 7,
+      "name": "settles_on",
+      "type": "TEXT",
+      "notnull": 0,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE secondary_reports (\n        report_id TEXT PRIMARY KEY NOT NULL,\n        delivery_id TEXT NOT NULL,\n        metric TEXT NOT NULL,\n        numerator INTEGER CHECK (numerator BETWEEN 0 AND denominator),\n        denominator INTEGER CHECK (denominator >= 0),\n        window_days INTEGER NOT NULL CHECK (window_days >= 0),\n        reported_on TEXT NOT NULL,\n        settles_on TEXT,\n        CHECK (numerator IS NULL OR denominator IS NOT NULL),\n        CHECK (settles_on IS NULL OR (numerator IS NULL AND settles_on >= reported_on)),\n        UNIQUE (delivery_id,metric,reported_on)\n    )"
+   }
+  },
+  "views": []
+ },
+ "video_segment_metrics.sqlite": {
+  "tables": {
+   "video_segment_metrics": {
+    "rows": 594,
+    "columns": [
+     {
+      "cid": 0,
+      "name": "segment_report_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 1
+     },
+     {
+      "cid": 1,
+      "name": "delivery_id",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 2,
+      "name": "segment_start_ms",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 3,
+      "name": "segment_end_ms",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 4,
+      "name": "playbacks_at_start",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 5,
+      "name": "playbacks_at_end",
+      "type": "INTEGER",
+      "notnull": 1,
+      "pk": 0
+     },
+     {
+      "cid": 6,
+      "name": "cta_clicks",
+      "type": "INTEGER",
+      "notnull": 0,
+      "pk": 0
+     },
+     {
+      "cid": 7,
+      "name": "reported_on",
+      "type": "TEXT",
+      "notnull": 1,
+      "pk": 0
+     }
+    ],
+    "declared_fks": [],
+    "ddl": "CREATE TABLE video_segment_metrics (\n        segment_report_id TEXT PRIMARY KEY NOT NULL,\n        delivery_id TEXT NOT NULL,\n        segment_start_ms INTEGER NOT NULL CHECK (segment_start_ms >= 0),\n        segment_end_ms INTEGER NOT NULL CHECK (segment_end_ms > segment_start_ms),\n        playbacks_at_start INTEGER NOT NULL CHECK (playbacks_at_start >= 0),\n        playbacks_at_end INTEGER NOT NULL CHECK (playbacks_at_end BETWEEN 0 AND playbacks_at_start),\n        cta_clicks INTEGER CHECK (cta_clicks >= 0),\n        reported_on TEXT NOT NULL\n    )"
+   }
+  },
+  "views": []
+ }
+}

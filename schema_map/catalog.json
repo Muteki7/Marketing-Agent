@@ -1,0 +1,2654 @@
+{
+ "generated_by": "schema_map/scripts/14_build_catalog.py",
+ "link_kinds": {
+  "declared": "declared in the sqlite schema (primary keys only; no FOREIGN KEYs exist)",
+  "checked": "verified by matching values across the whole table",
+  "guessed": "naming convention or free text; supported by value checks but not a key"
+ },
+ "nodes": [
+  {
+   "id": "ab_tests",
+   "database": "ab_tests.sqlite",
+   "kind": "sqlite",
+   "table": "ab_tests",
+   "rows": 210,
+   "primary_key": [
+    "comparison_id",
+    "arm_id",
+    "delivery_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One delivery assigned to one arm of one completed A/B comparison, with free-text descriptions of what changed, what was held fixed, and how the arm was assigned.",
+   "columns": [
+    {
+     "name": "comparison_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 98,
+     "samples": [
+      "ab-test_01",
+      "ab-test_107"
+     ]
+    },
+    {
+     "name": "arm_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 2,
+     "samples": [
+      "arm_01",
+      "arm_02"
+     ]
+    },
+    {
+     "name": "delivery_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 210,
+     "samples": [
+      "delivery_01",
+      "delivery_02"
+     ]
+    },
+    {
+     "name": "assignment_method",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 195,
+     "samples": [
+      "Arm A drew its control group at random f…",
+      "Arm B received a randomized share of “ne…"
+     ]
+    },
+    {
+     "name": "changed_element",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 126,
+     "samples": [
+      "This is the Starbucks control in Boston.…",
+      "This is the Starbucks treatment in Bosto…"
+     ]
+    },
+    {
+     "name": "held_fixed",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 118,
+     "samples": [
+      "Both arms shared copy, CTA label, offer,…",
+      "Both arms shared copy, CTA label, offer,…"
+     ]
+    },
+    {
+     "name": "reported_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 66,
+     "samples": [
+      "2026-06-03",
+      "2026-07-12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ad_limits",
+   "database": "ad_limits.sqlite",
+   "kind": "sqlite",
+   "table": "ad_limits",
+   "rows": 792,
+   "primary_key": [
+    "limit_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One version of a limit or term for an (ad, scope) pair: a max spend (and sometimes remaining unit capacity), the date it takes effect, the date it was published, and a free-text reason that can also hold finance terms or hard stops.",
+   "columns": [
+    {
+     "name": "limit_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 792,
+     "samples": [
+      "ad-limit_01",
+      "ad-limit_02"
+     ]
+    },
+    {
+     "name": "scope_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 324,
+     "samples": [
+      "scope_110",
+      "scope_114"
+     ]
+    },
+    {
+     "name": "ad_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 94,
+     "samples": [
+      "ad_12",
+      "ad_71"
+     ]
+    },
+    {
+     "name": "max_spend_usd",
+     "type": "REAL",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 76,
+     "samples": [
+      "55.0",
+      "0.0"
+     ]
+    },
+    {
+     "name": "remaining_capacity",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 774,
+     "distinct": 2,
+     "samples": [
+      "12",
+      "0"
+     ]
+    },
+    {
+     "name": "effective_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 155,
+     "samples": [
+      "2026-06-05",
+      "2026-05-10"
+     ]
+    },
+    {
+     "name": "reported_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 141,
+     "samples": [
+      "2026-06-05",
+      "2026-05-10"
+     ]
+    },
+    {
+     "name": "reason",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 263,
+     "samples": [
+      "Boston operations cleared up to $55 of a…",
+      "The creative names the other market's pa…"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads",
+   "database": "ads.sqlite",
+   "kind": "sqlite",
+   "table": "ads",
+   "rows": 221,
+   "primary_key": [
+    "ad_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One creative variant (client 'campaign' ad or competitor 'peer' ad): copy, CTA, media file path(s), brand and the client campaign it relates to.",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 221,
+     "samples": [
+      "ad_01",
+      "ad_02"
+     ]
+    },
+    {
+     "name": "campaign_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 30,
+     "samples": [
+      "campaign_01",
+      "campaign_02"
+     ]
+    },
+    {
+     "name": "ad_copy",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 3,
+     "distinct": 168,
+     "samples": [
+      "Bring four eligible phones and see wheth…",
+      "Discover the Calico Critters Red Roof Co…"
+     ]
+    },
+    {
+     "name": "cta",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 18,
+     "distinct": 19,
+     "samples": [
+      "Shop Now",
+      "Shop now"
+     ]
+    },
+    {
+     "name": "media_path",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 8,
+     "distinct": 80,
+     "samples": [
+      "media/att/bring-your-phone-still-1448495…",
+      "media/barnes-and-noble/calico-critters-c…"
+     ]
+    },
+    {
+     "name": "ad_source",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 2,
+     "samples": [
+      "campaign",
+      "peer"
+     ]
+    },
+    {
+     "name": "brand",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 40,
+     "samples": [
+      "AT&T",
+      "Barnes & Noble"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case_scopes",
+   "database": "case_scopes.sqlite",
+   "kind": "sqlite",
+   "table": "case_scopes",
+   "rows": 1239,
+   "primary_key": [
+    "scope_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One market/audience/placement slice that a case could buy (or a peer ran in): geography, audience, platform, channel, device, OS, language, age band, plus the eligible flag and the scope's spend cap. Rows with no case_id are peer scopes.",
+   "columns": [
+    {
+     "name": "scope_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 1239,
+     "samples": [
+      "scope_01",
+      "scope_02"
+     ]
+    },
+    {
+     "name": "case_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 45,
+     "distinct": 537,
+     "samples": [
+      "case_10",
+      "case_06"
+     ]
+    },
+    {
+     "name": "country",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 20,
+     "samples": [
+      "KR",
+      "US"
+     ]
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 63,
+     "samples": [
+      "Seoul",
+      "United States"
+     ]
+    },
+    {
+     "name": "audience",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 225,
+     "samples": [
+      "working professionals considering a fold…",
+      "platform engineering leads"
+     ]
+    },
+    {
+     "name": "platform",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 6,
+     "samples": [
+      "Facebook",
+      "Instagram"
+     ]
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 16,
+     "samples": [
+      "facebook_feed",
+      "instagram_reels"
+     ]
+    },
+    {
+     "name": "device",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 3,
+     "samples": [
+      "mobile",
+      "desktop"
+     ]
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 8,
+     "samples": [
+      "iOS",
+      "web"
+     ]
+    },
+    {
+     "name": "language",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 2,
+     "distinct": 24,
+     "samples": [
+      "ko-KR",
+      "en-US"
+     ]
+    },
+    {
+     "name": "age_band",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 20,
+     "samples": [
+      "25–44",
+      "18+"
+     ]
+    },
+    {
+     "name": "eligible",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 45,
+     "distinct": 2,
+     "samples": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "name": "max_spend_usd",
+     "type": "REAL",
+     "pk": false,
+     "nulls": 593,
+     "distinct": 58,
+     "samples": [
+      "74.0",
+      "86.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delivery_report",
+   "database": "delivery_report.sqlite",
+   "kind": "sqlite",
+   "table": "delivery_report",
+   "rows": 2155,
+   "primary_key": [
+    "delivery_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One run of one ad in one scope on one date: impressions, clicks, interactions, video starts and spend.",
+   "columns": [
+    {
+     "name": "delivery_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 2155,
+     "samples": [
+      "delivery_01",
+      "delivery_02"
+     ]
+    },
+    {
+     "name": "scope_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 1236,
+     "samples": [
+      "scope_110",
+      "scope_29"
+     ]
+    },
+    {
+     "name": "delivery_date",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 344,
+     "samples": [
+      "2026-05-26",
+      "2026-05-27"
+     ]
+    },
+    {
+     "name": "impressions",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 1976,
+     "samples": [
+      "6400",
+      "7550"
+     ]
+    },
+    {
+     "name": "clicks",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 1360,
+     "samples": [
+      "168",
+      "132"
+     ]
+    },
+    {
+     "name": "interactions",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 1449,
+     "samples": [
+      "245",
+      "164"
+     ]
+    },
+    {
+     "name": "video_starts",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 1252,
+     "distinct": 758,
+     "samples": [
+      "1040",
+      "1180"
+     ]
+    },
+    {
+     "name": "spend_usd",
+     "type": "REAL",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 962,
+     "samples": [
+      "72.0",
+      "90.0"
+     ]
+    },
+    {
+     "name": "ad_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 221,
+     "samples": [
+      "ad_13",
+      "ad_12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outcome_reports",
+   "database": "outcome_reports.sqlite",
+   "kind": "sqlite",
+   "table": "outcome_reports",
+   "rows": 4571,
+   "primary_key": [
+    "report_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One published snapshot of one event count for one delivery. stage='outcome' rows count the request's qualifying success_event; stage='funnel' rows count look-alike steps (installs, form fills, clicks). A null count with a settles_on date means pending.",
+   "columns": [
+    {
+     "name": "report_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 4571,
+     "samples": [
+      "outcome-report_01",
+      "outcome-report_02"
+     ]
+    },
+    {
+     "name": "delivery_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 2155,
+     "samples": [
+      "delivery_01",
+      "delivery_02"
+     ]
+    },
+    {
+     "name": "event",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 82,
+     "samples": [
+      "attributed_new_install",
+      "first_fulfilled_attributed_app_order"
+     ]
+    },
+    {
+     "name": "stage",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 2,
+     "samples": [
+      "funnel",
+      "outcome"
+     ]
+    },
+    {
+     "name": "count",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 62,
+     "distinct": 861,
+     "samples": [
+      "25",
+      "12"
+     ]
+    },
+    {
+     "name": "reported_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 492,
+     "samples": [
+      "2026-05-29",
+      "2026-05-30"
+     ]
+    },
+    {
+     "name": "settles_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 4509,
+     "distinct": 57,
+     "samples": [
+      "2026-03-23",
+      "2026-08-18"
+     ]
+    },
+    {
+     "name": "measurement_definition",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 4049,
+     "distinct": 166,
+     "samples": [
+      "Tracked starts of the next step in the p…",
+      "One paid Garmin unit fulfilled before th…"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "secondary_reports",
+   "database": "secondary_reports.sqlite",
+   "kind": "sqlite",
+   "table": "secondary_reports",
+   "rows": 2193,
+   "primary_key": [
+    "report_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One published snapshot of a guardrail metric for one delivery: numerator / denominator over window_days. A null numerator with a settles_on date means pending; numerator 0 is a measured zero.",
+   "columns": [
+    {
+     "name": "report_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 2193,
+     "samples": [
+      "secondary-report_01",
+      "secondary-report_02"
+     ]
+    },
+    {
+     "name": "delivery_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 2096,
+     "samples": [
+      "delivery_01",
+      "delivery_02"
+     ]
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 61,
+     "samples": [
+      "seven_day_uninstall_rate",
+      "kit_request_rejection_rate"
+     ]
+    },
+    {
+     "name": "numerator",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 77,
+     "distinct": 117,
+     "samples": [
+      "3",
+      "1"
+     ]
+    },
+    {
+     "name": "denominator",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 617,
+     "samples": [
+      "25",
+      "30"
+     ]
+    },
+    {
+     "name": "window_days",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 7,
+     "samples": [
+      "7",
+      "3"
+     ]
+    },
+    {
+     "name": "reported_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 431,
+     "samples": [
+      "2026-06-03",
+      "2026-06-04"
+     ]
+    },
+    {
+     "name": "settles_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 2116,
+     "distinct": 39,
+     "samples": [
+      "2026-06-08",
+      "2026-01-18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "video_segment_metrics",
+   "database": "video_segment_metrics.sqlite",
+   "kind": "sqlite",
+   "table": "video_segment_metrics",
+   "rows": 594,
+   "primary_key": [
+    "segment_report_id"
+   ],
+   "declared_foreign_keys": [],
+   "row_meaning": "One time window (ms from the start of the original video) of one video delivery: playbacks at the window start and end, and CTA clicks inside it.",
+   "columns": [
+    {
+     "name": "segment_report_id",
+     "type": "TEXT",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 594,
+     "samples": [
+      "video-segment_01",
+      "video-segment_02"
+     ]
+    },
+    {
+     "name": "delivery_id",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 270,
+     "samples": [
+      "delivery_03",
+      "delivery_45"
+     ]
+    },
+    {
+     "name": "segment_start_ms",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 79,
+     "samples": [
+      "0",
+      "3000"
+     ]
+    },
+    {
+     "name": "segment_end_ms",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 110,
+     "samples": [
+      "3000",
+      "4000"
+     ]
+    },
+    {
+     "name": "playbacks_at_start",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 433,
+     "samples": [
+      "1180",
+      "690"
+     ]
+    },
+    {
+     "name": "playbacks_at_end",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 411,
+     "samples": [
+      "690",
+      "580"
+     ]
+    },
+    {
+     "name": "cta_clicks",
+     "type": "INTEGER",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 86,
+     "samples": [
+      "14",
+      "36"
+     ]
+    },
+    {
+     "name": "reported_on",
+     "type": "TEXT",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 60,
+     "samples": [
+      "2026-05-28",
+      "2026-05-17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marketing_requests.csv",
+   "database": "marketing_requests.csv",
+   "kind": "csv",
+   "table": "marketing_requests.csv",
+   "rows": 500,
+   "primary_key": [
+    "case_id"
+   ],
+   "row_meaning": "One scored marketing request (500): the question, cutoff, deadline, budget, objective, success event and secondary limit.",
+   "columns": [
+    {
+     "name": "case_id",
+     "type": "csv",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 500
+    },
+    {
+     "name": "campaign_id",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 30
+    },
+    {
+     "name": "question",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 329
+    },
+    {
+     "name": "as_of",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 133
+    },
+    {
+     "name": "decision_deadline",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 133
+    },
+    {
+     "name": "budget_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 18
+    },
+    {
+     "name": "objective",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 3
+    },
+    {
+     "name": "success_event",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 30
+    },
+    {
+     "name": "outcome_value_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 464,
+     "distinct": 3
+    },
+    {
+     "name": "incentive_cost_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 490,
+     "distinct": 10
+    },
+    {
+     "name": "secondary_metric",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 33
+    },
+    {
+     "name": "secondary_operator",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 2
+    },
+    {
+     "name": "secondary_limit_pct",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 16
+    }
+   ]
+  },
+  {
+   "id": "sample_marketing_requests.csv",
+   "database": "sample_marketing_requests.csv",
+   "kind": "csv",
+   "table": "sample_marketing_requests.csv",
+   "rows": 37,
+   "primary_key": [
+    "case_id"
+   ],
+   "row_meaning": "One sample request (37), same columns as marketing_requests.csv.",
+   "columns": [
+    {
+     "name": "case_id",
+     "type": "csv",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 37
+    },
+    {
+     "name": "campaign_id",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 30
+    },
+    {
+     "name": "question",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 37
+    },
+    {
+     "name": "as_of",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 36
+    },
+    {
+     "name": "decision_deadline",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 36
+    },
+    {
+     "name": "budget_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 24
+    },
+    {
+     "name": "objective",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 3
+    },
+    {
+     "name": "success_event",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 30
+    },
+    {
+     "name": "outcome_value_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 35,
+     "distinct": 3
+    },
+    {
+     "name": "incentive_cost_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 37,
+     "distinct": 1
+    },
+    {
+     "name": "secondary_metric",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 30
+    },
+    {
+     "name": "secondary_operator",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 2
+    },
+    {
+     "name": "secondary_limit_pct",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 19
+    }
+   ]
+  },
+  {
+   "id": "sample_output.csv",
+   "database": "sample_output.csv",
+   "kind": "csv",
+   "table": "sample_output.csv",
+   "rows": 37,
+   "primary_key": [
+    "case_id"
+   ],
+   "row_meaning": "One worked reference plan for a sample request, in the output.csv format.",
+   "columns": [
+    {
+     "name": "case_id",
+     "type": "csv",
+     "pk": true,
+     "nulls": 0,
+     "distinct": 37
+    },
+    {
+     "name": "allocations_json",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 36
+    },
+    {
+     "name": "unallocated_budget_usd",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 21
+    },
+    {
+     "name": "decision_metrics_json",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 37
+    },
+    {
+     "name": "creative_recommendations_json",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 7
+    },
+    {
+     "name": "comparisons_json",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 8
+    },
+    {
+     "name": "evidence_refs_json",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 37
+    },
+    {
+     "name": "rationale",
+     "type": "csv",
+     "pk": false,
+     "nulls": 0,
+     "distinct": 37
+    }
+   ]
+  },
+  {
+   "id": "campaign_briefs",
+   "database": "campaign_briefs/",
+   "kind": "markdown",
+   "table": "campaign_briefs",
+   "rows": 30,
+   "primary_key": [
+    "campaign_id (written inside)"
+   ],
+   "row_meaning": "One markdown brief per client campaign: goal, audience, primary metric, qualifying outcome, budget and testing allowance.",
+   "columns": [
+    {
+     "name": "file",
+     "type": "md"
+    },
+    {
+     "name": "campaign_id",
+     "type": "text in file"
+    },
+    {
+     "name": "primary metric",
+     "type": "text"
+    },
+    {
+     "name": "qualifying outcome",
+     "type": "text"
+    },
+    {
+     "name": "budget / testing allowance",
+     "type": "text"
+    }
+   ],
+   "brief_map": {
+    "campaign_18": "amazon.md",
+    "campaign_16": "amul.md",
+    "campaign_08": "apple.md",
+    "campaign_06": "att.md",
+    "campaign_11": "barnes-and-noble.md",
+    "campaign_26": "bose.md",
+    "campaign_04": "cadbury.md",
+    "campaign_22": "chagee.md",
+    "campaign_29": "cursor.md",
+    "campaign_07": "dailyobjects.md",
+    "campaign_14": "draftkings.md",
+    "campaign_13": "fanout.md",
+    "campaign_19": "flipkart.md",
+    "campaign_30": "github.md",
+    "campaign_27": "hersheys.md",
+    "campaign_01": "ikea.md",
+    "campaign_25": "jbl.md",
+    "campaign_28": "linkedin.md",
+    "campaign_24": "lovable.md",
+    "campaign_20": "nike.md",
+    "campaign_10": "nvidia.md",
+    "campaign_05": "postman.md",
+    "campaign_21": "puma.md",
+    "campaign_12": "ramp.md",
+    "campaign_15": "red-bull.md",
+    "campaign_17": "renault.md",
+    "campaign_09": "samsung.md",
+    "campaign_03": "starbucks.md",
+    "campaign_23": "stripe.md",
+    "campaign_02": "target.md"
+   }
+  },
+  {
+   "id": "media",
+   "database": "media/",
+   "kind": "files",
+   "table": "media",
+   "rows": 88,
+   "primary_key": [
+    "path"
+   ],
+   "row_meaning": "One creative file (jpg or mp4) referenced by ads.media_path.",
+   "columns": [
+    {
+     "name": "path",
+     "type": "file"
+    },
+    {
+     "name": "type",
+     "type": "jpg|mp4"
+    },
+    {
+     "name": "size_bytes",
+     "type": "int"
+    },
+    {
+     "name": "width x height",
+     "type": "px"
+    },
+    {
+     "name": "duration_s",
+     "type": "mp4 only"
+    }
+   ],
+   "files": {
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+     "name": "grocery-feeding-a-household-1075967455322605.mp4",
+     "type": "mp4",
+     "size_bytes": 396607,
+     "referenced_by": 4,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 450
+    },
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+     "name": "grocery-fiber-staples-1651592216504856.mp4",
+     "type": "mp4",
+     "size_bytes": 366430,
+     "referenced_by": 3,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 450
+    },
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg": {
+     "name": "nashik-scooping-parlour-1931441694681199.jpg",
+     "type": "jpg",
+     "size_bytes": 43232,
+     "referenced_by": 4,
+     "width": 480,
+     "height": 600
+    },
+    "media/amul/parbhani-parlour-1705825387657865.jpg": {
+     "name": "parbhani-parlour-1705825387657865.jpg",
+     "type": "jpg",
+     "size_bytes": 60292,
+     "referenced_by": 2,
+     "width": 600,
+     "height": 600
+    },
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg": {
+     "name": "aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+     "type": "jpg",
+     "size_bytes": 77247,
+     "referenced_by": 1,
+     "width": 1080,
+     "height": 1920
+    },
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg": {
+     "name": "aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+     "type": "jpg",
+     "size_bytes": 77587,
+     "referenced_by": 1,
+     "width": 1080,
+     "height": 1920
+    },
+    "media/apple/android-trade-in-1059952120380116.jpg": {
+     "name": "android-trade-in-1059952120380116.jpg",
+     "type": "jpg",
+     "size_bytes": 15238,
+     "referenced_by": 5,
+     "width": 600,
+     "height": 600
+    },
+    "media/apple/iphone-trade-in-1446205074020714.jpg": {
+     "name": "iphone-trade-in-1446205074020714.jpg",
+     "type": "jpg",
+     "size_bytes": 15217,
+     "referenced_by": 3,
+     "width": 600,
+     "height": 600
+    },
+    "media/att/bring-your-phone-still-1448495016928983.jpg": {
+     "name": "bring-your-phone-still-1448495016928983.jpg",
+     "type": "jpg",
+     "size_bytes": 31201,
+     "referenced_by": 4,
+     "width": 338,
+     "height": 600
+    },
+    "media/att/bring-your-phone-video-1001434886017838.mp4": {
+     "name": "bring-your-phone-video-1001434886017838.mp4",
+     "type": "mp4",
+     "size_bytes": 224529,
+     "referenced_by": 4,
+     "duration_s": 12.005,
+     "width": 360,
+     "height": 360
+    },
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+     "name": "calico-critters-country-home-1589523562945412.mp4",
+     "type": "mp4",
+     "size_bytes": 953376,
+     "referenced_by": 2,
+     "duration_s": 30.016,
+     "width": 360,
+     "height": 640
+    },
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+     "name": "calico-critters-cozy-cottage-1540755104503237.mp4",
+     "type": "mp4",
+     "size_bytes": 523062,
+     "referenced_by": 3,
+     "duration_s": 15.019,
+     "width": 640,
+     "height": 360
+    },
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg": {
+     "name": "garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+     "type": "jpg",
+     "size_bytes": 43953,
+     "referenced_by": 1,
+     "width": 600,
+     "height": 600
+    },
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+     "name": "coastal-quietcomfort-headphones-4530401040552792.mp4",
+     "type": "mp4",
+     "size_bytes": 509367,
+     "referenced_by": 2,
+     "duration_s": 13.142,
+     "width": 360,
+     "height": 450
+    },
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg": {
+     "name": "coastal-sport-open-earbuds-2400310990780695.jpg",
+     "type": "jpg",
+     "size_bytes": 40986,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+     "name": "secret-santa-jeff-15s-1869056634436699.mp4",
+     "type": "mp4",
+     "size_bytes": 429478,
+     "referenced_by": 1,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 640
+    },
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+     "name": "secret-santa-jeff-6s-1654608049659933.mp4",
+     "type": "mp4",
+     "size_bytes": 189048,
+     "referenced_by": 5,
+     "duration_s": 6.059,
+     "width": 360,
+     "height": 640
+    },
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+     "name": "secret-santa-shushing-santa-10s-4489686971290814.mp4",
+     "type": "mp4",
+     "size_bytes": 200522,
+     "referenced_by": 1,
+     "duration_s": 10.006,
+     "width": 360,
+     "height": 640
+    },
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg": {
+     "name": "tiramisu-teas-1-1714832280077078-01.jpg",
+     "type": "jpg",
+     "size_bytes": 34507,
+     "referenced_by": 5,
+     "width": 480,
+     "height": 600
+    },
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg": {
+     "name": "tiramisu-teas-1-1714832280077078-02.jpg",
+     "type": "jpg",
+     "size_bytes": 35060,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg": {
+     "name": "tiramisu-teas-1-1714832280077078-03.jpg",
+     "type": "jpg",
+     "size_bytes": 37917,
+     "referenced_by": 2,
+     "width": 480,
+     "height": 600
+    },
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg": {
+     "name": "tiramisu-teas-2-1891550318706123-01.jpg",
+     "type": "jpg",
+     "size_bytes": 34507,
+     "referenced_by": 1,
+     "width": 480,
+     "height": 600
+    },
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg": {
+     "name": "tiramisu-teas-2-1891550318706123-02.jpg",
+     "type": "jpg",
+     "size_bytes": 35060,
+     "referenced_by": 1,
+     "width": 480,
+     "height": 600
+    },
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg": {
+     "name": "tiramisu-teas-2-1891550318706123-03.jpg",
+     "type": "jpg",
+     "size_bytes": 37917,
+     "referenced_by": 1,
+     "width": 480,
+     "height": 600
+    },
+    "media/cursor/demo-first-review-1533986461599660.mp4": {
+     "name": "demo-first-review-1533986461599660.mp4",
+     "type": "mp4",
+     "size_bytes": 464381,
+     "referenced_by": 3,
+     "duration_s": 26.368,
+     "width": 360,
+     "height": 360
+    },
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+     "name": "review-agent-work-faster-1594766782215046.mp4",
+     "type": "mp4",
+     "size_bytes": 705324,
+     "referenced_by": 5,
+     "duration_s": 27.862,
+     "width": 360,
+     "height": 640
+    },
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+     "name": "stack-leatherette-camera-control-1737526587462512.mp4",
+     "type": "mp4",
+     "size_bytes": 1734667,
+     "referenced_by": 2,
+     "duration_s": 49.634,
+     "width": 360,
+     "height": 640
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+     "type": "jpg",
+     "size_bytes": 26259,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+     "type": "jpg",
+     "size_bytes": 25499,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+     "type": "jpg",
+     "size_bytes": 24195,
+     "referenced_by": 4,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+     "type": "jpg",
+     "size_bytes": 26224,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+     "type": "jpg",
+     "size_bytes": 26504,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+     "type": "jpg",
+     "size_bytes": 19445,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+     "type": "jpg",
+     "size_bytes": 21824,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg": {
+     "name": "stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+     "type": "jpg",
+     "size_bytes": 20382,
+     "referenced_by": 3,
+     "width": 480,
+     "height": 600
+    },
+    "media/draftkings/battle-royale-app-1697032385453118.jpg": {
+     "name": "battle-royale-app-1697032385453118.jpg",
+     "type": "jpg",
+     "size_bytes": 28951,
+     "referenced_by": 4,
+     "width": 338,
+     "height": 600
+    },
+    "media/draftkings/football-season-app-1321092556798997.jpg": {
+     "name": "football-season-app-1321092556798997.jpg",
+     "type": "jpg",
+     "size_bytes": 27870,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    },
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg": {
+     "name": "app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+     "type": "jpg",
+     "size_bytes": 183713,
+     "referenced_by": 1,
+     "width": 1080,
+     "height": 1440
+    },
+    "media/flipkart/apparel-first-order-2747340085716616.jpg": {
+     "name": "apparel-first-order-2747340085716616.jpg",
+     "type": "jpg",
+     "size_bytes": 15465,
+     "referenced_by": 9,
+     "width": 600,
+     "height": 600
+    },
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg": {
+     "name": "pet-accessory-first-order-4829636330599991.jpg",
+     "type": "jpg",
+     "size_bytes": 26143,
+     "referenced_by": 2,
+     "width": 600,
+     "height": 396
+    },
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg": {
+     "name": "e-transit-custom-grant-1446723580690528.jpg",
+     "type": "jpg",
+     "size_bytes": 54739,
+     "referenced_by": 1,
+     "width": 600,
+     "height": 600
+    },
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg": {
+     "name": "ranger-72-hour-test-drive-1346224535237521.jpg",
+     "type": "jpg",
+     "size_bytes": 25198,
+     "referenced_by": 1,
+     "width": 338,
+     "height": 600
+    },
+    "media/github/automate-release-notes-1123269653856922.mp4": {
+     "name": "automate-release-notes-1123269653856922.mp4",
+     "type": "mp4",
+     "size_bytes": 206824,
+     "referenced_by": 5,
+     "duration_s": 11.968,
+     "width": 360,
+     "height": 360
+    },
+    "media/github/one-patch-every-repo-1029248403561261.mp4": {
+     "name": "one-patch-every-repo-1029248403561261.mp4",
+     "type": "mp4",
+     "size_bytes": 369800,
+     "referenced_by": 2,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 640
+    },
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg": {
+     "name": "mint-series-drinks-preview-1803877917548951.jpg",
+     "type": "jpg",
+     "size_bytes": 159145,
+     "referenced_by": 1,
+     "width": 720,
+     "height": 1280
+    },
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg": {
+     "name": "hilight-messaging-feature-preview-1961730711459941.jpg",
+     "type": "jpg",
+     "size_bytes": 21573,
+     "referenced_by": 1,
+     "width": 640,
+     "height": 1136
+    },
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+     "name": "creme-bars-15s-1419606686685883.mp4",
+     "type": "mp4",
+     "size_bytes": 776461,
+     "referenced_by": 4,
+     "duration_s": 15.018,
+     "width": 360,
+     "height": 450
+    },
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+     "name": "creme-bars-6s-1071196952278470.mp4",
+     "type": "mp4",
+     "size_bytes": 380378,
+     "referenced_by": 3,
+     "duration_s": 6.058,
+     "width": 360,
+     "height": 450
+    },
+    "media/ikea/free-kit-family-context-1336231831609815.jpg": {
+     "name": "free-kit-family-context-1336231831609815.jpg",
+     "type": "jpg",
+     "size_bytes": 26369,
+     "referenced_by": 5,
+     "width": 338,
+     "height": 600
+    },
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg": {
+     "name": "wall-anchoring-dresser-1642332730796213.jpg",
+     "type": "jpg",
+     "size_bytes": 26081,
+     "referenced_by": 1,
+     "width": 338,
+     "height": 600
+    },
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg": {
+     "name": "wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+     "type": "jpg",
+     "size_bytes": 26081,
+     "referenced_by": 1,
+     "width": 338,
+     "height": 600
+    },
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg": {
+     "name": "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+     "type": "jpg",
+     "size_bytes": 23759,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    },
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+     "name": "soundgear-sisters-getaway-1148597707925628.mp4",
+     "type": "mp4",
+     "size_bytes": 2994973,
+     "referenced_by": 3,
+     "duration_s": 43.072,
+     "width": 360,
+     "height": 640
+    },
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+     "name": "soundgear-sisters-training-1022795287549995.mp4",
+     "type": "mp4",
+     "size_bytes": 3775385,
+     "referenced_by": 4,
+     "duration_s": 53.939,
+     "width": 360,
+     "height": 640
+    },
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg": {
+     "name": "christmas-gifts-delivered-1155160400293009.jpg",
+     "type": "jpg",
+     "size_bytes": 51600,
+     "referenced_by": 1,
+     "width": 480,
+     "height": 600
+    },
+    "media/linkedin/designed-to-work-1117316390974202.jpg": {
+     "name": "designed-to-work-1117316390974202.jpg",
+     "type": "jpg",
+     "size_bytes": 31184,
+     "referenced_by": 3,
+     "width": 338,
+     "height": 600
+    },
+    "media/linkedin/views-without-conversions-1132163459198338.jpg": {
+     "name": "views-without-conversions-1132163459198338.jpg",
+     "type": "jpg",
+     "size_bytes": 30936,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    },
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+     "name": "tools-that-fit-15s-2671352843267916.mp4",
+     "type": "mp4",
+     "size_bytes": 253247,
+     "referenced_by": 7,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 450
+    },
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+     "name": "tools-that-fit-35s-1553684446562893.mp4",
+     "type": "mp4",
+     "size_bytes": 1507262,
+     "referenced_by": 1,
+     "duration_s": 34.634,
+     "width": 360,
+     "height": 640
+    },
+    "media/meesho/first-order-offer-953573607005202.jpg": {
+     "name": "first-order-offer-953573607005202.jpg",
+     "type": "jpg",
+     "size_bytes": 22965,
+     "referenced_by": 1,
+     "width": 512,
+     "height": 386
+    },
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg": {
+     "name": "returning-shopper-offer-1452758810354364.jpg",
+     "type": "jpg",
+     "size_bytes": 21278,
+     "referenced_by": 1,
+     "width": 512,
+     "height": 452
+    },
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg": {
+     "name": "holiday-footwear-in-store-29554070647538336.jpg",
+     "type": "jpg",
+     "size_bytes": 27962,
+     "referenced_by": 1,
+     "width": 600,
+     "height": 600
+    },
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg": {
+     "name": "air-monarch-on-and-off-field-1362780035846833.jpg",
+     "type": "jpg",
+     "size_bytes": 20313,
+     "referenced_by": 4,
+     "width": 600,
+     "height": 600
+    },
+    "media/nike/air-monarch-work-3422506447952881.jpg": {
+     "name": "air-monarch-work-3422506447952881.jpg",
+     "type": "jpg",
+     "size_bytes": 17124,
+     "referenced_by": 3,
+     "width": 600,
+     "height": 600
+    },
+    "media/nvidia/ai-factory-build-1713723466935127.jpg": {
+     "name": "ai-factory-build-1713723466935127.jpg",
+     "type": "jpg",
+     "size_bytes": 49800,
+     "referenced_by": 4,
+     "width": 480,
+     "height": 600
+    },
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg": {
+     "name": "ai-factory-roi-1124811817134233.jpg",
+     "type": "jpg",
+     "size_bytes": 56290,
+     "referenced_by": 2,
+     "width": 600,
+     "height": 600
+    },
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg": {
+     "name": "api-platform-finserv-guide-4126846444292440.jpg",
+     "type": "jpg",
+     "size_bytes": 42200,
+     "referenced_by": 3,
+     "width": 600,
+     "height": 600
+    },
+    "media/postman/api-platform-guide-908447204974668.jpg": {
+     "name": "api-platform-guide-908447204974668.jpg",
+     "type": "jpg",
+     "size_bytes": 41351,
+     "referenced_by": 5,
+     "width": 600,
+     "height": 600
+    },
+    "media/puma/app-early-access-1829335934289583.jpg": {
+     "name": "app-early-access-1829335934289583.jpg",
+     "type": "jpg",
+     "size_bytes": 28906,
+     "referenced_by": 3,
+     "width": 600,
+     "height": 314
+    },
+    "media/puma/app-exclusive-drops-1080446293931056.jpg": {
+     "name": "app-exclusive-drops-1080446293931056.jpg",
+     "type": "jpg",
+     "size_bytes": 21194,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    },
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg": {
+     "name": "ai-cost-ownership-2699190287187759.jpg",
+     "type": "jpg",
+     "size_bytes": 22547,
+     "referenced_by": 4,
+     "width": 480,
+     "height": 600
+    },
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg": {
+     "name": "ai-spend-visibility-29895819873336825.jpg",
+     "type": "jpg",
+     "size_bytes": 23492,
+     "referenced_by": 2,
+     "width": 480,
+     "height": 600
+    },
+    "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+     "name": "festive-plans-1-1141689365129194.mp4",
+     "type": "mp4",
+     "size_bytes": 646494,
+     "referenced_by": 3,
+     "duration_s": 6.016,
+     "width": 360,
+     "height": 640
+    },
+    "media/red-bull/festive-plans-2-4732549503647523.mp4": {
+     "name": "festive-plans-2-4732549503647523.mp4",
+     "type": "mp4",
+     "size_bytes": 523867,
+     "referenced_by": 2,
+     "duration_s": 6.016,
+     "width": 360,
+     "height": 450
+    },
+    "media/renault/discover-kangoo-28046608111677272.jpg": {
+     "name": "discover-kangoo-28046608111677272.jpg",
+     "type": "jpg",
+     "size_bytes": 14596,
+     "referenced_by": 4,
+     "width": 338,
+     "height": 600
+    },
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg": {
+     "name": "kangoo-electric-test-drive-958576530566999.jpg",
+     "type": "jpg",
+     "size_bytes": 23901,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    },
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+     "name": "fold8-keep-group-chats-1127073049896464.mp4",
+     "type": "mp4",
+     "size_bytes": 371425,
+     "referenced_by": 3,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 450
+    },
+    "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+     "name": "fold8-quick-share-2640137879781161.mp4",
+     "type": "mp4",
+     "size_bytes": 397702,
+     "referenced_by": 4,
+     "duration_s": 15.019,
+     "width": 360,
+     "height": 450
+    },
+    "media/square/merchant-payment-setup-1430259711995845.jpg": {
+     "name": "merchant-payment-setup-1430259711995845.jpg",
+     "type": "jpg",
+     "size_bytes": 25428,
+     "referenced_by": 1,
+     "width": 480,
+     "height": 600
+    },
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg": {
+     "name": "stored-card-invoice-workflow-1035355455972728.jpg",
+     "type": "jpg",
+     "size_bytes": 34345,
+     "referenced_by": 1,
+     "width": 480,
+     "height": 600
+    },
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+     "name": "payment-and-rewards-1154833236943632.mp4",
+     "type": "mp4",
+     "size_bytes": 227914,
+     "referenced_by": 2,
+     "duration_s": 10.006,
+     "width": 360,
+     "height": 640
+    },
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+     "name": "scheduled-pickup-1094349916323568.mp4",
+     "type": "mp4",
+     "size_bytes": 259367,
+     "referenced_by": 5,
+     "duration_s": 10.006,
+     "width": 360,
+     "height": 640
+    },
+    "media/stripe/get-paid-without-code-956203527035969.mp4": {
+     "name": "get-paid-without-code-956203527035969.mp4",
+     "type": "mp4",
+     "size_bytes": 456849,
+     "referenced_by": 3,
+     "duration_s": 25.92,
+     "width": 360,
+     "height": 640
+    },
+    "media/stripe/share-a-payment-link-1683921193299585.mp4": {
+     "name": "share-a-payment-link-1683921193299585.mp4",
+     "type": "mp4",
+     "size_bytes": 1441001,
+     "referenced_by": 6,
+     "duration_s": 46.315,
+     "width": 360,
+     "height": 640
+    },
+    "media/target/airpods-max-product-still-1136690552479592.jpg": {
+     "name": "airpods-max-product-still-1136690552479592.jpg",
+     "type": "jpg",
+     "size_bytes": 12123,
+     "referenced_by": 1,
+     "width": 600,
+     "height": 600
+    },
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg": {
+     "name": "airpods-max-sound-waves-3648227128660176.jpg",
+     "type": "jpg",
+     "size_bytes": 11723,
+     "referenced_by": 1,
+     "width": 338,
+     "height": 600
+    },
+    "media/target/apple-holiday-assortment-1332346628909092.jpg": {
+     "name": "apple-holiday-assortment-1332346628909092.jpg",
+     "type": "jpg",
+     "size_bytes": 18440,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    },
+    "media/target/apple-watch-series-12-1413050974101019.jpg": {
+     "name": "apple-watch-series-12-1413050974101019.jpg",
+     "type": "jpg",
+     "size_bytes": 21990,
+     "referenced_by": 2,
+     "width": 338,
+     "height": 600
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "pk_ab_tests",
+   "source": "ab_tests",
+   "source_columns": [
+    "comparison_id",
+    "arm_id",
+    "delivery_id"
+   ],
+   "target": "ab_tests",
+   "target_columns": [
+    "comparison_id",
+    "arm_id",
+    "delivery_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (comparison_id, arm_id, delivery_id) declared in ab_tests.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_ad_limits",
+   "source": "ad_limits",
+   "source_columns": [
+    "limit_id"
+   ],
+   "target": "ad_limits",
+   "target_columns": [
+    "limit_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (limit_id) declared in ad_limits.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_ads",
+   "source": "ads",
+   "source_columns": [
+    "ad_id"
+   ],
+   "target": "ads",
+   "target_columns": [
+    "ad_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (ad_id) declared in ads.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_case_scopes",
+   "source": "case_scopes",
+   "source_columns": [
+    "scope_id"
+   ],
+   "target": "case_scopes",
+   "target_columns": [
+    "scope_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (scope_id) declared in case_scopes.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_delivery_report",
+   "source": "delivery_report",
+   "source_columns": [
+    "delivery_id"
+   ],
+   "target": "delivery_report",
+   "target_columns": [
+    "delivery_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (delivery_id) declared in delivery_report.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_outcome_reports",
+   "source": "outcome_reports",
+   "source_columns": [
+    "report_id"
+   ],
+   "target": "outcome_reports",
+   "target_columns": [
+    "report_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (report_id) declared in outcome_reports.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_secondary_reports",
+   "source": "secondary_reports",
+   "source_columns": [
+    "report_id"
+   ],
+   "target": "secondary_reports",
+   "target_columns": [
+    "report_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (report_id) declared in secondary_reports.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "pk_video_segment_metrics",
+   "source": "video_segment_metrics",
+   "source_columns": [
+    "segment_report_id"
+   ],
+   "target": "video_segment_metrics",
+   "target_columns": [
+    "segment_report_id"
+   ],
+   "kind": "declared",
+   "documented_in_problem_statement": false,
+   "evidence": "PRIMARY KEY (segment_report_id) declared in video_segment_metrics.sqlite. No FOREIGN KEY is declared in any database.",
+   "script": "01_inventory.py",
+   "self_key": true
+  },
+  {
+   "id": "case_scopes__requests",
+   "source": "case_scopes",
+   "source_columns": [
+    "case_id"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "case_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Across both request files 100% of non-null case_scopes.case_id values match a request (1194 rows); every one of the 537 requests has 1–4 scopes (dist [(1, 50), (2, 356), (3, 92), (4, 39)]). 45 scopes have NULL case_id — all are peer scopes. This file alone matches 1066 rows.",
+   "script": "04_discover_links.py, 06_test_joins.py",
+   "match_rate": 0.8928,
+   "matched_rows": 1066,
+   "unmatched_rows": 128,
+   "unmatched_examples": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_04",
+    "case_05"
+   ],
+   "child_rows": 1239,
+   "child_null": 45,
+   "parent_coverage": 1.0,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 4 child rows per key; parent key duplicated up to 1x)",
+   "combined_match_rate": 1.0,
+   "combined_unmatched_rows": 0,
+   "unmatched_explained": "Rows unmatched here belong to the other request file; combined match is 100% (0 unmatched)."
+  },
+  {
+   "id": "case_scopes__sample_requests",
+   "source": "case_scopes",
+   "source_columns": [
+    "case_id"
+   ],
+   "target": "sample_marketing_requests.csv",
+   "target_columns": [
+    "case_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Across both request files 100% of non-null case_scopes.case_id values match a request (1194 rows); every one of the 537 requests has 1–4 scopes (dist [(1, 50), (2, 356), (3, 92), (4, 39)]). 45 scopes have NULL case_id — all are peer scopes. This file alone matches 128 rows.",
+   "script": "04_discover_links.py, 06_test_joins.py",
+   "match_rate": 0.1072,
+   "matched_rows": 128,
+   "unmatched_rows": 1066,
+   "unmatched_examples": [
+    "case_100",
+    "case_101",
+    "case_102",
+    "case_103",
+    "case_106"
+   ],
+   "child_rows": 1239,
+   "child_null": 45,
+   "parent_coverage": 1.0,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 4 child rows per key; parent key duplicated up to 1x)",
+   "combined_match_rate": 1.0,
+   "combined_unmatched_rows": 0,
+   "unmatched_explained": "Rows unmatched here belong to the other request file; combined match is 100% (0 unmatched)."
+  },
+  {
+   "id": "requests__briefs",
+   "source": "marketing_requests.csv",
+   "source_columns": [
+    "campaign_id"
+   ],
+   "target": "campaign_briefs",
+   "target_columns": [
+    "campaign_id (written inside)"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Matched on the 'Campaign ID `campaign_NN`' line inside each brief, not the file name. 500/500 rows match; 30 briefs, each with exactly one labelled ID, covering all 30 campaigns. many-to-one.",
+   "script": "06_test_joins.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-one"
+  },
+  {
+   "id": "sample_requests__briefs",
+   "source": "sample_marketing_requests.csv",
+   "source_columns": [
+    "campaign_id"
+   ],
+   "target": "campaign_briefs",
+   "target_columns": [
+    "campaign_id (written inside)"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Matched on the 'Campaign ID `campaign_NN`' line inside each brief, not the file name. 37/37 rows match; 30 briefs, each with exactly one labelled ID, covering all 30 campaigns. many-to-one.",
+   "script": "06_test_joins.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-one"
+  },
+  {
+   "id": "ads__requests_campaign",
+   "source": "ads",
+   "source_columns": [
+    "campaign_id"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "campaign_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "All 221 ads (207 client + 14 peer) carry a campaign_id that exists in the requests. For peer ads it is the client campaign they are a benchmark for. Along case→scope→delivery→ad, all 2,110 client deliveries use an ad of the request's own campaign.",
+   "script": "04_discover_links.py, 06_test_joins.py",
+   "match_rate": 1.0,
+   "matched_rows": 221,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 221,
+   "child_null": 0,
+   "parent_coverage": 1.0,
+   "cardinality": "many-to-many",
+   "cardinality_detail": "many-to-many (parent→child: max 13 child rows per key; parent key duplicated up to 21x)"
+  },
+  {
+   "id": "ads__briefs",
+   "source": "ads",
+   "source_columns": [
+    "campaign_id"
+   ],
+   "target": "campaign_briefs",
+   "target_columns": [
+    "campaign_id (written inside)"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "221/221 ads map to a brief through campaign_id.",
+   "script": "06_test_joins.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-one"
+  },
+  {
+   "id": "delivery__case_scopes",
+   "source": "delivery_report",
+   "source_columns": [
+    "scope_id"
+   ],
+   "target": "case_scopes",
+   "target_columns": [
+    "scope_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Every delivery's scope exists; 1236/1239 scopes have at least one delivery. 45 deliveries sit in the 45 case-less peer scopes.",
+   "script": "04_discover_links.py",
+   "match_rate": 1.0,
+   "matched_rows": 2155,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 2155,
+   "child_null": 0,
+   "parent_coverage": 0.9976,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 5 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "delivery__ads",
+   "source": "delivery_report",
+   "source_columns": [
+    "ad_id"
+   ],
+   "target": "ads",
+   "target_columns": [
+    "ad_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Problem statement: 'Join the delivery report to the ad catalog using ad_id.' All 221 ads have a delivery. (ad, scope) has 1 delivery in 2,135 pairs and 2 deliveries in 10 pairs (same date; all belong to an A/B arm).",
+   "script": "04_discover_links.py, 10_probe_value_pooling.py",
+   "match_rate": 1.0,
+   "matched_rows": 2155,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 2155,
+   "child_null": 0,
+   "parent_coverage": 1.0,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 34 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "outcome_reports__delivery",
+   "source": "outcome_reports",
+   "source_columns": [
+    "delivery_id"
+   ],
+   "target": "delivery_report",
+   "target_columns": [
+    "delivery_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Problem statement: 'Use each delivery ID to match the ad with its own performance reports.' 1–4 rows per delivery; (delivery,event) has 2–3 snapshots in 167 groups. Use the latest reported_on ≤ as_of — the samples cite exactly that version 269/269 times.",
+   "script": "04_discover_links.py, 07_reports_filters.py, 08_validate_samples.py",
+   "match_rate": 1.0,
+   "matched_rows": 4571,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 4571,
+   "child_null": 0,
+   "parent_coverage": 1.0,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 4 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "secondary_reports__delivery",
+   "source": "secondary_reports",
+   "source_columns": [
+    "delivery_id"
+   ],
+   "target": "delivery_report",
+   "target_columns": [
+    "delivery_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Problem statement: 'Use each delivery ID to match the ad with its own performance reports.' 97.3% of deliveries have one; (delivery,metric) has 2–3 snapshots in 76 groups. Samples cite the latest reported_on ≤ as_of 270/270.",
+   "script": "04_discover_links.py, 07_reports_filters.py, 08_validate_samples.py",
+   "match_rate": 1.0,
+   "matched_rows": 2193,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 2193,
+   "child_null": 0,
+   "parent_coverage": 0.9726,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 4 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "video_segment_metrics__delivery",
+   "source": "video_segment_metrics",
+   "source_columns": [
+    "delivery_id"
+   ],
+   "target": "delivery_report",
+   "target_columns": [
+    "delivery_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Problem statement: 'Use each delivery ID to match the ad with its own performance reports.' 270 deliveries (all mp4 ads) have 2–4 segments each; every segment ends within the video's length.",
+   "script": "04_discover_links.py, 07_reports_filters.py, 08_validate_samples.py",
+   "match_rate": 1.0,
+   "matched_rows": 594,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 594,
+   "child_null": 0,
+   "parent_coverage": 0.1253,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 4 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "ab_tests__delivery",
+   "source": "ab_tests",
+   "source_columns": [
+    "delivery_id"
+   ],
+   "target": "delivery_report",
+   "target_columns": [
+    "delivery_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": true,
+   "evidence": "Problem statement: 'Use each delivery ID to match the ad with its own performance reports.' Each delivery is in at most one arm. 98 comparisons × 2 arms; 14 have an arm with 2 deliveries.",
+   "script": "04_discover_links.py, 07_reports_filters.py, 08_validate_samples.py",
+   "match_rate": 1.0,
+   "matched_rows": 210,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 210,
+   "child_null": 0,
+   "parent_coverage": 0.0974,
+   "cardinality": "one-to-one",
+   "cardinality_detail": "one-to-one (parent→child: max 1 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "ad_limits__case_scopes",
+   "source": "ad_limits",
+   "source_columns": [
+    "scope_id"
+   ],
+   "target": "case_scopes",
+   "target_columns": [
+    "scope_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "All 792 limits point to eligible client scopes of a case whose campaign matches the ad's campaign.",
+   "script": "06_test_joins.py",
+   "match_rate": 1.0,
+   "matched_rows": 792,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 792,
+   "child_null": 0,
+   "parent_coverage": 0.2615,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 6 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "ad_limits__ads",
+   "source": "ad_limits",
+   "source_columns": [
+    "ad_id"
+   ],
+   "target": "ads",
+   "target_columns": [
+    "ad_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "All limit ad_ids exist.",
+   "script": "06_test_joins.py",
+   "match_rate": 1.0,
+   "matched_rows": 792,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 792,
+   "child_null": 0,
+   "parent_coverage": 0.4253,
+   "cardinality": "one-to-many",
+   "cardinality_detail": "one-to-many (parent→child: max 24 child rows per key; parent key duplicated up to 1x)"
+  },
+  {
+   "id": "ad_limits__delivery_pair",
+   "source": "ad_limits",
+   "source_columns": [
+    "ad_id",
+    "scope_id"
+   ],
+   "target": "delivery_report",
+   "target_columns": [
+    "ad_id",
+    "scope_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "The real key is the pair (ad_id, scope_id): 792/792 limit rows match a delivered pair. 424 pairs; versions per pair [(1, 230), (2, 20), (3, 174)]. Choose the latest version with effective_on ≤ as_of and reported_on ≤ as_of; read the reason text for finance terms and hard stops.",
+   "script": "06_test_joins.py, 09_open_questions.py, 12_adlimit_reason_status.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-many (versions)"
+  },
+  {
+   "id": "outcome_event__success_event",
+   "source": "outcome_reports",
+   "source_columns": [
+    "event"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "success_event"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "Value check through delivery→scope→case. stage='outcome': 2237 rows match, 0 do not. stage='funnel': 0 match, 2244 do not. So 'outcome' rows ARE the request's success_event; 'funnel' rows are look-alike metrics (installs, form fills, clicks). 42 client deliveries (all in ineligible scopes) have no success_event row.",
+   "script": "07_reports_filters.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-one (value)",
+   "value_link": true
+  },
+  {
+   "id": "secondary_metric__request_metric",
+   "source": "secondary_reports",
+   "source_columns": [
+    "metric"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "secondary_metric"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "Value check through delivery→scope→case: 2135 rows match the request's secondary_metric, 30 rows are decoy metrics next to it (e.g. a 'rejected…rate' row where the request asks for an 'approved…share'). Every case has its own metric available.",
+   "script": "07_reports_filters.py, 09_open_questions.py",
+   "match_rate": 0.9861,
+   "unmatched_rows": 30,
+   "cardinality": "many-to-one (value)",
+   "value_link": true
+  },
+  {
+   "id": "ads__media",
+   "source": "ads",
+   "source_columns": [
+    "media_path"
+   ],
+   "target": "media",
+   "target_columns": [
+    "path"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "media_path cells hold 1, 3 or 8 newline-separated paths ([[1, 207], [3, 3], [8, 3]]). After splitting, all 88 referenced paths exist; 0 missing, 0 unreferenced; 64 files are shared by more than one ad (max 9). 8 client ads have no media (text-only).",
+   "script": "13_media_check.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-many"
+  },
+  {
+   "id": "video_segments__media_length",
+   "source": "video_segment_metrics",
+   "source_columns": [
+    "segment_end_ms"
+   ],
+   "target": "media",
+   "target_columns": [
+    "duration_s"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "594/594 segments end within the length of the ad's mp4 (via delivery→ad→media_path).",
+   "script": "13_media_check.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-one",
+   "value_link": true
+  },
+  {
+   "id": "ab_test_number__case",
+   "source": "ab_tests",
+   "source_columns": [
+    "comparison_id"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "case_id"
+   ],
+   "kind": "guessed",
+   "documented_in_problem_statement": false,
+   "evidence": "Naming convention: ab-test_N's deliveries all belong to case_N in 98/98 comparisons. Use the delivery path for joins; the number is only a cross-check.",
+   "script": "11_probe_ab_contribution.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "one-to-one"
+  },
+  {
+   "id": "ad_limit_reason__net_value",
+   "source": "ad_limits",
+   "source_columns": [
+    "reason"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "outcome_value_usd"
+   ],
+   "kind": "guessed",
+   "documented_in_problem_statement": false,
+   "evidence": "20 ad_limits.reason texts carry 'Contribution is $X per qualifying order' — the per-ad value that net_value requests with a blank outcome_value_usd (and an incentive_cost_usd) refer to as 'signed contribution terms'. Decoy rows say 'Next-cycle finance revision … Not approved for the current booking'. Free text, not a column.",
+   "script": "11_probe_ab_contribution.py",
+   "value_link": true,
+   "cardinality": "one-to-one per (ad, scope)"
+  },
+  {
+   "id": "peer_scope__client_case",
+   "source": "case_scopes",
+   "source_columns": [
+    "scope_id (case_id NULL)"
+   ],
+   "target": "marketing_requests.csv",
+   "target_columns": [
+    "campaign_id"
+   ],
+   "kind": "guessed",
+   "documented_in_problem_statement": false,
+   "evidence": "45 peer scopes have no case_id. They connect to a client only through the peer ad's ads.campaign_id. Peer numbers come from a different flight/offer, so they are a benchmark at most.",
+   "script": "06_test_joins.py",
+   "cardinality": "many-to-one"
+  },
+  {
+   "id": "question_text__case_scopes_region",
+   "source": "marketing_requests.csv",
+   "source_columns": [
+    "question"
+   ],
+   "target": "case_scopes",
+   "target_columns": [
+    "region"
+   ],
+   "kind": "guessed",
+   "documented_in_problem_statement": false,
+   "evidence": "Questions name cities/regions, but in 100 cases the same region has both eligible and ineligible scopes. Never pick a scope by region name alone; filter case_scopes by case_id and eligible=1.",
+   "script": "09_open_questions.py"
+  },
+  {
+   "id": "sample_output__sources",
+   "source": "sample_output.csv",
+   "source_columns": [
+    "evidence_refs_json.source_id"
+   ],
+   "target": "outcome_reports",
+   "target_columns": [
+    "report_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "All 752 source_ids cited in sample plans exist (0 missing). They point at every table; drawn to outcome_reports as the largest group.",
+   "script": "08_validate_samples.py",
+   "match_rate": 1.0,
+   "unmatched_rows": 0,
+   "cardinality": "many-to-many"
+  },
+  {
+   "id": "sample_output__sample_requests",
+   "source": "sample_output.csv",
+   "source_columns": [
+    "case_id"
+   ],
+   "target": "sample_marketing_requests.csv",
+   "target_columns": [
+    "case_id"
+   ],
+   "kind": "checked",
+   "documented_in_problem_statement": false,
+   "evidence": "One worked plan per sample request.",
+   "script": "04_discover_links.py",
+   "match_rate": 1.0,
+   "matched_rows": 37,
+   "unmatched_rows": 0,
+   "unmatched_examples": [],
+   "child_rows": 37,
+   "child_null": 0,
+   "parent_coverage": 1.0,
+   "cardinality": "one-to-one",
+   "cardinality_detail": "one-to-one (parent→child: max 1 child rows per key; parent key duplicated up to 1x)"
+  }
+ ]
+}
