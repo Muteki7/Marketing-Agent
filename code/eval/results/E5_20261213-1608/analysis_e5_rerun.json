@@ -1,0 +1,247 @@
+{
+ "run_id": "E5-20261213-1608-r1",
+ "case_files": {
+  "case_59": {
+   "recorded": [
+    2,
+    2,
+    0,
+    8424
+   ],
+   "rebuilt": [
+    2,
+    2,
+    0,
+    8424
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_145": {
+   "recorded": [
+    2,
+    2,
+    0,
+    9388
+   ],
+   "rebuilt": [
+    2,
+    2,
+    0,
+    9388
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_36": {
+   "recorded": [
+    2,
+    1,
+    0,
+    7122
+   ],
+   "rebuilt": [
+    2,
+    1,
+    0,
+    7122
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_44": {
+   "recorded": [
+    2,
+    1,
+    0,
+    4806
+   ],
+   "rebuilt": [
+    2,
+    1,
+    0,
+    4806
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_54": {
+   "recorded": [
+    2,
+    2,
+    0,
+    9330
+   ],
+   "rebuilt": [
+    2,
+    2,
+    0,
+    9330
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_219": {
+   "recorded": [
+    2,
+    3,
+    1,
+    11271
+   ],
+   "rebuilt": [
+    2,
+    3,
+    1,
+    11271
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_38": {
+   "recorded": [
+    2,
+    2,
+    0,
+    5105
+   ],
+   "rebuilt": [
+    2,
+    2,
+    0,
+    5105
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  },
+  "case_50": {
+   "recorded": [
+    3,
+    2,
+    0,
+    6764
+   ],
+   "rebuilt": [
+    3,
+    2,
+    0,
+    6764
+   ],
+   "counts_and_length_match": true,
+   "s3_prompt_case_file_identical": true
+  }
+ },
+ "case_54": {
+  "interpretation": {
+   "asks": [
+    "fund"
+   ],
+   "stated_values": [],
+   "test_prices": [],
+   "test_result_needed_by": null,
+   "test_result_needed_by_quote": null,
+   "hard_stops": [],
+   "notes": "Signed block prices are stated for ad_41 ($150, ad-limit_713) and ad_42 ($71, ad-limit_715); ad-limit_714 is a superseded provisional quote. The text gives no historical spend, qualifying outcome counts, or settled return rate, so the projected counts and the 10% returns check cannot be computed from it. No ad-limit text names a hard stop, and ad_44 has no booking reason."
+  },
+  "code_allocation": {
+   "ad_41@scope_336": 150.0
+  },
+  "code_block_choice": null,
+  "plan_allocation": {
+   "ad_41@scope_336": 150.0
+  },
+  "unallocated": 10,
+  "comparisons": [],
+  "creative_recommendations": 0,
+  "rationale": "The budget funds the ad_41 signed booking at scope_336 for $150 under ad-limit_713, the full block price and the in-force limit; this block is the only one that fits the $160 scope cap and passes the 10% return-rate check at 7.63%. Its projected retained orders are 11 (150/1453.08 × 108 = 11.15, rounded down), versus 7 for ad_42's $71 block (71/1453.08 × 156 = 7.62, rounded down), which passes the return check at 7.41% but cannot be funded because only $10 remains after the ad_41 booking and blocks cannot be partial. The remaining $10 is not enough for any signed block, so it stays unallocated, and no test is proposed because the request asks only for funding. Nothing is pending before the 2026-03-29 decision deadline; the choice would change only if the ad_42 booking were re-quoted at or below the remaining budget with its return check still passing."
+ },
+ "case_50": {
+  "decision_deadline": "2026-01-30",
+  "s2_test_result_needed_by": "2026-01-31",
+  "s2_asks": [
+   "fund",
+   "test"
+  ],
+  "s2_test_prices": [
+   {
+    "item": "media per arm",
+    "usd": 22.0,
+    "per_arm": true,
+    "quote": "The agreed media floor is $22 for each arm"
+   },
+   {
+    "item": "experiment readout setup fee",
+    "usd": 6.0,
+    "per_arm": false,
+    "quote": "the experiment readout setup is $6 once"
+   }
+  ],
+  "proposed_tests": [
+   {
+    "status": "proposed",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 51,
+    "fits_budget": true,
+    "fits_deadline": true,
+    "decision_rule": "Switch New York funding to the arm with the lower cost per confirmed eligible kit request only if its kit_eligibility_rejection_rate is at or below 12%; otherwise keep ad_01 at its $47 ad-limit cap and do not fund ad_05 in scope_287."
+   }
+  ],
+  "rationale": "The allocation funds ad_01 in New York City for $47, capped by its signed ad-limit_10, and ad_05 in Chicago for $68, capped by the scope_288 cap; ad_05 in New York City is not funded because its 14.29% rejection rate fails the 12% limit. The $51 left unallocated is the available test budget: two $22 media arms plus the $6 readout fee cost $50, which fits, and with the January 28 start, one delivery day for 15 recipients at 18 per day and two review days, the result lands on January 31, which meets the test deadline. The NYC plan changes only if the proposed test shows an arm meeting the 12% limit at a lower cost per confirmed kit request."
+ },
+ "labels": {
+  "case_59": "accepted",
+  "case_145": "accepted",
+  "case_36": "accepted",
+  "case_44": "accepted",
+  "case_54": "accepted",
+  "case_219": "accepted",
+  "case_38": "accepted",
+  "case_50": "accepted"
+ },
+ "violations": [],
+ "protocol_events": [
+  "case case_44 assistant_turn S3 reply did not match the protocol: Expecting ',' delimiter: line 1 column 2511 (char 2510)",
+  "case case_59 assistant_turn S2 [cli: unwrapped a StructuredOutput wrapper]",
+  "case case_59 assistant_turn S3 [cli: unwrapped a StructuredOutput wrapper]",
+  "judge case_219 assistant_turn JUDGE [cli: unwrapped a StructuredOutput wrapper]"
+ ],
+ "judge": {
+  "case_59": {
+   "EvRD": "4/3/3",
+   "verdict": "weak",
+   "reasoning_reason": "Both arms are reported on primary and secondary metrics and the projections check out, but the rationale says ad_102 is the fallback if ad_101's creative_requirement fails, while ad-limit_739 carries the same creative_requirement flag, so the fallback is not independent.",
+   "decision_reason": "Funding the full $135 on ad_101 follows the net_value objective and leaves nothing unallocated, but the booking rests on terms whose requirement the plan admits it could not verify, and the stated fallback shares that same unverified condition."
+  },
+  "case_145": {
+   "EvRD": "4/3/4",
+   "verdict": "weak",
+   "reasoning_reason": "The rationale's projections (18 orders and $343 net for ad_92; 24 orders and $259 net for ad_93) follow the requested method, but decision_metrics labels $4265.13 and $3143.13 as confirmed net_value without explaining them, which conflicts with those projections.",
+   "decision_reason": "Funds the full $125 block to ad_92, the higher projected net among two eligible pairs, and leaves nothing unallocated; however, the funded ad's unresolved creative_requirement is flagged for pre-deadline confirmation without naming a fallback to ad_93 if it fails."
+  },
+  "case_36": {
+   "EvRD": "5/4/5",
+   "verdict": "pass"
+  },
+  "case_44": {
+   "EvRD": "5/4/5",
+   "verdict": "pass"
+  },
+  "case_54": {
+   "EvRD": "5/4/5",
+   "verdict": "pass"
+  },
+  "case_219": {
+   "EvRD": "5/4/5",
+   "verdict": "pass"
+  },
+  "case_38": {
+   "EvRD": "5/4/5",
+   "verdict": "pass"
+  },
+  "case_50": {
+   "EvRD": "4/3/3",
+   "verdict": "weak",
+   "reasoning_reason": "The rationale says the Jan 31 readout \"meets the test deadline\" and comparison has fits_deadline=true, but the request's decision_deadline is 2026-01-30, so the test cannot inform the decision in time and the plan never addresses this; the proposed rule also does not map the two new copy arms to the $47 ad_01 allocation.",
+   "decision_reason": "Funding respects confirmed-within-limit results and caps ($47 ad_01 in NYC, $68 ad_05 in Chicago, $51 held back), but it commits to a test whose results land after the Jan 30 decision deadline and leaves that conflict unexplained in the rationale."
+  }
+ }
+}

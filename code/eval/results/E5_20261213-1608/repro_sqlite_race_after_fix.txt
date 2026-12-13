@@ -1,0 +1,6 @@
+{"workers": 3, "mode": "A_default_db_per_worker", "builds": 160, "identical": 160, "silently_different": 0, "raised": {}}
+{"workers": 12, "mode": "A_default_db_per_worker", "builds": 160, "identical": 160, "silently_different": 0, "raised": {}}
+{"workers": 3, "mode": "B_main_db_shared", "builds": 160, "identical": 0, "silently_different": 0, "raised": {"ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was cr": 160}}
+{"workers": 12, "mode": "B_main_db_shared", "builds": 160, "identical": 0, "silently_different": 0, "raised": {"ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was cr": 160}}
+{"workers": 3, "mode": "C_explicit_db_per_thread", "builds": 160, "identical": 160, "silently_different": 0, "raised": {}}
+{"workers": 12, "mode": "C_explicit_db_per_thread", "builds": 160, "identical": 160, "silently_different": 0, "raised": {}}
