@@ -226,7 +226,6 @@ def run_batch(case_ids: list[str], backend_name: str, model: str, run_id: str | 
     escalation = escalation_backend                 # tests inject both; otherwise built here
     if escalation is None and not injected and esc_model and esc_model != backend.model:
         escalation = make_backend(backend_name, esc_model)
-    db = default_db()
     conc = concurrency or SETTINGS[f"{backend_name}_concurrency"]
     (run_dir / "config.json").write_text(json.dumps({
         "run_id": run_id, "backend": backend_name, "model": model, "settings": SETTINGS, "cases": case_ids,
@@ -238,14 +237,14 @@ def run_batch(case_ids: list[str], backend_name: str, model: str, run_id: str | 
         if stop.is_set():
             return None
         try:
-            return run_case(cid, backend, recorder, db, escalation)
+            return run_case(cid, backend, recorder, None, escalation)     # the worker thread's own DB
         except UsageLimitError as e:
             stop.set()
             print(f"STOP: usage limit reached ({e}); no further cases start.", file=sys.stderr)
             return None
         except Exception as e:                    # a harness bug: record it, write the safe row, keep going
             recorder.for_case(cid).event("harness_error", error=repr(e), traceback=traceback.format_exc())
-            ctx = build_context(build_case_file(cid, db), db)
+            ctx = build_context(build_case_file(cid))
             return CaseResult(cid, fallback_row(ctx, "harness error").to_csv_row(cid), "fallback", "n/a",
                               reason=f"harness error: {e!r}")
 

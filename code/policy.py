@@ -10,6 +10,7 @@ code_metric(candidate, request)               the code-computed decision_metrics
 """
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from collections import defaultdict
@@ -113,7 +114,9 @@ def citation_ok(sid: str, ctx: CaseContext) -> bool:
 R1_TEXT = ("Rank the pairs that are proven, open and not hard-stopped by value per dollar of past spend "
            "(outcomes per dollar for cost_per_outcome and max_confirmed_outcomes, net value per dollar for "
            "net_value); fund each in that order with min(budget left, ad-limit in force, scope room left); skip an "
-           "indivisible booking that cannot be funded in full; leave the rest unallocated.")
+           "indivisible booking that cannot be funded in full; leave the rest unallocated. When indivisible blocks "
+           "compete, keep the combination with the largest projected total (sum of amount x value per dollar).")
+BLOCK_SEARCH_MAX_PAIRS = 8        # exhaustive search over funding orders (8! = 40,320); scored cases have at most 7
 
 
 @dataclass
@@ -122,6 +125,7 @@ class AllocationResult:
     unallocated_usd: float
     ranking: list[dict] = field(default_factory=list)       # funded and unfunded candidates in rank order
     not_ranked: list[dict] = field(default_factory=list)    # candidates excluded before ranking, with the reason
+    selection: str = ""                                     # set when the block search overrode the plain order
 
     def amounts(self) -> dict[tuple, float]:
         return {(a.ad_variant_id, a.scope.scope_id): float(a.allocation_usd) for a in self.allocations}
@@ -139,6 +143,48 @@ def value_per_dollar(c: Candidate, objective: str) -> float:
     return v / spend
 
 
+def _fill(order: list[Candidate], ctx: CaseContext) -> tuple[dict[tuple, float], dict[tuple, dict]]:
+    """R1's fill rule over one order: min(budget left, ad-limit, scope room left); an indivisible block is funded in
+    full or skipped. Returns the funded amounts and, per pair, what happened and which cap set the amount."""
+    cf, req = ctx.case_file, ctx.case_file.request
+    budget = req.budget_usd
+    scope_left = {s.scope_id: s.room_usd for s in cf.scopes}
+    funded: dict[tuple, float] = {}
+    notes: dict[tuple, dict] = {}
+    for c in order:
+        key = (c.ad_id, c.scope_id)
+        caps = {"budget left": budget}
+        source = {"budget left": ctx.case_id}             # the record a citation of each cap points to
+        if c.ad_limit and c.ad_limit.max_spend_usd is not None:
+            lab = f"{c.ad_limit.limit_id} (${_num(c.ad_limit.max_spend_usd)})"
+            caps[lab], source[lab] = c.ad_limit.max_spend_usd, c.ad_limit.limit_id
+        if scope_left.get(c.scope_id) is not None:
+            sc = cf.scope(c.scope_id)
+            lab = f"{c.scope_id} room left ({sc.room_source})"
+            caps[lab] = scope_left[c.scope_id]
+            source[lab] = c.scope_id if sc.room_source == "scope cap" else ctx.campaign_id   # D10: the brief
+        amt = max(0.0, min(caps.values()))
+        binding = min(caps, key=caps.get)
+        if c.ad_limit and "indivisible" in c.ad_limit.flags and amt + MONEY_TOLERANCE < (c.ad_limit.max_spend_usd or 0):
+            notes[key] = {"funded_usd": 0, "why": f"indivisible booking needs ${_num(c.ad_limit.max_spend_usd)}; "
+                                                  f"only ${_num(_clean(amt))} left"}
+            continue
+        amt = round(amt, 2)
+        if amt <= 0:
+            notes[key] = {"funded_usd": 0, "why": f"no room: {binding} is $0"}
+            continue
+        funded[key] = amt
+        notes[key] = {"funded_usd": _clean(amt), "why": f"limited by {binding}", "binding_source": source[binding]}
+        budget -= amt
+        if scope_left.get(c.scope_id) is not None:
+            scope_left[c.scope_id] -= amt
+    return funded, notes
+
+
+def _projected_total(funded: dict[tuple, float], by_key: dict[tuple, Candidate], objective: str) -> float:
+    return sum(a * value_per_dollar(by_key[k], objective) for k, a in funded.items())
+
+
 def allocate(ctx: CaseContext) -> AllocationResult:
     cf, req = ctx.case_file, ctx.case_file.request
     hard = _hard_stop_pairs(ctx)
@@ -152,41 +198,35 @@ def allocate(ctx: CaseContext) -> AllocationResult:
         else:
             ranked.append(c)
     ranked.sort(key=lambda c: (-value_per_dollar(c, req.objective), c.scope_id, c.ad_id))
-    budget = req.budget_usd
-    scope_left = {s.scope_id: s.room_usd for s in cf.scopes}
-    allocations, ranking = [], []
+    funded, notes = _fill(ranked, ctx)
+    selection = ""
+    has_block = any(c.ad_limit and "indivisible" in c.ad_limit.flags for c in ranked)
+    if has_block and 1 < len(ranked) <= BLOCK_SEARCH_MAX_PAIRS:
+        # E5 finding 2: greedy per-dollar order can book the cheaper block and leave no room for a block that
+        # buys more. Replay the same fill over every order; keep the largest projected total (ties keep R1).
+        by_key = {(c.ad_id, c.scope_id): c for c in ranked}
+        plain = best_total = _projected_total(funded, by_key, req.objective)
+        best = None
+        for perm in itertools.permutations(ranked):
+            f, n = _fill(list(perm), ctx)
+            t = _projected_total(f, by_key, req.objective)
+            if t > best_total + 1e-6:
+                best_total, best = t, (f, n)
+        if best is not None:
+            funded, notes = best
+            selection = (f"Indivisible blocks: the combination funded projects a total of {round(best_total, 2)} "
+                         f"(sum of amount x value per dollar) against {round(plain, 2)} for the plain ranking order, "
+                         "so it was kept.")
+    ranking = []
     for i, c in enumerate(ranked, 1):
-        caps = {"budget left": budget}
-        source = {"budget left": ctx.case_id}             # the record a citation of each cap points to
-        if c.ad_limit and c.ad_limit.max_spend_usd is not None:
-            lab = f"{c.ad_limit.limit_id} (${_num(c.ad_limit.max_spend_usd)})"
-            caps[lab], source[lab] = c.ad_limit.max_spend_usd, c.ad_limit.limit_id
-        if scope_left.get(c.scope_id) is not None:
-            sc = cf.scope(c.scope_id)
-            lab = f"{c.scope_id} room left ({sc.room_source})"
-            caps[lab] = scope_left[c.scope_id]
-            source[lab] = c.scope_id if sc.room_source == "scope cap" else ctx.campaign_id   # D10: the brief
-        amt = max(0.0, min(caps.values()))
-        binding = min(caps, key=caps.get)
-        entry = {"rank": i, "pair": _pair(c.ad_id, c.scope_id), "value_per_dollar": round(value_per_dollar(
-            c, req.objective), 4), "primary": c.primary.value}
-        if c.ad_limit and "indivisible" in c.ad_limit.flags and amt + MONEY_TOLERANCE < (c.ad_limit.max_spend_usd or 0):
-            ranking.append({**entry, "funded_usd": 0, "why": f"indivisible booking needs ${_num(c.ad_limit.max_spend_usd)}"
-                                                             f"; only ${_num(_clean(amt))} left"})
-            continue
-        amt = round(amt, 2)
-        if amt <= 0:
-            ranking.append({**entry, "funded_usd": 0, "why": f"no room: {binding} is $0"})
-            continue
-        allocations.append(Allocation(ad_variant_id=c.ad_id, scope=ScopeRef(scope_id=c.scope_id),
-                                      allocation_usd=_clean(amt)))
-        ranking.append({**entry, "funded_usd": _clean(amt), "why": f"limited by {binding}",
-                        "binding_source": source[binding]})
-        budget -= amt
-        if scope_left.get(c.scope_id) is not None:
-            scope_left[c.scope_id] -= amt
+        key = (c.ad_id, c.scope_id)
+        ranking.append({"rank": i, "pair": _pair(*key), "value_per_dollar": round(value_per_dollar(c, req.objective), 4),
+                        "primary": c.primary.value, **notes[key]})
+    allocations = [Allocation(ad_variant_id=c.ad_id, scope=ScopeRef(scope_id=c.scope_id),
+                              allocation_usd=_clean(funded[(c.ad_id, c.scope_id)]))
+                   for c in ranked if (c.ad_id, c.scope_id) in funded]
     unalloc = _clean(req.budget_usd - sum(float(a.allocation_usd) for a in allocations))
-    return AllocationResult(allocations, unalloc, ranking, not_ranked)
+    return AllocationResult(allocations, unalloc, ranking, not_ranked, selection)
 
 
 def merge_evidence(model_refs: list[EvidenceRef], code_refs: list[EvidenceRef]) -> list[EvidenceRef]:
@@ -350,7 +390,8 @@ def check_plan(plan: FinalPlan, ctx: CaseContext, p6_tol: float = P6_TOLERANCE) 
     # P8
     comp_arms = {x.comparison_id: {a.arm_id for a in x.arms} for x in cf.comparisons}
     interp = ctx.interpretation
-    prices_given = bool(interp and interp.test_prices)
+    # E5 finding 3: booking prices misread as test prices forced an invented test. Require one only when asked.
+    prices_given = bool(interp and interp.test_prices and "test" in interp.asks)
     deadline_given = bool(interp and interp.test_result_needed_by)
     proposed = [c for c in plan.comparisons if c.status == "proposed"]
     for i, c in enumerate(plan.comparisons):
@@ -415,7 +456,7 @@ def gate(plan: FinalPlan, ctx: CaseContext) -> None:
 
 def _estimated_test_cost(ctx: CaseContext) -> float | None:
     interp = ctx.interpretation
-    if not interp or not interp.test_prices:
+    if not interp or not interp.test_prices or "test" not in interp.asks:
         return None
     return sum(p.usd * (2 if p.per_arm else 1) for p in interp.test_prices)
 
@@ -561,6 +602,8 @@ def fallback_rationale(ctx: CaseContext, alloc: AllocationResult, reason: str, l
         parts.append("No pair qualifies for funding (each needs a confirmed result and a passing secondary metric).")
     if unfunded:
         parts.append("Not funded: " + "; ".join(unfunded[:limit]) + ("; ..." if len(unfunded) > limit else "") + ".")
+    if alloc.selection:
+        parts.append(alloc.selection)
     parts.append(f"${_num(alloc.unallocated_usd)} of ${_num(ctx.budget_usd)} is left unallocated.")
     if ctx.interpretation is None:
         parts.append("The request interpretation was unavailable, so hard stops stated only in ad-limit reason "

@@ -28,7 +28,7 @@
 | D10 | **An eligible scope with no cap and no ad-limit is bookable.** Its cap is the campaign brief's budget; in practice the request's `budget_usd` is lower and binds. *(From the earlier session.)* |
 | D11 | **Client:** the plain `anthropic.Anthropic()` SDK, with a hand-written loop and hand-written tools. No agent framework. |
 | D12 | **Two LLM backends behind one interface**, chosen by `--backend api\|cli` (default `api`): <br>• `cli` runs `claude -p` on the user's subscription, for free iteration and evals. <br>• `api` is used for the wiring smoke test, the final run, and every reported token and cost figure. <br>The backends live in a new `backends.py`, an addition to D6. See §11. |
-| D13 | **Allocation is computed by code** (2026-12-13, after E1 reproduced all 37 reference allocations; **amends D5 for allocations only**). `policy.allocate()` (rule R1, ranked by value per dollar of past spend) fills `allocations` and `unallocated_budget_usd`. The model writes the other fields, and G3 adds check P9 (the allocation equals the code allocation). Details and the planned exception-constraints variant: `eval_plan.md` §0 (S-7, §0.7). |
+| D13 | **Allocation is computed by code** (2026-12-13, after E1 reproduced all 37 reference allocations; **amends D5 for allocations only**). `policy.allocate()` (rule R1, ranked by value per dollar of past spend) fills `allocations` and `unallocated_budget_usd`. The model writes the other fields, and G3 adds check P9 (the allocation equals the code allocation). Details and the planned exception-constraints variant: `eval_plan.md` §0 (S-7, §0.7). *Amended after E5 (S-16):* when indivisible blocks compete, the combination with the largest projected total is kept. |
 
 ---
 

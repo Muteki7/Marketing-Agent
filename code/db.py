@@ -19,7 +19,7 @@ import re
 import sqlite3
 import struct
 from collections import defaultdict
-from functools import lru_cache
+import threading
 from pathlib import Path
 from urllib.parse import quote
 
@@ -164,7 +164,9 @@ def media_kind(paths: list[str]) -> str:
 class DB:
     def __init__(self, dataset: Path = DATASET):
         self.dataset = Path(dataset)
-        self.con = sqlite3.connect("file::memory:", uri=True, check_same_thread=False)
+        # One connection per thread (E5 finding 1): a shared connection corrupted case files under concurrency.
+        # check_same_thread stays on, so any cross-thread use raises at once instead of silently.
+        self.con = sqlite3.connect("file::memory:", uri=True)
         self.con.row_factory = sqlite3.Row
         for alias, table in DBS.items():
             uri = "file:" + quote((self.dataset / f"{table}.sqlite").as_posix(), safe="/:") + "?mode=ro"
@@ -347,9 +349,15 @@ class DB:
         return rows[0] if rows else None
 
 
-@lru_cache(maxsize=1)
+_LOCAL = threading.local()
+
+
 def default_db() -> DB:
-    return DB()
+    """This thread's DB (created on first use). Never share a DB across threads."""
+    db = getattr(_LOCAL, "db", None)
+    if db is None:
+        db = _LOCAL.db = DB()
+    return db
 
 
 # ------------------------------------------------------------------------------------------------

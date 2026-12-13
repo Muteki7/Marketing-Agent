@@ -162,7 +162,7 @@ def invariants(run: RunData, case_id: str) -> dict:
         "outcome_label": summary.get("label", "missing"),
         "interpret_label": summary.get("interpret_label"),
         "violations_first_submit": summary.get("violations_first_submit"),
-        "harness_errors": exceptions + int(harness_fallback),
+        "harness_errors": exceptions + int(harness_fallback and not exceptions),   # one bad case counts once (E5)
         "harness_fallback": harness_fallback,
         "cli_parse_failures": parse_failures,
         "row_valid": run.plan(case_id) is not None,

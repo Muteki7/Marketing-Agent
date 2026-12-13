@@ -297,7 +297,8 @@ def allocation_brief(ctx: CaseContext) -> str:
                          "allocation_usd": x.allocation_usd} for x in a.allocations],
         "unallocated_budget_usd": a.unallocated_usd,
         "available_for_test_usd": a.unallocated_usd,
-        "ranking": a.ranking, "not_ranked": a.not_ranked}, ensure_ascii=False, separators=(",", ":"))
+        "ranking": a.ranking, "not_ranked": a.not_ranked,
+        **({"block_choice": a.selection} if a.selection else {})}, ensure_ascii=False, separators=(",", ":"))
 
 
 def plan_user_message(ctx: CaseContext, examples: list[str] | None = None, media: str | None = None) -> str:
