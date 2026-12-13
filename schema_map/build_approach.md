@@ -6,6 +6,7 @@
 - `schema_map/Schema.md`: the data model, joins and business rules. This file assumes it and does not repeat it.
 - `dataset/output_json.md`: the output fields.
 - `SUBMISSION.md`: what `code.zip` must contain.
+- `schema_map/eval_plan.md`: the check tiers T0/T1/T2 (§2), the eval harness to build in `code/eval/` (§8), and the experiments the separate experimenter session runs (§6).
 
 **Status:** every design decision is settled (§1). The open items in §9 are for the build to measure, not to choose.
 
@@ -321,30 +322,41 @@ Each check below is derived from the data or the samples; the evidence is noted.
 
 ## 10. Build order and acceptance checks
 
-1. **`db.py` + `build_case_file`:**
+**Steps 1–4 are T0, the builder's exit gate.** The tiers are defined once, in `eval_plan.md` §2.
+- All T0 checks run without model calls, except the CLI setup checks and the CLI smoke cases in step 4 (marked ⚡).
+- Those ⚡ calls count against the CLI batch cap in `eval_plan.md` E-D4.
+- Nothing in `eval_plan.md` §6 runs until T0 is fully green.
+
+1. **T0 · `db.py` + `build_case_file`:**
    - On the 37 samples, reproduce spend and outcomes 266/266 and the cited report versions 269/269 and 270/270.
    - Port `schema_map/scripts/08_validate_samples.py`.
-2. **`schema.py` output models:** all 37 rows of `sample_output.csv` parse into `FinalPlan`.
-3. **`policy.py`:** G3 accepts all 37 sample plans with **zero** violations. Any violation means a wrong check or a wrong case file.
+2. **T0 · `schema.py` output models:** all 37 rows of `sample_output.csv` parse into `FinalPlan`.
+3. **T0 · `policy.py`:** G3 accepts all 37 sample plans with **zero** violations. Any violation means a wrong check or a wrong case file.
    - Unit tests for paths the samples never exercise:
      - D7 on case_50 (`ad_01` @ `scope_287` → `ad-limit_10`, $47)
      - D9 on `ab-test_219`
      - D10 on an uncapped scope (e.g. `scope_329` / case_38)
-4. **`tools.py` + `loop.py` + `backends.py`:**
+4. **T0 · `tools.py` + `loop.py` + `backends.py`:**
    - Unit tests for each rung of the except ladder (bad shape, ID from another case, domain error, injected exception).
    - Unit tests for `loop.py` using a **scripted fake backend** that returns pre-written `Turn`s. These cover every row of §4 (nudges, max turns, rejected and then accepted plans) with no model calls.
-   - `CliBackend` setup checks (§11.4):
+   - ⚡ `CliBackend` setup checks (§11.4):
      - binary found
      - `auth status` allowed
      - fake-key test passes
      - one trivial call parses
      - whether `--json-schema` works on this CLI version
-   - Then S2 and S3 with `--backend cli` on 3–5 sample cases; compare with `sample_output.csv`.
-5. **`run.py` and the test sequence** (experiment details belong in `eval_plan.md`):
-   1. **`cli` on a fixed set of 10 labelled samples**, 2–3 repeats each, scored against `sample_output.csv`.
-   2. **`api` smoke test** on 2–3 of those same labelled samples. It checks the API wiring, and whether `api` scores roughly match `cli` scores. A large gap means the CLI is misleading the experiments.
-   3. Optional: `api` on about 20 scored cases, to project the full run's cost and its accepted/repaired/fallback counts.
-   4. **Full `api` run** on the 500 scored requests → `output.csv`. Check the header, the 500 case IDs, compact JSON and LF. Then the usage report.
+   - ⚡ Then S2 and S3 with `--backend cli` on 3–5 sample cases, as a smoke test that a full case runs end to end. This isn't an experiment: don't tune prompts on it.
+5. **`code/eval/`, the harness** (`eval_plan.md` §8): case sets, T1 scorer, T2 judge, deterministic verdicts, the offline E1/E2 tools, and `run_eval.py` with its safeguards (batch cap, stopping on usage limits, `--confirm-api`).
+   - **Self-test, no model calls:** scoring the 37 reference plans against themselves must give `pair_f1` = 1, all errors 0 and `metric_agree` = 1.
+   - **The builder doesn't run the experiments.**
+6. **`run.py`, then hand over to the experimenter.**
+   - **Who does what:** the experimenter runs `eval_plan.md` §6 (E1–E12) and writes results to `code/eval/results/`. The builder applies the recommended changes.
+   - **In short, the sequence is:**
+     1. **`cli` on the fixed 10 labelled samples** (E3 pilot, then the E4 baseline), scored against `sample_output.csv`.
+     2. **💳 `api` smoke test** on 3 of those same labelled samples (E9). It checks the API wiring, and whether `api` scores roughly match `cli` scores.
+     3. **💳 `api` on held-out** (E10, the deciding check). Optional: about 20 scored cases to project the full run's cost (E11).
+     4. **💳 Full `api` run** on the 500 scored requests (E12) → `output.csv`. Check the header, the 500 case IDs, compact JSON and LF. Then the evaluation and usage reports.
+   - 💳 = API credits: these steps need the user's go-ahead.
 
 ---
 

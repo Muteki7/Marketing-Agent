@@ -26,7 +26,7 @@
 
 | Tier | What it checks | LLM calls | Where |
 | --- | --- | --- | --- |
-| **T0: invariants** | The case file reproduces the samples (spend and outcomes 266/266; cited reports 269/269 and 270/270); all 37 `sample_output` rows parse into `FinalPlan`; G3 accepts all 37 reference plans with **0** violations; unit tests for the D7, D9 and D10 paths and for every rung of the except ladder; loop tests on a scripted fake backend | none | builder, before any experiment |
+| **T0: invariants** (= `build_approach.md` §10, steps 1–4) | The case file reproduces the samples (spend and outcomes 266/266; cited reports 269/269 and 270/270); all 37 `sample_output` rows parse into `FinalPlan`; G3 accepts all 37 reference plans with **0** violations; unit tests for the D7, D9 and D10 paths and for every rung of the except ladder; loop tests on a scripted fake backend | none | builder, before any experiment |
 | **T1: scoring against the reference** | §4 metrics, comparing a generated plan with `sample_output.csv` | none to score | experimenter |
 | **T2: judge** | Grades the free-text fields on a rubric (§5) | 1 per case | experimenter (CLI on dev); final slice on the API |
 

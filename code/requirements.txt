@@ -1,0 +1,4 @@
+# Python 3.10+ (developed on 3.14). Tests use the standard library's unittest:
+#   python -m unittest discover -s code/tests -t code/tests
+pydantic>=2.13,<3
+anthropic>=1.4,<2

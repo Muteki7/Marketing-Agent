@@ -1,0 +1,462 @@
+"""Gate G3 (build_approach §7.2): the model proposes a FinalPlan; this code checks its meaning.
+
+check_plan(plan, ctx) -> list[Violation]      P1-P8, each with the pair, the value found and the value allowed
+gate(plan, ctx)                               raises PolicyViolation when check_plan finds anything
+repair(plan, ctx) -> (plan, changes)          deterministic fixes after the retry is used up (§7.3)
+fallback_row(ctx, reason) -> FinalPlan        the safe row of D8
+code_metric(candidate, request)               the code-computed decision_metrics row for a pair
+"""
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+
+from pydantic import BaseModel
+
+from schema import (
+    Allocation, CaseContext, Candidate, ComparisonEntry, CreativeRecommendation, DecisionMetric, EvidenceRef,
+    FinalPlan, PrimaryMetric, Request, ScopeRef, SecondaryMetric,
+)
+
+P6_TOLERANCE = 0.01      # absolute, on 2-decimal values; samples match at 0.006 (open item §9, E2 settles it)
+MONEY_TOLERANCE = 0.01
+ID_RE = re.compile(r"^([a-z][a-z\-]*)_\d+$")
+
+
+class Violation(BaseModel):
+    check: str          # P1..P8
+    where: str          # pair, field or citation
+    found: str
+    allowed: str
+
+    def line(self) -> str:
+        return f"{self.check} {self.where}: found {self.found}; allowed {self.allowed}"
+
+
+class PolicyViolation(Exception):
+    def __init__(self, violations: list[Violation]):
+        super().__init__(f"{len(violations)} policy violations")
+        self.violations = violations
+
+    def for_model(self) -> str:
+        head = "submit_plan rejected by the policy gate. Fix every line below and call submit_plan again:"
+        return "\n".join([head] + [f"- {v.line()}" for v in self.violations[:25]]
+                         + ([f"- ... and {len(self.violations) - 25} more"] if len(self.violations) > 25 else []))
+
+
+def _num(x) -> str:
+    return "null" if x is None else (f"{x:g}" if isinstance(x, (int, float)) and not isinstance(x, bool) else str(x))
+
+
+def _clean(x: float):
+    x = round(x + 0.0, 2)
+    return int(x) if float(x).is_integer() else x
+
+
+def _pair(ad: str, scope: str) -> str:
+    return f"{ad}@{scope}"
+
+
+# ------------------------------------------------------------------------------------------------
+# Code-computed metric rows
+# ------------------------------------------------------------------------------------------------
+
+def code_metric(c: Candidate, req: Request) -> DecisionMetric:
+    return DecisionMetric(
+        ad_variant_id=c.ad_id, scope=ScopeRef(scope_id=c.scope_id),
+        primary=PrimaryMetric(name=c.primary.name, value=c.primary.value, unit=c.primary.unit, status=c.primary.status),
+        secondary=SecondaryMetric(name=req.secondary_metric, value=c.secondary.value_pct, unit="percent",
+                                  status=c.secondary.status, operator=req.secondary_operator,
+                                  limit=_clean(req.secondary_limit_pct), meets_limit=c.secondary.meets_limit),
+        spend_usd=c.spend_usd, qualifying_outcomes=c.outcome.count)
+
+
+def _close(a, b, tol=P6_TOLERANCE) -> bool:
+    if a is None or b is None:
+        return a is None and b is None
+    return abs(float(a) - float(b)) <= tol + 1e-9
+
+
+# ------------------------------------------------------------------------------------------------
+# Citation membership (P7)
+# ------------------------------------------------------------------------------------------------
+
+def citation_ok(sid: str, ctx: CaseContext) -> bool:
+    cf = ctx.case_file
+    m = ID_RE.match(sid or "")
+    if not m:
+        media = {f.path for a in cf.ads for f in a.media}
+        return sid in media
+    kind = m.group(1)
+    return {
+        "case": lambda: sid == ctx.case_id,
+        "campaign": lambda: sid == ctx.campaign_id,
+        "scope": lambda: sid in ctx.scope_ids,
+        "delivery": lambda: sid in ctx.all_delivery_ids,
+        "ad": lambda: sid in ctx.ad_ids,
+        "outcome-report": lambda: sid in ctx.report_ids,
+        "secondary-report": lambda: sid in ctx.report_ids,
+        "ad-limit": lambda: sid in ctx.limit_ids,
+        "video-segment": lambda: sid in ctx.segment_ids,
+        "ab-test": lambda: sid in ctx.comparison_ids,
+    }.get(kind, lambda: False)()
+
+
+# ------------------------------------------------------------------------------------------------
+# G3
+# ------------------------------------------------------------------------------------------------
+
+def _hard_stop_pairs(ctx: CaseContext) -> dict[str, list[str]]:
+    """pair -> limit_ids that S2 flagged as hard stops (G2 already checked the quotes)."""
+    out: dict[str, list[str]] = defaultdict(list)
+    interp = ctx.interpretation
+    if interp:
+        for hs in interp.hard_stops:
+            pair = ctx.case_file.limit_pairs.get(hs.limit_id)
+            if pair:
+                out[pair].append(hs.limit_id)
+    return out
+
+
+def check_plan(plan: FinalPlan, ctx: CaseContext) -> list[Violation]:
+    cf, req = ctx.case_file, ctx.case_file.request
+    V: list[Violation] = []
+    add = lambda *a: V.append(Violation(check=a[0], where=a[1], found=a[2], allowed=a[3]))  # noqa: E731
+    budget = req.budget_usd
+    hard = _hard_stop_pairs(ctx)
+    cand_list = ", ".join(_pair(a, s) for a, s in sorted(ctx.candidate_pairs)) or "none"
+
+    # P1-P4 on allocations
+    per_pair: dict[tuple, float] = defaultdict(float)
+    per_scope: dict[str, float] = defaultdict(float)
+    total = 0.0
+    for al in plan.allocations:
+        ad, sc, amt = al.ad_variant_id, al.scope.scope_id, float(al.allocation_usd)
+        where = _pair(ad, sc)
+        total += amt
+        if amt <= 0:
+            add("P4", where, f"${_num(amt)}", "an amount > 0 (leave unfunded pairs out of allocations)")
+        c = cf.candidate(ad, sc)
+        if c is None:
+            add("P1", where, "not a delivered pair in an eligible scope of this case", f"one of: {cand_list}")
+            continue
+        per_pair[(ad, sc)] += amt
+        per_scope[sc] += amt
+        scope = cf.scope(sc)
+        if scope.status == "closed":
+            add("P2", where, f"{sc} has a $0 scope cap (closed)", "no allocation in a closed scope")
+        if c.ad_limit and (c.ad_limit.max_spend_usd == 0 or "hard_stop" in c.ad_limit.flags):
+            add("P2", where, f"{c.ad_limit.limit_id} in force allows $0", "no allocation")
+        for lid in hard.get(where, []):
+            add("P2", where, f"hard stop in {lid} (from the interpretation)", "no allocation")
+        if not c.proven:
+            add("P3", where, "; ".join(c.blocks) or "not proven",
+                "only pairs with a confirmed primary and a confirmed secondary that meets the limit")
+    for (ad, sc), amt in per_pair.items():
+        c = cf.candidate(ad, sc)
+        where = _pair(ad, sc)
+        if c.ad_limit and c.ad_limit.max_spend_usd is not None:
+            lim = c.ad_limit.max_spend_usd
+            if amt > lim + MONEY_TOLERANCE:
+                add("P4", where, f"${_num(amt)}", f"max ${_num(lim)} ({c.ad_limit.limit_id})")
+            if "indivisible" in c.ad_limit.flags and abs(amt - lim) > MONEY_TOLERANCE:
+                add("P4", where, f"${_num(amt)}", f"exactly ${_num(lim)} or nothing (indivisible booking, "
+                                                  f"{c.ad_limit.limit_id})")
+    for sc, amt in per_scope.items():
+        room = cf.scope(sc).room_usd
+        if room is not None and amt > room + MONEY_TOLERANCE:
+            add("P4", sc, f"${_num(amt)} allocated in this scope", f"max ${_num(room)} ({cf.scope(sc).room_source})")
+    if total > budget + MONEY_TOLERANCE:
+        add("P4", "budget", f"${_num(total)} allocated", f"max ${_num(budget)} (budget_usd)")
+
+    # P5
+    expected = budget - total
+    if not _close(plan.unallocated_budget_usd, expected, MONEY_TOLERANCE):
+        add("P5", "unallocated_budget_usd", _num(plan.unallocated_budget_usd),
+            f"{_num(_clean(expected))} (budget {_num(budget)} minus rollout allocations; test costs are not subtracted)")
+
+    # P6
+    other_pairs = {(o.ad_id, o.scope_id) for o in cf.other_deliveries}
+    listed = set()
+    for m in plan.decision_metrics:
+        ad, sc = m.ad_variant_id, m.scope.scope_id
+        where = f"decision_metrics {_pair(ad, sc)}"
+        listed.add((ad, sc))
+        if m.primary.name != req.objective:
+            add("P6", where + " primary.name", m.primary.name, req.objective)
+        if m.secondary.name != req.secondary_metric:
+            add("P6", where + " secondary.name", m.secondary.name, req.secondary_metric)
+        if m.secondary.operator != req.secondary_operator:
+            add("P6", where + " secondary.operator", m.secondary.operator, req.secondary_operator)
+        if not _close(m.secondary.limit, req.secondary_limit_pct):
+            add("P6", where + " secondary.limit", _num(m.secondary.limit), _num(req.secondary_limit_pct))
+        c = cf.candidate(ad, sc)
+        if c is None:
+            if (ad, sc) not in other_pairs:
+                add("P6", where, "not a delivered pair of this case", f"one of: {cand_list}")
+            continue
+        ref = code_metric(c, req)
+        for part in ("primary", "secondary"):
+            got, exp = getattr(m, part), getattr(ref, part)
+            if got.status != exp.status:
+                add("P6", f"{where} {part}.status", got.status, exp.status)
+            if not _close(got.value, exp.value):
+                add("P6", f"{where} {part}.value", _num(got.value), _num(exp.value))
+            if got.unit != exp.unit:
+                add("P6", f"{where} {part}.unit", got.unit, exp.unit)
+        if m.secondary.meets_limit != ref.secondary.meets_limit:
+            add("P6", f"{where} secondary.meets_limit", _num(m.secondary.meets_limit), _num(ref.secondary.meets_limit))
+        if "spend_usd" in m.model_fields_set and m.spend_usd is not None and not _close(m.spend_usd, c.spend_usd):
+            add("P6", f"{where} spend_usd", _num(m.spend_usd), _num(c.spend_usd))
+        if "qualifying_outcomes" in m.model_fields_set and m.qualifying_outcomes != c.outcome.count:
+            add("P6", f"{where} qualifying_outcomes", _num(m.qualifying_outcomes), _num(c.outcome.count))
+        if m.secondary.numerator is not None and m.secondary.numerator != c.secondary.numerator:
+            add("P6", f"{where} secondary.numerator", _num(m.secondary.numerator), _num(c.secondary.numerator))
+        if m.secondary.denominator is not None and m.secondary.denominator != c.secondary.denominator:
+            add("P6", f"{where} secondary.denominator", _num(m.secondary.denominator), _num(c.secondary.denominator))
+    for (ad, sc) in per_pair:
+        if (ad, sc) not in listed:
+            add("P6", f"decision_metrics {_pair(ad, sc)}", "missing for a funded pair",
+                "a decision_metrics row for every funded pair")
+
+    # P7
+    cited = set()
+    for e in plan.evidence_refs:
+        cited.add(e.source_id)
+        if not citation_ok(e.source_id, ctx):
+            add("P7", f"evidence_refs {e.source_id}", "not a record of this case visible at as_of",
+                "IDs from the case file or tool results")
+    for r in plan.creative_recommendations:
+        if r.source_id is not None and not citation_ok(r.source_id, ctx):
+            add("P7", f"creative_recommendations source_id {r.source_id}",
+                "not a record of this case visible at as_of", "IDs from the case file or tool results, or null")
+    for (ad, sc) in per_pair:
+        c = cf.candidate(ad, sc)
+        missing = [rid for rid in c.outcome.report_ids + c.secondary.report_ids if rid not in cited]
+        if missing:
+            add("P7", f"evidence_refs for funded {_pair(ad, sc)}", f"missing {', '.join(missing)}",
+                "cite the outcome and secondary report of every funded pair")
+
+    # P8
+    comp_arms = {x.comparison_id: {a.arm_id for a in x.arms} for x in cf.comparisons}
+    interp = ctx.interpretation
+    prices_given = bool(interp and interp.test_prices)
+    deadline_given = bool(interp and interp.test_result_needed_by)
+    proposed = [c for c in plan.comparisons if c.status == "proposed"]
+    for i, c in enumerate(plan.comparisons):
+        where = f"comparisons[{i}]"
+        if c.status == "analyzed":
+            if c.comparison_id not in comp_arms:
+                add("P8", where + " comparison_id", _num(c.comparison_id),
+                    ", ".join(sorted(comp_arms)) or "none: this case has no completed comparison; use status proposed")
+            else:
+                bad = [a for a in c.arms if a not in comp_arms[c.comparison_id]]
+                if bad or not c.arms:
+                    add("P8", where + " arms", ", ".join(c.arms) or "[]",
+                        f"arm IDs of {c.comparison_id}: {', '.join(sorted(comp_arms[c.comparison_id]))}")
+            if not (c.finding or "").strip():
+                add("P8", where + " finding", "empty", "what the completed test showed")
+        else:
+            if c.comparison_id is not None:
+                add("P8", where + " comparison_id", c.comparison_id, "null for a proposed test")
+            if not (c.decision_rule or "").strip():
+                add("P8", where + " decision_rule", "empty", "the result that would change the plan")
+            if prices_given:
+                for f in ("estimated_cost_usd", "available_for_test_usd", "fits_budget"):
+                    if getattr(c, f) is None:
+                        add("P8", f"{where} {f}", "missing", "required: the request gives test prices")
+            if deadline_given and c.fits_deadline is None:
+                add("P8", where + " fits_deadline", "missing", "required: the request gives a date for the result")
+        if c.available_for_test_usd is not None and not _close(c.available_for_test_usd, plan.unallocated_budget_usd,
+                                                               MONEY_TOLERANCE):
+            add("P8", where + " available_for_test_usd", _num(c.available_for_test_usd),
+                f"{_num(plan.unallocated_budget_usd)} (= unallocated_budget_usd)")
+        if c.estimated_cost_usd is not None and c.available_for_test_usd is not None and c.fits_budget is not None:
+            ok = c.estimated_cost_usd <= c.available_for_test_usd + MONEY_TOLERANCE
+            if c.fits_budget != ok:
+                add("P8", where + " fits_budget", _num(c.fits_budget),
+                    f"{_num(ok)} (estimated {_num(c.estimated_cost_usd)} vs available {_num(c.available_for_test_usd)})")
+    if prices_given and not proposed:
+        add("P8", "comparisons", "no proposed test", "a proposed test with cost fields: the request gives test prices")
+
+    if not plan.rationale.strip():
+        add("P8", "rationale", "empty", "a brief explanation of the plan")
+    return V
+
+
+def gate(plan: FinalPlan, ctx: CaseContext) -> None:
+    v = check_plan(plan, ctx)
+    if v:
+        raise PolicyViolation(v)
+
+
+# ------------------------------------------------------------------------------------------------
+# Repair (§7.3) and fallback (D8)
+# ------------------------------------------------------------------------------------------------
+
+def _estimated_test_cost(ctx: CaseContext) -> float | None:
+    interp = ctx.interpretation
+    if not interp or not interp.test_prices:
+        return None
+    return sum(p.usd * (2 if p.per_arm else 1) for p in interp.test_prices)
+
+
+def repair(plan: FinalPlan, ctx: CaseContext) -> tuple[FinalPlan, list[str]]:
+    cf, req = ctx.case_file, ctx.case_file.request
+    changes: list[str] = []
+    hard = _hard_stop_pairs(ctx)
+
+    # Allocations: drop P1-P3 failures, merge duplicates, clip to room (P4)
+    merged: dict[tuple, float] = {}
+    for al in plan.allocations:
+        key = (al.ad_variant_id, al.scope.scope_id)
+        c = cf.candidate(*key)
+        why = None
+        if c is None:
+            why = "P1 not a candidate pair"
+        elif cf.scope(key[1]).status == "closed" or (c.ad_limit and c.ad_limit.max_spend_usd == 0):
+            why = "P2 closed"
+        elif _pair(*key) in hard:
+            why = "P2 hard stop"
+        elif not c.proven:
+            why = "P3 not proven"
+        elif al.allocation_usd <= 0:
+            why = "P4 non-positive amount"
+        if why:
+            changes.append(f"dropped allocation {_pair(*key)} ${_num(al.allocation_usd)}: {why}")
+            continue
+        merged[key] = merged.get(key, 0.0) + float(al.allocation_usd)
+    scope_left = {s.scope_id: s.room_usd for s in cf.scopes}
+    budget_left = req.budget_usd
+    allocations = []
+    for key, amt in merged.items():
+        c = cf.candidate(*key)
+        caps = [amt, budget_left]
+        if c.ad_limit and c.ad_limit.max_spend_usd is not None:
+            caps.append(c.ad_limit.max_spend_usd)
+        if scope_left.get(key[1]) is not None:
+            caps.append(scope_left[key[1]])
+        new = max(0.0, min(caps))
+        if c.ad_limit and "indivisible" in c.ad_limit.flags and abs(new - c.ad_limit.max_spend_usd) > MONEY_TOLERANCE:
+            changes.append(f"dropped allocation {_pair(*key)}: indivisible booking cannot be funded in full")
+            continue
+        if new <= 0:
+            changes.append(f"dropped allocation {_pair(*key)}: no room left")
+            continue
+        if abs(new - amt) > MONEY_TOLERANCE:
+            changes.append(f"clipped {_pair(*key)} from ${_num(amt)} to ${_num(_clean(new))} (P4)")
+        allocations.append(Allocation(ad_variant_id=key[0], scope=ScopeRef(scope_id=key[1]),
+                                      allocation_usd=_clean(new)))
+        budget_left -= new
+        if scope_left.get(key[1]) is not None:
+            scope_left[key[1]] -= new
+    total = sum(float(a.allocation_usd) for a in allocations)
+    unalloc = _clean(req.budget_usd - total)
+    if not _close(plan.unallocated_budget_usd, unalloc, MONEY_TOLERANCE):
+        changes.append(f"unallocated_budget_usd {_num(plan.unallocated_budget_usd)} -> {_num(unalloc)} (P5)")
+    funded = {(a.ad_variant_id, a.scope.scope_id) for a in allocations}
+
+    # Decision metrics: code values for candidate pairs (P6)
+    other_pairs = {(o.ad_id, o.scope_id) for o in cf.other_deliveries}
+    metrics, seen = [], set()
+    for m in plan.decision_metrics:
+        key = (m.ad_variant_id, m.scope.scope_id)
+        c = cf.candidate(*key)
+        if c is not None:
+            ref = code_metric(c, req)
+            if ref.model_dump(exclude_unset=True) != m.model_dump(include=set(ref.model_fields_set), exclude_unset=True):
+                changes.append(f"decision_metrics {_pair(*key)} replaced with code values (P6)")
+            metrics.append(ref)
+            seen.add(key)
+        elif key in other_pairs and m.primary.name == req.objective and m.secondary.name == req.secondary_metric:
+            metrics.append(m)
+        else:
+            changes.append(f"dropped decision_metrics {_pair(*key)} (P6)")
+    for key in funded - seen:
+        metrics.append(code_metric(cf.candidate(*key), req))
+        changes.append(f"added decision_metrics for funded {_pair(*key)} (P6)")
+
+    # Evidence (P7)
+    refs = []
+    for e in plan.evidence_refs:
+        if citation_ok(e.source_id, ctx):
+            refs.append(e)
+        else:
+            changes.append(f"dropped citation {e.source_id} (P7)")
+    cited = {e.source_id for e in refs}
+    for key in sorted(funded):
+        c = cf.candidate(*key)
+        for rid in c.outcome.report_ids:
+            if rid not in cited:
+                refs.append(EvidenceRef(source_id=rid, detail=f"{_pair(*key)}: {c.outcome.count} qualifying outcomes "
+                                                              f"on ${_num(c.spend_usd)} spend"))
+                changes.append(f"added citation {rid} for funded {_pair(*key)} (P7)")
+        for rid in c.secondary.report_ids:
+            if rid not in cited:
+                refs.append(EvidenceRef(source_id=rid, detail=f"{_pair(*key)}: {req.secondary_metric} "
+                                                              f"{_num(c.secondary.value_pct)}%"))
+                changes.append(f"added citation {rid} for funded {_pair(*key)} (P7)")
+    recs = []
+    for r in plan.creative_recommendations:
+        if r.source_id is not None and not citation_ok(r.source_id, ctx):
+            changes.append(f"cleared creative source_id {r.source_id} (P7)")
+            r = r.model_copy(update={"source_id": None})
+        recs.append(r)
+
+    # Comparisons (P8)
+    comp_arms = {x.comparison_id: {a.arm_id for a in x.arms} for x in cf.comparisons}
+    est_default = _estimated_test_cost(ctx)
+    comps = []
+    for c in plan.comparisons:
+        upd: dict = {}
+        if c.status == "analyzed":
+            if c.comparison_id not in comp_arms or not c.arms or any(a not in comp_arms[c.comparison_id] for a in c.arms) \
+                    or not (c.finding or "").strip():
+                changes.append(f"dropped analyzed comparison {c.comparison_id} (P8)")
+                continue
+        else:
+            if not (c.decision_rule or "").strip():
+                changes.append("dropped proposed comparison without a decision_rule (P8)")
+                continue
+            if c.comparison_id is not None:
+                upd["comparison_id"] = None
+            if est_default is not None and c.estimated_cost_usd is None:
+                upd["estimated_cost_usd"] = _clean(est_default)
+        est = upd.get("estimated_cost_usd", c.estimated_cost_usd)
+        if c.available_for_test_usd is not None or (c.status == "proposed" and est_default is not None):
+            upd["available_for_test_usd"] = unalloc
+        avail = upd.get("available_for_test_usd", c.available_for_test_usd)
+        if est is not None and avail is not None:
+            upd["fits_budget"] = bool(est <= avail + MONEY_TOLERANCE)
+        changed = {k: v for k, v in upd.items() if getattr(c, k) != v or k not in c.model_fields_set}
+        if changed:
+            changes.append(f"comparison {c.comparison_id or 'proposed'}: set {changed} (P8)")
+            c = c.model_copy(update=changed)
+            for k in changed:            # make the new values count as set for exclude_unset dumps
+                c.model_fields_set.add(k)
+        comps.append(c)
+
+    new = FinalPlan(allocations=allocations, unallocated_budget_usd=unalloc, decision_metrics=metrics,
+                    creative_recommendations=recs, comparisons=comps, evidence_refs=refs,
+                    rationale=plan.rationale.strip() or "Plan repaired by the policy gate.")
+    return new, changes
+
+
+def fallback_row(ctx: CaseContext, reason: str) -> FinalPlan:
+    """D8: no allocations, the full budget unallocated, citations of what was retrieved, the reason stated."""
+    cf, req = ctx.case_file, ctx.case_file.request
+    refs = [EvidenceRef(source_id=ctx.case_id, detail=f"${_num(req.budget_usd)} budget; {req.secondary_metric} "
+                                                      f"{req.secondary_operator} {_num(req.secondary_limit_pct)}%")]
+    for c in cf.candidates:
+        for rid in c.outcome.report_ids:
+            refs.append(EvidenceRef(source_id=rid, detail=f"{_pair(c.ad_id, c.scope_id)} outcome {c.outcome.status}"
+                                                          f" ({_num(c.outcome.count)})"))
+        for rid in c.secondary.report_ids:
+            refs.append(EvidenceRef(source_id=rid, detail=f"{_pair(c.ad_id, c.scope_id)} secondary "
+                                                          f"{c.secondary.status} ({_num(c.secondary.value_pct)}%)"))
+    return FinalPlan(
+        allocations=[], unallocated_budget_usd=_clean(req.budget_usd),
+        decision_metrics=[code_metric(c, req) for c in cf.candidates], creative_recommendations=[],
+        comparisons=[], evidence_refs=refs,
+        rationale=(f"Fallback: no validated plan was produced ({reason}). The full ${_num(req.budget_usd)} is left "
+                   "unallocated; the decision metrics above are computed from the reports visible at the cutoff."))

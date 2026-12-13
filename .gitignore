@@ -17,6 +17,10 @@
 /chat_transcript.zip
 /submission-stage/
 
+# Local run outputs (traces, usage, policy logs) from code/run.py; the scored run's traces
+# are staged into code.zip separately. Added at the user's request (not from the docs).
+/code/runs/
+
 # SUBMISSION.md also excludes these from code.zip; keep them out of git too.
 # Credentials and private keys
 .env
