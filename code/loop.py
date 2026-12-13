@@ -19,7 +19,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
-from backends import BackendError, LLMBackend, Msg, ToolCall, ToolResult, Turn
+from backends import BackendError, LLMBackend, Msg, RefusalError, ToolCall, ToolResult, Turn
 from policy import PolicyViolation, check_plan, fallback_row, repair
 from schema import CaseContext, FinalPlan, Interpretation
 from tools import REGISTRY, S2_NAMES, S3_NAMES, ToolError, tool_defs
@@ -238,6 +238,8 @@ def run_interpret(backend: LLMBackend, ctx: CaseContext, rec: CaseRecorder) -> I
     for attempt in (1, 2):
         turn = backend.complete(system=system, messages=messages, tools=tools, force_tool=True)
         rec.usage("S2", attempt, turn)
+        if turn.stop == "refusal":                         # usage is recorded first; run.py escalates the case
+            raise RefusalError(turn.error or "refusal")
         call = next((c for c in turn.tool_calls if c.name == "record_interpretation"), None)
         if call is None:
             if attempt == 2:
@@ -287,27 +289,33 @@ class PlanOutcome:
     repairs: list[str] = field(default_factory=list)
 
 
-def plan_user_message(ctx: CaseContext) -> str:
+def plan_user_message(ctx: CaseContext, examples: list[str] | None = None, media: str | None = None) -> str:
     from policy import code_metric
     cf = ctx.case_file
     metrics = [code_metric(c, cf.request).model_dump(mode="json", exclude_unset=True) for c in cf.candidates]
     body = cf.model_dump(mode="json", exclude={"brief": {"text"}, "reason_texts": True})
     interp = ctx.interpretation.model_dump(mode="json") if ctx.interpretation else None
-    return ("# Case file (code-built from the records visible at as_of)\n"
+    shots = ""
+    if examples:
+        shots = ("# Worked examples from other requests (for format and judgment only; their IDs and numbers do not "
+                 "apply to this case)\n\n" + "\n\n".join(examples) + "\n\n")
+    return (shots + "# Case file (code-built from the records visible at as_of)\n"
             + json.dumps(body, ensure_ascii=False, separators=(",", ":"))
             + "\n\n# Campaign brief\n" + cf.brief.text
             + "\n\n# Code-computed decision_metrics rows (copy these values; the gate checks them)\n"
             + json.dumps(metrics, ensure_ascii=False, separators=(",", ":"))
+            + (("\n\n" + media) if media else "")
             + "\n\n# Interpretation of the request (S2, quotes checked)\n"
             + json.dumps(interp, ensure_ascii=False, separators=(",", ":"))
             + "\n\nUse only IDs from the case file or tool results. Finish by calling submit_plan.")
 
 
 def run_plan_step(backend: LLMBackend, ctx: CaseContext, rec: CaseRecorder, max_turns: int = MAX_TURNS,
-                  max_retries: int = MAX_PLAN_RETRIES) -> PlanOutcome:
+                  max_retries: int = MAX_PLAN_RETRIES, examples: list[str] | None = None,
+                  media: str | None = None) -> PlanOutcome:
     system = load_prompt("plan.md")
     tools = tool_defs(S3_NAMES)
-    user = plan_user_message(ctx)
+    user = plan_user_message(ctx, examples, media)
     rec.message("S3", user)
     messages = [Msg(role="user", text=user)]
     turns = n_calls = rejections = end_nudges = max_nudges = 0
@@ -327,6 +335,8 @@ def run_plan_step(backend: LLMBackend, ctx: CaseContext, rec: CaseRecorder, max_
             raise                                              # the caller writes the fallback row (§4)
         turns += 1
         rec.usage("S3", turns, turn)
+        if turn.stop == "refusal":
+            raise RefusalError(turn.error or "refusal")
 
         if turn.stop == "max_tokens":
             max_nudges += 1

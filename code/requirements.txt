@@ -2,3 +2,6 @@
 #   python -m unittest discover -s code/tests -t code/tests
 pydantic>=2.13,<3
 anthropic>=1.4,<2
+# Only for the one-time vision pre-pass (code/media_pass.py) that extracts video frames; the main run reads
+# the cached descriptions and does not need it.
+opencv-python-headless>=4.8

@@ -1,0 +1,258 @@
+"""Step 5: the eval harness, with no model calls (build_approach §10 step 5).
+
+  * self-test: the 37 reference plans scored against themselves give pair_f1 = 1, errors 0, metric_agree = 1
+  * the fixed sets partition the 37 samples; the few-shot pool is the dev split
+  * run_eval's safeguards: --confirm-api, the CLI batch cap, blocked and unknown variants
+  * the pipeline end to end on a scripted backend: run_batch -> score_run -> verdicts -> judge -> usage report
+"""
+import json
+import re
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from helpers import CODE, sample_rows
+import run as runmod
+from backends import ToolCall, Turn, Usage
+from eval import run_eval
+from eval.judge import final_slice, judge_run, load_verdicts
+from eval.rundata import load_run
+from eval.score_t1 import self_test, score_run, true_stated_values
+from eval.sets import API3, DEV10, DEV25, HOLDOUT12, LABELLED, PROBE8
+from eval.verdicts import write_evaluation
+from schema import FinalPlan
+
+
+class SelfTest(unittest.TestCase):
+    def test_references_score_perfectly_against_themselves(self):
+        r = self_test()
+        self.assertTrue(r["passed"], r["mismatches"])
+        self.assertEqual(r["cases"], 37)
+        self.assertEqual(r["summary"]["pair_f1"], 1.0)
+        self.assertEqual(r["summary"]["metric_agree"], 1.0)
+        self.assertEqual(r["summary"]["amount_err"], 0.0)
+        self.assertEqual(r["summary"]["unalloc_err"], 0.0)
+
+
+class Sets(unittest.TestCase):
+    def test_partition(self):
+        self.assertEqual(len(DEV25), 25)
+        self.assertEqual(len(HOLDOUT12), 12)
+        self.assertFalse(set(DEV25) & set(HOLDOUT12))
+        self.assertEqual(set(DEV25) | set(HOLDOUT12), set(sample_rows()))
+        self.assertTrue(set(DEV10) <= set(DEV25) and set(API3) <= set(DEV10))
+        self.assertFalse(set(PROBE8) & LABELLED)
+
+    def test_few_shot_pool_is_dev_only(self):
+        self.assertEqual(runmod.FEW_SHOT_POOL, DEV25)
+
+    def test_few_shot_never_uses_the_case_itself(self):
+        from db import default_db
+        ex = runmod.few_shot_examples("case_01", 2, default_db())
+        self.assertEqual(len(ex), 2)
+        self.assertFalse(any("Example case_01 " in e for e in ex))
+        self.assertEqual(runmod.few_shot_examples("case_01", 0, default_db()), [])
+
+    def test_true_stated_values(self):
+        q = ("The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for "
+             "ad_09 and $25 for ad_11.")
+        self.assertEqual(true_stated_values(q), {"ad_09": 22.0, "ad_11": 25.0})
+
+
+class Guards(unittest.TestCase):
+    def test_api_needs_confirmation(self):
+        with self.assertRaises(run_eval.Refused):
+            run_eval.check_guards("E9", "api", 3, 0, confirm_api=False)
+        run_eval.check_guards("E9", "api", 3, 0, confirm_api=True)
+
+    def test_api_experiments_need_api(self):
+        with self.assertRaises(run_eval.Refused):
+            run_eval.check_guards("E10", "cli", 12, 0, confirm_api=True)
+
+    def test_cli_cap(self):
+        run_eval.check_guards("E3", "cli", 15, 0, confirm_api=False)
+        with self.assertRaises(run_eval.Refused):
+            run_eval.check_guards("E4", "cli", 30, 0, confirm_api=False)            # cap is 15 until the user raises it
+        with self.assertRaises(run_eval.Refused):
+            run_eval.check_guards("E3", "cli", 10, 16, confirm_api=False)           # judge calls too
+
+    def test_variants(self):
+        self.assertEqual(run_eval.parse_variants(["few_shot=on", "max_turns=6"]), {"few_shot": 2, "max_turns": 6})
+        with self.assertRaises(run_eval.Refused):
+            run_eval.parse_variants(["media=content"])                              # unknown value
+        self.assertEqual(run_eval.parse_variants(["media=off"]), {"media_descriptions": False})
+        if not (CODE / "media_cache" / "descriptions.json").exists():
+            with self.assertRaises(run_eval.Refused):
+                run_eval.parse_variants(["media=descriptions"])                     # needs the vision cache
+        with self.assertRaises(run_eval.Refused):
+            run_eval.parse_variants(["temperature=0"])
+
+    def test_models_restricted(self):
+        with self.assertRaises(ValueError):
+            runmod.make_backend("api", "claude-opus-5-5")
+
+
+class ReferenceBackend:
+    """S2: a bare interpretation. S3: submits the case's reference plan. Judge: a fixed verdict."""
+    name = "api"
+    model = "claude-haiku-5-5"
+
+    def complete(self, *, system, messages, tools, force_tool):
+        names = [t["name"] for t in tools]
+        u = Usage(input_tokens=1000, output_tokens=200, cache_read_input_tokens=500, cache_creation_input_tokens=100)
+        if "record_interpretation" in names:
+            call = ToolCall(id="i1", name="record_interpretation", args={"asks": ["fund"]})
+        elif "record_verdict" in names:
+            call = ToolCall(id="j1", name="record_verdict", args={
+                "evidence": 5, "evidence_reason": "cites the reports", "reasoning": 4, "reasoning_reason": "sound",
+                "decision": 5, "decision_reason": "within limits", "verdict": "pass"})
+        else:
+            cid = re.search(r'"case_id":"(case_\d+)"', messages[0].text).group(1)
+            plan = FinalPlan.from_csv_row(sample_rows()[cid]).model_dump(mode="json", exclude_unset=True)
+            call = ToolCall(id="s1", name="submit_plan", args=plan)
+        return Turn(stop="tool_use", tool_calls=[call], usage=u, model=self.model, latency_ms=1)
+
+
+class Pipeline(unittest.TestCase):
+    CASES = ["case_01", "case_13", "case_16"]
+
+    def setUp(self):
+        self.run_id = "test-eval-pipeline"
+        self.run_dir = CODE / "runs" / self.run_id
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+        self.tmp = Path(tempfile.mkdtemp(prefix="evalout-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_end_to_end(self):
+        batch = runmod.run_batch(self.CASES, "api", "claude-haiku-5-5", run_id=self.run_id,
+                                 backend=ReferenceBackend(), concurrency=2)
+        self.assertFalse(batch.stopped_by_usage_limit)
+        self.assertEqual([r.label for r in batch.results], ["accepted"] * 3)
+        raw = (self.run_dir / "output.csv").read_bytes()
+        self.assertNotIn(b"\r\n", raw)
+
+        s = score_run(self.run_id)
+        self.assertEqual(s["summary"]["pair_f1"], 1.0)
+        self.assertEqual(s["summary"]["metric_agree"], 1.0)
+        self.assertEqual(s["summary"]["harness_errors"], 0.0)
+        self.assertEqual(s["summary"]["rows_valid"], 3)
+
+        ev = write_evaluation(self.run_id, self.tmp / "evaluation.md")
+        text = ev.read_text(encoding="utf-8")
+        self.assertEqual(text.count("\n## case_"), 3)
+        self.assertIn("## case_13: pass", text)
+        verdicts = json.loads((self.run_dir / "verdicts.json").read_text(encoding="utf-8"))
+        self.assertEqual({v["verdict"] for v in verdicts}, {"pass"})
+
+        run = load_run(self.run_id)
+        self.assertEqual(sorted(final_slice(run, self.CASES)), self.CASES)        # fewer than 50: all of them
+        judge_run(self.run_id, ReferenceBackend(), "api", ["case_01"])
+        self.assertEqual(load_verdicts(self.run_id)["case_01"]["verdict"]["verdict"], "pass")
+        text = write_evaluation(self.run_id, self.tmp / "evaluation.md").read_text(encoding="utf-8")
+        self.assertIn("Judge (claude-haiku-5-5): pass", text)
+
+        rep = runmod.usage_report(self.run_id, out_path=self.tmp / "usage_report.md",
+                                  judge_dir=self.run_dir / "judge").read_text(encoding="utf-8")
+        self.assertIn("## Generation (S2 interpret + S3 plan)", rep)
+        self.assertIn("## Evaluation judge", rep)
+        self.assertIn("| claude-haiku-5-5 | 6 |", rep)                            # 3 cases x (S2 + S3)
+
+    def test_usage_report_refuses_cli_runs(self):
+        runmod.run_batch(["case_01"], "cli", "claude-haiku-5-5", run_id=self.run_id, backend=ReferenceBackend())
+        with self.assertRaises(SystemExit):
+            runmod.usage_report(self.run_id, out_path=self.tmp / "u.md")
+
+
+class RefusingBackend:
+    name = "api"
+
+    def __init__(self, model="claude-haiku-5-5"):
+        self.model = model
+
+    def complete(self, *, system, messages, tools, force_tool):
+        return Turn(stop="refusal", error="stop_reason=refusal (category general_harms)", model=self.model,
+                    usage=Usage(input_tokens=50, output_tokens=0))
+
+
+class Escalation(unittest.TestCase):
+    def setUp(self):
+        self.run_id = "test-eval-escalation"
+        self.run_dir = CODE / "runs" / self.run_id
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+
+    def test_refused_case_reruns_on_sonnet(self):
+        sonnet = ReferenceBackend()
+        sonnet.model = "claude-sonnet-5-5"
+        b = runmod.run_batch(["case_01"], "api", "claude-haiku-5-5", run_id=self.run_id, backend=RefusingBackend(),
+                             escalation_backend=sonnet)
+        r = b.results[0]
+        self.assertEqual((r.label, r.escalated, r.model), ("accepted", True, "claude-sonnet-5-5"))
+        usage = [json.loads(x) for x in (self.run_dir / "usage.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([u["model"] for u in usage], ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-sonnet-5-5"])
+        events = [json.loads(x)["event"] for x in (self.run_dir / "traces" / "case_01.jsonl").read_text(
+            encoding="utf-8").splitlines()]
+        self.assertIn("refusal", events)
+        self.assertIn("escalate", events)
+
+    def test_refused_twice_falls_back(self):
+        b = runmod.run_batch(["case_01"], "api", "claude-haiku-5-5", run_id=self.run_id, backend=RefusingBackend(),
+                             escalation_backend=RefusingBackend("claude-sonnet-5-5"))
+        r = b.results[0]
+        self.assertEqual((r.label, r.escalated), ("fallback", True))
+        self.assertIn("refused by claude-haiku-5-5 and claude-sonnet-5-5", r.reason)
+        self.assertEqual(json.loads(r.row["allocations_json"]), [])
+
+    def test_no_escalation_backend_falls_back(self):
+        b = runmod.run_batch(["case_01"], "api", "claude-haiku-5-5", run_id=self.run_id, backend=RefusingBackend())
+        self.assertEqual(b.results[0].label, "fallback")
+        self.assertIn("model refused", b.results[0].reason)
+
+
+class EnvFile(unittest.TestCase):
+    def test_load_env_file_does_not_override(self):
+        import os
+        from backends import load_env_file
+        tmp = Path(tempfile.mkdtemp(prefix="envtest-"))
+        try:
+            p = tmp / ".env"
+            p.write_text("# comment\nORCH_TEST_A=one\nexport ORCH_TEST_B='two'\nORCH_TEST_C=\"three\"\n", encoding="utf-8")
+            os.environ["ORCH_TEST_C"] = "kept"
+            load_env_file(p)
+            self.assertEqual((os.environ["ORCH_TEST_A"], os.environ["ORCH_TEST_B"], os.environ["ORCH_TEST_C"]),
+                             ("one", "two", "kept"))
+        finally:
+            for k in ("ORCH_TEST_A", "ORCH_TEST_B", "ORCH_TEST_C"):
+                os.environ.pop(k, None)
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class OfflineTools(unittest.TestCase):
+    def test_allocation_rules_respect_caps(self):
+        from db import build_case_file
+        from eval.offline import allocation_rules as ar
+        from policy import check_plan
+        from helpers import context
+        for cid in ("case_01", "case_16", "case_12"):
+            cf = build_case_file(cid)
+            for name, fn in ar.rules([0.25]).items():
+                allocs = fn(cf)
+                plan = ar.as_plan(cf, allocs)
+                bad = [v for v in check_plan(plan, context(cid)) if v.check in ("P1", "P2", "P3", "P4", "P5")]
+                self.assertEqual(bad, [], (cid, name))
+
+    def test_tolerance_sweep_runs(self):
+        from eval.offline import tolerance
+        r = tolerance.sweep()
+        self.assertEqual(r["cases"], 37)
+        self.assertIn("half_up", r["rounding_matches"])
+
+
+if __name__ == "__main__":
+    unittest.main()

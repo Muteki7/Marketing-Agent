@@ -228,7 +228,7 @@ class ApiTranslation(unittest.TestCase):
         resp = SimpleNamespace(
             content=[Block(type="thinking", thinking="", signature="sig"), Block(type="text", text="ok"),
                      Block(type="tool_use", id="toolu_1", name="get_media_info", input={"ad_id": "ad_13"})],
-            stop_reason="tool_use", model="claude-opus-5-5", _request_id="req_1",
+            stop_reason="tool_use", model="claude-sonnet-5-5", _request_id="req_1",
             usage=SimpleNamespace(input_tokens=100, output_tokens=20, cache_creation_input_tokens=50,
                                   cache_read_input_tokens=900))
 
@@ -238,7 +238,7 @@ class ApiTranslation(unittest.TestCase):
                 return resp
 
         client = SimpleNamespace(messages=Msgs(), beta=SimpleNamespace(messages=Msgs()))
-        be = ApiBackend(model="claude-opus-5-5", client=client, server_fallbacks=False)
+        be = ApiBackend(model="claude-sonnet-5-5", client=client, server_fallbacks=False)
         hist = [Msg(role="user", text="case"),
                 Msg(role="assistant", raw=[{"type": "thinking", "thinking": "", "signature": "s"},
                                            {"type": "tool_use", "id": "toolu_0", "name": "x", "input": {}}]),
@@ -247,7 +247,7 @@ class ApiTranslation(unittest.TestCase):
         tools = [{"name": "a", "description": "d", "input_schema": {"type": "object"}},
                  {"name": "b", "description": "d", "input_schema": {"type": "object"}}]
         turn = be.complete(system="sys", messages=hist, tools=tools, force_tool=True)
-        self.assertEqual(captured["tool_choice"], {"type": "auto"})        # Opus 5.5 rejects forced tool_choice
+        self.assertEqual(captured["tool_choice"], {"type": "auto"})        # Sonnet 5.5 rejects forced tool_choice
         self.assertEqual(captured["system"][0]["cache_control"], {"type": "ephemeral"})
         self.assertIn("cache_control", captured["tools"][-1])
         self.assertNotIn("cache_control", tools[-1])                      # caller's list untouched
@@ -260,15 +260,18 @@ class ApiTranslation(unittest.TestCase):
         self.assertEqual((turn.usage.cache_read_input_tokens, turn.request_id), (900, "req_1"))
         self.assertEqual(turn.raw[0]["type"], "thinking")
 
-    def test_forced_on_models_that_allow_it(self):
-        captured = {}
-        resp = SimpleNamespace(content=[], stop_reason="end_turn", model="claude-haiku-5-5", _request_id=None,
-                               usage=SimpleNamespace(input_tokens=1, output_tokens=1, cache_creation_input_tokens=0,
-                                                     cache_read_input_tokens=0))
-        client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: captured.update(kw) or resp))
-        ApiBackend(model="claude-haiku-5-5", client=client).complete(system="s", messages=[Msg(role="user", text="x")],
-                                                                     tools=[], force_tool=True)
-        self.assertEqual(captured["tool_choice"], {"type": "any"})
+    def test_tool_choice_follows_the_no_forced_list(self):
+        """Forced tool_choice is sent only to models outside NO_FORCED_TOOL_CHOICE (stub client, no network)."""
+        from backends import NO_FORCED_TOOL_CHOICE
+        for model, expected in (("stub-model-allowing-forced-tools", "any"), (NO_FORCED_TOOL_CHOICE[0], "auto")):
+            captured = {}
+            resp = SimpleNamespace(content=[], stop_reason="end_turn", model=model, _request_id=None,
+                                   usage=SimpleNamespace(input_tokens=1, output_tokens=1,
+                                                         cache_creation_input_tokens=0, cache_read_input_tokens=0))
+            client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: captured.update(kw) or resp))
+            ApiBackend(model=model, client=client, server_fallbacks=False).complete(
+                system="s", messages=[Msg(role="user", text="x")], tools=[], force_tool=True)
+            self.assertEqual(captured["tool_choice"], {"type": expected}, model)
 
 
 class CliOffline(unittest.TestCase):

@@ -118,7 +118,8 @@ def _hard_stop_pairs(ctx: CaseContext) -> dict[str, list[str]]:
     return out
 
 
-def check_plan(plan: FinalPlan, ctx: CaseContext) -> list[Violation]:
+def check_plan(plan: FinalPlan, ctx: CaseContext, p6_tol: float = P6_TOLERANCE) -> list[Violation]:
+    """p6_tol: absolute tolerance on decision-metric values (E2 measures the smallest that accepts 37/37)."""
     cf, req = ctx.case_file, ctx.case_file.request
     V: list[Violation] = []
     add = lambda *a: V.append(Violation(check=a[0], where=a[1], found=a[2], allowed=a[3]))  # noqa: E731
@@ -200,7 +201,7 @@ def check_plan(plan: FinalPlan, ctx: CaseContext) -> list[Violation]:
             got, exp = getattr(m, part), getattr(ref, part)
             if got.status != exp.status:
                 add("P6", f"{where} {part}.status", got.status, exp.status)
-            if not _close(got.value, exp.value):
+            if not _close(got.value, exp.value, p6_tol):
                 add("P6", f"{where} {part}.value", _num(got.value), _num(exp.value))
             if got.unit != exp.unit:
                 add("P6", f"{where} {part}.unit", got.unit, exp.unit)

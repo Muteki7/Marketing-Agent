@@ -42,7 +42,7 @@ class Usage(BaseModel):
 class Turn(BaseModel):
     text: str = ""
     tool_calls: list[ToolCall] = Field(default_factory=list)
-    stop: Literal["tool_use", "end_turn", "max_tokens", "error", "other"]
+    stop: Literal["tool_use", "end_turn", "max_tokens", "refusal", "error", "other"]
     error: str | None = None                     # protocol/parse problem (stop=error) or the unknown stop reason
     usage: Usage | None = None
     model: str | None = None
@@ -82,6 +82,29 @@ class UsageLimitError(BackendError):
     """A subscription usage limit: stop the whole batch, never retry (§11.5)."""
 
 
+class RefusalError(BackendError):
+    """The model declined (stop_reason refusal). run.py re-runs the case on the escalation model (Sonnet 5.5)."""
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_env_file(path: Path | None = None) -> None:
+    """Read KEY=VALUE lines from the repository-root .env into os.environ (never overrides a set variable,
+    never prints values). The CLI backend still scrubs every ANTHROPIC* variable from its child processes."""
+    p = path or ROOT / ".env"
+    if not p.is_file():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip().removeprefix("export ").strip(), v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
 # ------------------------------------------------------------------------------------------------
 # API
 # ------------------------------------------------------------------------------------------------
@@ -94,6 +117,11 @@ SERVER_FALLBACK_MODELS = ("claude-haiku-5-5", "claude-sonnet-5-5")
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 
+def _refusal_detail(resp) -> str:
+    d = getattr(resp, "stop_details", None)
+    return f" (category {getattr(d, 'category', None)})" if d is not None else ""
+
+
 class ApiBackend:
     name: Literal["api"] = "api"
 
@@ -101,7 +129,9 @@ class ApiBackend:
                  server_fallbacks: bool = True, client=None):
         import anthropic                          # imported here so the CLI backend needs no SDK
         self._anthropic = anthropic
-        self.client = client or anthropic.Anthropic()   # credentials from the environment; never logged
+        if client is None:
+            load_env_file()
+        self.client = client or anthropic.Anthropic()   # credentials from the environment or .env; never logged
         self.model = model
         self.max_tokens = max_tokens
         self.effort = effort
@@ -147,13 +177,14 @@ class ApiBackend:
         latency = int((time.monotonic() - t0) * 1000)
         text = "".join(b.text for b in resp.content if b.type == "text")
         calls = [ToolCall(id=b.id, name=b.name, args=dict(b.input)) for b in resp.content if b.type == "tool_use"]
-        stop_map = {"tool_use": "tool_use", "end_turn": "end_turn", "max_tokens": "max_tokens"}
+        stop_map = {"tool_use": "tool_use", "end_turn": "end_turn", "max_tokens": "max_tokens", "refusal": "refusal"}
         stop = stop_map.get(resp.stop_reason, "other")
         if stop == "tool_use" and not calls:
             stop = "end_turn"
         u = resp.usage
         return Turn(text=text, tool_calls=calls, stop=stop,
-                    error=None if stop != "other" else f"stop_reason={resp.stop_reason}",
+                    error=(None if stop not in ("other", "refusal") else
+                           f"stop_reason={resp.stop_reason}" + _refusal_detail(resp)),
                     usage=Usage(input_tokens=u.input_tokens or 0, output_tokens=u.output_tokens or 0,
                                 cache_creation_input_tokens=u.cache_creation_input_tokens or 0,
                                 cache_read_input_tokens=u.cache_read_input_tokens or 0),

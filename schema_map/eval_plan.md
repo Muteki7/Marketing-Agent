@@ -10,6 +10,69 @@
 
 ---
 
+## 0. Current state (updated 2026-12-13): read this first
+
+This section records what was built and decided after the rest of this file was written. **Where it disagrees with §1–§8, this section wins.** The rest is kept unchanged for context.
+
+### 0.1 Status
+
+- **Builder, T0 green** (`build_approach.md` §10 steps 1–4). All offline tests pass: `python -m unittest discover -s code/tests -t code/tests` (97 tests, no model calls).
+- **Builder, step 5 built:** the harness in `code/eval/` (§8). Self-test passes: the 37 reference plans scored against themselves give `pair_f1` = 1, every error = 0, `metric_agree` = 1.
+- **Vision pre-pass done** (`code/media_pass.py`, 2026-12-13): all 88 files are described and cached in `code/media_cache/descriptions.json`, and all 28 videos have a timeline. It took 103 Haiku 5.5 calls (including the trial, retries and one diagnostic call), 439K input and 120K output tokens, for **$0.10** in total. **E7 is now runnable** with `--variant media=descriptions`.
+- **No experiment has run.** The only model run so far is `code/runs/t0-smoke-cli`: 3 cases on the CLI, made **before** the model decision with `claude-opus-5-5`. It is not a baseline.
+
+### 0.2 Decisions made after this plan was written
+
+| # | Decision |
+| --- | --- |
+| S-1 | **Models:** `claude-haiku-5-5` is the default for S2, S3, the judge and the vision pass. `claude-sonnet-5-5` is the ceiling and the only escalation target; nothing higher. `run.py` `ALLOWED_MODELS` enforces this. |
+| S-2 | **Refusals:** a case Haiku refuses (`stop_reason` refusal) is re-run from scratch on Sonnet 5.5 (`SETTINGS["escalation_model"]`). Refused by both means the fallback row. Server-side fallbacks are off. Escalations show as `refusal` and `escalate` trace events, `escalated` and `model` in `cases.jsonl`, and per-model lines in `usage.jsonl`. |
+| S-3 | **No forced `tool_choice`** on these models (`NO_FORCED_TOOL_CHOICE` in `backends.py`): `tool_choice` is `auto`, and the prompt plus the loop's nudges (`build_approach` §4) make the model end with `submit_plan`. |
+| S-4 | **Media content is allowed** through a one-time, cached vision pass: frames about once per second plus every video-segment boundary, no audio. The cache is `code/media_cache/descriptions.json`, and its usage (`media_cache/usage.jsonl`) gets its own section in `usage_report.md`. **E7 is unblocked once the cache exists**, as the variant `media=descriptions`. The judge sees the descriptions whenever the cache exists, in both arms. |
+| S-5 | **CLI backend** stays as a dev-only tool. Whether it ships in `code.zip` is undecided. |
+| S-6 | **CLI batch cap:** `CLI_BATCH_CAP = 15` in `code/eval/run_eval.py`. The user raises it to 30 after E3 by editing the constant. Judge calls are checked against the same cap, separately from case-runs. |
+
+### 0.3 Order of work now
+
+1. ~~💳 Vision pass~~: **done** (see §0.1). Re-running `python code/media_pass.py --max-usd 1.00` sends only files whose content, model or prompt changed.
+2. **Experimenter:** E1 and E2 (offline, free), then E3 → E4 → E5, then E6, E7 and E8, per §6.
+   - **E7's rule needs judge scores in both arms.** Either run E4 with `--judge`, or run a `media=off` arm with `--judge` as E7's baseline. Either way it needs the cap at 30.
+
+### 0.4 Commands (these replace §8's `python -m code.eval.run_eval`)
+
+Run from the repository root. The code uses flat imports from `code/`, because a package named `code` would shadow Python's standard-library module.
+
+| What | Command |
+| --- | --- |
+| Experiments | `python code/eval/run_eval.py --exp E3 --backend cli --cases dev10` (more examples in its docstring) |
+| Variants | `--variant few_shot=2` (or `on`/`off`), `max_turns=N`, `effort=low\|medium\|high`, `media=descriptions\|off` |
+| Score a run | `python code/eval/score_t1.py --run <run_id>`; `--self-test` |
+| Judge | `python code/eval/judge.py --run <run_id> --backend cli --cases dev10` |
+| Verdicts | `python code/eval/verdicts.py --run <run_id>` → `evaluation/evaluation.md` |
+| E1 / E2 directly | `python code/eval/offline/allocation_rules.py --cases dev25`; `python code/eval/offline/tolerance.py` |
+| One-off cases | `python code/run.py --backend cli --cases case_01,case_12` |
+
+### 0.5 Facts the experimenter needs
+
+- **CLI setup checks passed** (2026-12-13, CLI 2.1.346, the VS Code extension's binary): signed in through claude.ai, the fake-key test passed, and `--json-schema` works and is on.
+- **G3 has three checks beyond `build_approach` §7.2:**
+  - P4 enforces "indivisible booking / No partial placement" ad-limits.
+  - P6 requires a `decision_metrics` row for every funded pair.
+  - P7 also accepts the campaign's peer ads and deliveries, the campaign ID (citing the brief) and media paths.
+  - The P6 tolerance defaults to 0.01 (`policy.P6_TOLERANCE`); E2 measures it through `check_plan(..., p6_tol=...)`.
+- **`harness_errors`** counts rung-4 exceptions, `harness_error` events and fallbacks caused by backend errors. CLI parse failures are reported separately as `cli_parse_failures`; the E3 rule uses both, as written.
+- **`prompts/plan.md`** gained one line before any experiment: cite the campaign ID as the cap source of a brief-bounded scope (D10). E5's case_38 check relies on it.
+- **Open question for E1:** `plan.md` ranks net value by its absolute value, but `Schema.md` §5.6 says the samples rank it per dollar. E1 tests both (`R*[absolute]` and `R*[per_dollar]`).
+- **Results:** `run_eval.py` creates `code/eval/results/<ID>_<YYYYMMDD-HHMM>/` with `config.json`, `metrics.json` and a draft `summary.md`, including the result against the rule. The experimenter fills in the recommended change.
+- **Rules unchanged from §6–§7:** never edit `code/` outside `code/eval/results/`; never change a threshold; never run anything marked 💳 without the user's go-ahead.
+- **Logging:** append to the same root `log.txt` per `AGENTS.md`, naming the parent agent, and only for turns that change files or settle a decision.
+
+### 0.6 Reading list for the experimenter
+
+`AGENTS.md`, `problem_statement.md`, all of this file, `build_approach.md` §7, §8 and §11.5–§11.6, `Schema.md` §5, the docstrings of `code/eval/run_eval.py` and `code/eval/score_t1.py`, and `code/eval/results/README.md`.
+
+---
+
 ## 1. Decisions
 
 | # | Decision |
