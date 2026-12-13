@@ -383,6 +383,8 @@ class HardStop(BaseModel):
 
 class Interpretation(BaseModel):
     asks: list[Literal["fund", "test", "creative_edit", "new_creative"]]
+    test_quote: str | None = Field(default=None, description="when asks includes test: the exact words of the "
+                                   "question that ask for a test; without them, test is dropped")
     stated_values: list[StatedValue] = Field(default_factory=list)
     test_prices: list[TestPrice] = Field(default_factory=list)
     test_result_needed_by: str | None = Field(default=None, description="ISO date YYYY-MM-DD, or null")
@@ -401,6 +403,17 @@ class Interpretation(BaseModel):
     @classmethod
     def date_quote_in_source(cls, v, info: ValidationInfo):
         return v if v is None else _check_quote(v, info)
+
+    @model_validator(mode="after")
+    def test_needs_a_question_quote(self, info: ValidationInfo):
+        """E10 finding 2: S2 added 'test' to asks for requests that ask for none. Keep it only when the question's
+        own words ask for a test."""
+        ctx = (info.context or {}).get("case")
+        if ctx is not None and "test" in self.asks:
+            q = self.test_quote
+            if not q or q not in ctx.case_file.request.question:
+                self.asks = [a for a in self.asks if a != "test"] or ["fund"]
+        return self
 
 
 CaseContext.model_rebuild()

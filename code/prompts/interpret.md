@@ -5,6 +5,7 @@ Respond only by calling the `record_interpretation` tool, once.
 Fill its fields as follows:
 
 - `asks`: every kind of answer the request wants. `fund` (split or book budget), `test` (propose or evaluate an A/B test), `creative_edit` (change an existing ad), `new_creative` (brief for a new ad).
+- `test_quote`: if you put `test` in `asks`, copy the exact words of the **question** that ask for a test (to propose, design, evaluate or price a test or experiment). If no words of the question ask for one, do not put `test` in `asks`.
 - `stated_values`: only for values per qualifying outcome that the question states for a specific ad, such as "$22 per qualifying unit for ad_09". One entry per ad. Leave it empty when the value comes from the request columns or is not stated per ad.
 - `test_prices`: each price or fee the request or an ad-limit reason quotes for running a test: media per arm, one-time setup or readout fees, total quotes. Set `per_arm` true when the price applies to each arm. A signed booking or block price for the rollout itself ("full block price, not a per-arm test fee", "one signed block") is **not** a test price: leave it out.
 - `test_result_needed_by`: the date by which the request needs a test result, as YYYY-MM-DD, only when the text gives one. Put the words that give it in `test_result_needed_by_quote`.

@@ -36,12 +36,13 @@ SLICE_RANDOM = 50
 
 
 class JudgeVerdict(BaseModel):
-    evidence: int = Field(ge=1, le=5)
-    evidence_reason: str
-    reasoning: int = Field(ge=1, le=5)
-    reasoning_reason: str
-    decision: int = Field(ge=1, le=5)
-    decision_reason: str
+    # E10 finding 3: text often landed in the integer 'reasoning' field; the descriptions say what goes where.
+    evidence: int = Field(ge=1, le=5, description="integer score 1-5 only, no text")
+    evidence_reason: str = Field(description="one line of text explaining the evidence score")
+    reasoning: int = Field(ge=1, le=5, description="integer score 1-5 only, no text (the reason goes in reasoning_reason)")
+    reasoning_reason: str = Field(description="one line of text explaining the reasoning score")
+    decision: int = Field(ge=1, le=5, description="integer score 1-5 only, no text")
+    decision_reason: str = Field(description="one line of text explaining the decision score")
     verdict: Literal["pass", "weak", "fail"]
 
 

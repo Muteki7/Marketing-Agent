@@ -95,7 +95,7 @@ class PlanLoop(LoopBase):
 
     def test_rejected_twice_unrepairable_falls_back(self):
         ctx = context("case_636")
-        interp = Interpretation.model_validate({"asks": ["fund", "test"], "test_prices": [
+        interp = Interpretation.model_validate({"asks": ["fund", "test"], "test_quote": "Draft a controlled test of the sentence about verification", "test_prices": [
             {"item": "media per arm", "usd": 25, "per_arm": True, "quote": "$25 of media for each arm"}]},
             context={"case": ctx})
         ctx = ctx.model_copy(update={"interpretation": interp})
@@ -191,7 +191,9 @@ class InterpretStep(LoopBase):
         return Turn(stop="tool_use", tool_calls=[ToolCall(id=f"r{i}", name="record_interpretation", args=args)])
 
     def test_accepted(self):
-        out = run_interpret(FakeBackend([self.rec_call({"asks": ["fund", "test"]})]), self.ctx, self.rec)
+        out = run_interpret(FakeBackend([self.rec_call({"asks": ["fund", "test"],
+                                                        "test_quote": "propose a single opening-shot test"})]),
+                            self.ctx, self.rec)
         self.assertEqual((out.label, out.interpretation.asks), ("accepted", ["fund", "test"]))
 
     def test_rejected_then_accepted(self):

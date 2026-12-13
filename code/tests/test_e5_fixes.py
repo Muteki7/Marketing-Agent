@@ -46,6 +46,23 @@ class OneConnectionPerThread(unittest.TestCase):
         self.assertEqual(len(errors), 1)                      # loud, never silent corruption
 
 
+class TestAskNeedsQuote(unittest.TestCase):
+    """E10 finding 2: 'test' stays in asks only when the question's own words ask for a test."""
+
+    def test_unsupported_test_is_dropped(self):
+        ctx = context("case_01")
+        self.assertEqual(Interpretation.model_validate({"asks": ["fund", "test"]}, context={"case": ctx}).asks,
+                         ["fund"])
+        self.assertEqual(Interpretation.model_validate({"asks": ["test"], "test_quote": "invented words"},
+                                                       context={"case": ctx}).asks, ["fund"])
+
+    def test_quoted_test_is_kept(self):
+        ctx = context("case_01")
+        i = Interpretation.model_validate({"asks": ["fund", "test"], "test_quote": "propose a single opening-shot test"},
+                                          context={"case": ctx})
+        self.assertEqual(i.asks, ["fund", "test"])
+
+
 class BlockChoice(unittest.TestCase):
     def test_case_54_books_the_block_that_buys_more(self):
         """ad_41's $150 block projects floor(150/1453.08*108)=11 orders; ad_42's $71 block projects 7."""
@@ -67,7 +84,9 @@ class PricesOnlyForceATestWhenAsked(unittest.TestCase):
         self.prices = [{"item": "media per arm", "usd": 25, "per_arm": True, "quote": "$25 of media for each arm"}]
 
     def with_interp(self, asks):
-        interp = Interpretation.model_validate({"asks": asks, "test_prices": self.prices}, context={"case": self.ctx})
+        interp = Interpretation.model_validate({"asks": asks, "test_prices": self.prices,
+                                                "test_quote": "Draft a controlled test of the sentence about verification"},
+                                               context={"case": self.ctx})
         return self.ctx.model_copy(update={"interpretation": interp})
 
     def test_fund_only_request_needs_no_test(self):

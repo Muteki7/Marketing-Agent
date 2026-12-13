@@ -198,7 +198,7 @@ def _salvage_interpretation(raw: dict, ctx: CaseContext) -> tuple[Interpretation
     """After the re-ask also fails: keep the entries that pass G2, drop the rest."""
     dropped: list[str] = []
     asks = [a for a in (raw.get("asks") or []) if a in ("fund", "test", "creative_edit", "new_creative")] or ["fund"]
-    data: dict = {"asks": asks, "notes": str(raw.get("notes") or "")}
+    data: dict = {"asks": asks, "notes": str(raw.get("notes") or ""), "test_quote": raw.get("test_quote")}
     for key in ("stated_values", "test_prices", "hard_stops"):
         good = []
         for item in raw.get(key) or []:

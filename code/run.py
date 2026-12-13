@@ -375,7 +375,8 @@ def main(argv=None):
     ap.add_argument("--usage-report", metavar="RUN_ID", help="only rebuild the usage report of a finished run")
     a = ap.parse_args(argv)
     if a.usage_report:
-        print(usage_report(a.usage_report))
+        jd = CODE / "runs" / a.usage_report / "judge"
+        print(usage_report(a.usage_report, judge_dir=jd if (jd / "usage.jsonl").exists() else None))
         return
     if not (a.cases or a.set):
         ap.error("give --cases or --set")
