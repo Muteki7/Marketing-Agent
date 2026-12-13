@@ -482,6 +482,17 @@ class EvidenceRef(BaseModel):
     detail: str
 
 
+class PlanBody(BaseModel):
+    """What the model writes in submit_plan (D13): every output field except allocations and
+    unallocated_budget_usd, which code computes (policy.allocate) and merges in (policy.complete_plan).
+    Extra keys such as an allocation the model sends anyway are ignored."""
+    decision_metrics: list[DecisionMetric]
+    creative_recommendations: list[CreativeRecommendation]
+    comparisons: list[ComparisonEntry]
+    evidence_refs: list[EvidenceRef]
+    rationale: str
+
+
 class FinalPlan(BaseModel):
     allocations: list[Allocation]
     unallocated_budget_usd: int | float

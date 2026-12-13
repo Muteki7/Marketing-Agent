@@ -13,10 +13,10 @@ from typing import Callable
 from pydantic import BaseModel
 
 import db as dbmod
-from policy import gate
+from policy import complete_plan, gate
 from schema import (
     AdArgs, AdLimitArgs, AdLimitDetail, AdLimitVersion, CaseContext, Comparison, ComparisonArgs, DeliveryArgs,
-    FinalPlan, Interpretation, MediaInfo, OutcomeHistory, OutcomeRow, Segment, SubmitResult, VideoSegments,
+    Interpretation, MediaInfo, OutcomeHistory, OutcomeRow, PlanBody, Segment, SubmitResult, VideoSegments,
 )
 
 
@@ -116,8 +116,8 @@ def get_media_info(args: AdArgs, ctx: CaseContext) -> MediaInfo:
     return MediaInfo(ad_id=ad.ad_id, media_kind=ad.media_kind, files=ad.media)
 
 
-def submit_plan(args: FinalPlan, ctx: CaseContext) -> SubmitResult:
-    gate(args, ctx)                                   # raises PolicyViolation (rung 2)
+def submit_plan(args: PlanBody, ctx: CaseContext) -> SubmitResult:
+    gate(complete_plan(args, ctx), ctx)               # code adds the allocation (D13); raises PolicyViolation (rung 2)
     return SubmitResult(accepted=True)
 
 
@@ -149,9 +149,11 @@ S3_TOOLS = [
          "File name, type, size, dimensions and duration of each media file of one ad (metadata only).",
          AdArgs, get_media_info),
     Tool("submit_plan",
-         "Submit the final plan. The policy gate checks it and either accepts it ({\"accepted\": true}, which ends "
-         "the task) or returns every violation to fix. Call it exactly once per attempt, with the complete plan.",
-         FinalPlan, submit_plan),
+         "Submit the final plan: decision metrics, creative recommendations, comparisons, evidence and rationale. "
+         "Do not include allocations or unallocated_budget_usd: code adds the computed allocation. The policy gate "
+         "checks the result and either accepts it ({\"accepted\": true}, which ends the task) or returns every "
+         "violation to fix. Call it exactly once per attempt, with every field.",
+         PlanBody, submit_plan),
 ]
 S2_TOOLS = [
     Tool("record_interpretation",

@@ -20,7 +20,7 @@ from typing import Literal
 from pydantic import BaseModel, ValidationError
 
 from backends import BackendError, LLMBackend, Msg, RefusalError, ToolCall, ToolResult, Turn
-from policy import PolicyViolation, check_plan, fallback_row, repair
+from policy import R1_TEXT, PolicyViolation, allocate, check_plan, complete_plan, fallback_row, repair
 from schema import CaseContext, FinalPlan, Interpretation
 from tools import REGISTRY, S2_NAMES, S3_NAMES, ToolError, tool_defs
 
@@ -289,6 +289,17 @@ class PlanOutcome:
     repairs: list[str] = field(default_factory=list)
 
 
+def allocation_brief(ctx: CaseContext) -> str:
+    a = allocate(ctx)
+    return json.dumps({
+        "rule": R1_TEXT, "budget_usd": ctx.budget_usd,
+        "allocations": [{"ad_variant_id": x.ad_variant_id, "scope_id": x.scope.scope_id,
+                         "allocation_usd": x.allocation_usd} for x in a.allocations],
+        "unallocated_budget_usd": a.unallocated_usd,
+        "available_for_test_usd": a.unallocated_usd,
+        "ranking": a.ranking, "not_ranked": a.not_ranked}, ensure_ascii=False, separators=(",", ":"))
+
+
 def plan_user_message(ctx: CaseContext, examples: list[str] | None = None, media: str | None = None) -> str:
     from policy import code_metric
     cf = ctx.case_file
@@ -302,7 +313,11 @@ def plan_user_message(ctx: CaseContext, examples: list[str] | None = None, media
     return (shots + "# Case file (code-built from the records visible at as_of)\n"
             + json.dumps(body, ensure_ascii=False, separators=(",", ":"))
             + "\n\n# Campaign brief\n" + cf.brief.text
-            + "\n\n# Code-computed decision_metrics rows (copy these values; the gate checks them)\n"
+            + "\n\n# Allocation (computed by code; final. Do not write allocations or unallocated_budget_usd: code "
+              "adds them to your plan. Explain them in the rationale and cite the caps that set each amount.)\n"
+            + allocation_brief(ctx)
+            + "\n\n# Code-computed decision_metrics rows (copy these values exactly; do not recompute or re-round "
+              "them; the gate checks them)\n"
             + json.dumps(metrics, ensure_ascii=False, separators=(",", ":"))
             + (("\n\n" + media) if media else "")
             + "\n\n# Interpretation of the request (S2, quotes checked)\n"
@@ -366,13 +381,13 @@ def run_plan_step(backend: LLMBackend, ctx: CaseContext, rec: CaseRecorder, max_
                 if call.name != "submit_plan":
                     continue
                 if out.kind == "ok":
-                    accepted_plan = out.parsed
+                    accepted_plan = complete_plan(out.parsed, ctx)
                     if first_violations is None:
                         first_violations = 0
                     rec.policy(rejections + 1, [], [], "accepted" if rejections == 0 else "accepted_after_retry")
                 elif out.kind == "policy":
                     rejections += 1
-                    last_plan = out.parsed
+                    last_plan = complete_plan(out.parsed, ctx)
                     if first_violations is None:
                         first_violations = len(out.violations)
                     rec.policy(rejections, out.violations, [], "rejected")

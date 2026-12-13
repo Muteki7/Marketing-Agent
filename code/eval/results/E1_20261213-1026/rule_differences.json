@@ -1,0 +1,351 @@
+{
+ "non_exact_by_rule": {
+  "R1[per_dollar]": [],
+  "R2[per_dollar]": [
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R3[x=0.1,per_dollar]": [
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R3[x=0.25,per_dollar]": [
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R3[x=0.5,per_dollar]": [
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R1[absolute]": [
+   {
+    "case": "case_12",
+    "rule": {
+     "ad_53@scope_46": 89.0,
+     "ad_53@scope_101": 36.0
+    },
+    "ref": {
+     "ad_53@scope_101": 75.0,
+     "ad_53@scope_46": 50.0
+    }
+   }
+  ],
+  "R2[absolute]": [
+   {
+    "case": "case_12",
+    "rule": {
+     "ad_53@scope_46": 89.0,
+     "ad_53@scope_101": 36.0
+    },
+    "ref": {
+     "ad_53@scope_101": 75.0,
+     "ad_53@scope_46": 50.0
+    }
+   },
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R3[x=0.1,absolute]": [
+   {
+    "case": "case_12",
+    "rule": {
+     "ad_53@scope_46": 89.0,
+     "ad_53@scope_101": 36.0
+    },
+    "ref": {
+     "ad_53@scope_101": 75.0,
+     "ad_53@scope_46": 50.0
+    }
+   },
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R3[x=0.25,absolute]": [
+   {
+    "case": "case_12",
+    "rule": {
+     "ad_53@scope_46": 89.0,
+     "ad_53@scope_101": 36.0
+    },
+    "ref": {
+     "ad_53@scope_101": 75.0,
+     "ad_53@scope_46": 50.0
+    }
+   },
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ],
+  "R3[x=0.5,absolute]": [
+   {
+    "case": "case_12",
+    "rule": {
+     "ad_53@scope_46": 89.0,
+     "ad_53@scope_101": 36.0
+    },
+    "ref": {
+     "ad_53@scope_101": 75.0,
+     "ad_53@scope_46": 50.0
+    }
+   },
+   {
+    "case": "case_16",
+    "rule": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0
+    },
+    "ref": {
+     "ad_69@scope_93": 30.0,
+     "ad_70@scope_121": 89.0,
+     "ad_70@scope_93": 45.0
+    }
+   },
+   {
+    "case": "case_26",
+    "rule": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0
+    },
+    "ref": {
+     "ad_120@scope_70": 25.0,
+     "ad_120@scope_113": 87.0,
+     "ad_117@scope_70": 50.0
+    }
+   }
+  ]
+ },
+ "net_value_and_max_outcomes_cases": {
+  "case_03": {
+   "objective": "max_confirmed_outcomes",
+   "budget": 185.0,
+   "ref_spent": 73.0,
+   "n_candidates": 10,
+   "n_proven_unblocked": 1,
+   "n_ref_funded": 1,
+   "proven": [
+    {
+     "pair": "ad_06@scope_76",
+     "primary": 15,
+     "spend": 64.0,
+     "pair_cap": 73.0,
+     "per_dollar": null
+    }
+   ]
+  },
+  "case_12": {
+   "objective": "net_value",
+   "budget": 125.0,
+   "ref_spent": 125.0,
+   "n_candidates": 8,
+   "n_proven_unblocked": 4,
+   "n_ref_funded": 2,
+   "proven": [
+    {
+     "pair": "ad_53@scope_101",
+     "primary": 329.0,
+     "spend": 61.0,
+     "pair_cap": 75.0,
+     "per_dollar": 5.3934
+    },
+    {
+     "pair": "ad_53@scope_46",
+     "primary": 343.0,
+     "spend": 73.0,
+     "pair_cap": 89.0,
+     "per_dollar": 4.6986
+    },
+    {
+     "pair": "ad_50@scope_46",
+     "primary": 150.0,
+     "spend": 58.0,
+     "pair_cap": 89.0,
+     "per_dollar": 2.5862
+    },
+    {
+     "pair": "ad_50@scope_101",
+     "primary": 132.0,
+     "spend": 76.0,
+     "pair_cap": 75.0,
+     "per_dollar": 1.7368
+    }
+   ]
+  },
+  "case_27": {
+   "objective": "net_value",
+   "budget": 197.0,
+   "ref_spent": 170.0,
+   "n_candidates": 8,
+   "n_proven_unblocked": 2,
+   "n_ref_funded": 2,
+   "proven": [
+    {
+     "pair": "ad_124@scope_26",
+     "primary": 620.0,
+     "spend": 52.0,
+     "pair_cap": 84.0,
+     "per_dollar": 11.9231
+    },
+    {
+     "pair": "ad_123@scope_07",
+     "primary": 536.0,
+     "spend": 52.0,
+     "pair_cap": 86.0,
+     "per_dollar": 10.3077
+    }
+   ]
+  }
+ }
+}

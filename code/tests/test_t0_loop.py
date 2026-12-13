@@ -43,8 +43,9 @@ def good(cid="case_01"):
 
 
 def bad(cid="case_01"):
+    """A wrong decision-metric value (P6). Allocations sent by the model are ignored (D13), so they can't be 'bad'."""
     d = good(cid)
-    d["unallocated_budget_usd"] = 0
+    d["decision_metrics"][1]["primary"]["value"] = 7.5
     return d
 
 
@@ -82,14 +83,14 @@ class PlanLoop(LoopBase):
         self.assertEqual(out.violations_first_submit, 1)
         last_user = fb.seen[1][-1]
         self.assertTrue(last_user.tool_results[0].is_error)
-        self.assertIn("P5", last_user.tool_results[0].content)
+        self.assertIn("P6", last_user.tool_results[0].content)
         self.assertEqual(last_user.tool_results[0].tool_use_id, "s0")
 
     def test_rejected_twice_then_repaired(self):
         out = run_plan_step(FakeBackend([submit(bad(), 0), submit(bad(), 1)]), self.ctx, self.rec)
         self.assertEqual(out.label, "repaired")
         self.assertEqual(out.plan.unallocated_budget_usd, 15)
-        self.assertTrue(any("P5" in c for c in out.repairs))
+        self.assertTrue(any("P6" in c for c in out.repairs))
         self.assertEqual([p["outcome"] for p in self.policy_lines()], ["rejected", "rejected", "repaired"])
 
     def test_rejected_twice_unrepairable_falls_back(self):

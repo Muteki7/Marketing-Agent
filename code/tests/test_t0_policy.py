@@ -68,8 +68,8 @@ class MutationsAreCaught(unittest.TestCase):
         allocs = [a.model_copy(update={"allocation_usd": 56}) if a.ad_variant_id == "ad_12" else a
                   for a in self.plan.allocations]
         v = check_plan(self.mutate(allocations=allocs, unallocated_budget_usd=14), self.ctx)
-        self.assertEqual(checks(v), ["P4"])
-        self.assertIn("ad-limit_01", v[0].allowed)
+        self.assertEqual(checks(v), ["P4", "P9"])
+        self.assertIn("ad-limit_01", next(x for x in v if x.check == "P4").allowed)
 
     def test_p5_unallocated(self):
         self.assertEqual(checks(check_plan(self.mutate(unallocated_budget_usd=0), self.ctx)), ["P5"])
@@ -161,7 +161,7 @@ class InterpretationDrivenChecks(unittest.TestCase):
             context={"case": ctx})
         ctx2 = ctx.model_copy(update={"interpretation": interp})
         v = check_plan(sample_plan("case_01"), ctx2)
-        self.assertEqual(checks(v), ["P2"])
+        self.assertEqual(checks(v), ["P2", "P9"])       # the code allocation also drops the hard-stopped pair
 
     def test_p8_prices_require_cost_fields(self):
         ctx = context("case_636")
@@ -208,9 +208,12 @@ class RepairAndFallback(unittest.TestCase):
             self.assertFalse([c for c in changes if not c.startswith("decision_metrics")], (cid, changes))
 
     def test_fallback_rows_pass(self):
+        """D8 is unchanged: a fallback row allocates nothing, so P9 is its only possible violation."""
+        from policy import allocate
         for cid in sample_rows():
             fb = fallback_row(context(cid), "test")
-            self.assertEqual(check_plan(fb, context(cid)), [], cid)
+            expected = ["P9"] if allocate(context(cid)).allocations else []
+            self.assertEqual(checks(check_plan(fb, context(cid))), expected, cid)
             self.assertEqual(fb.allocations, [])
             self.assertEqual(fb.unallocated_budget_usd, context(cid).budget_usd)
 

@@ -52,10 +52,10 @@ class ExceptLadder(Base):
 
     def test_rung2_policy(self):
         bad = sample_plan("case_01").model_dump(mode="json", exclude_unset=True)
-        bad["unallocated_budget_usd"] = 0
+        bad["decision_metrics"][1]["primary"]["value"] = 7.5
         res, out = self.call("submit_plan", bad)
         self.assertEqual(out.kind, "policy")
-        self.assertIn("P5 unallocated_budget_usd: found 0; allowed 15", res.content)
+        self.assertIn("P6 decision_metrics ad_12@scope_110 primary.value: found 7.5; allowed 9", res.content)
         self.assertIsNotNone(out.parsed)
 
     def test_rung3_domain_error(self):
@@ -144,8 +144,9 @@ class ToolDefinitions(unittest.TestCase):
         names = [t["name"] for t in a]
         self.assertEqual(names[-1], "submit_plan")
         sp = a[-1]["input_schema"]
-        self.assertEqual(set(sp["required"]), {"allocations", "unallocated_budget_usd", "decision_metrics",
-                                              "creative_recommendations", "comparisons", "evidence_refs", "rationale"})
+        self.assertEqual(set(sp["required"]), {"decision_metrics", "creative_recommendations", "comparisons",
+                                              "evidence_refs", "rationale"})       # allocations come from code (D13)
+        self.assertNotIn("allocations", sp["properties"])
 
 
 if __name__ == "__main__":

@@ -100,8 +100,15 @@ def r3(cf: CaseFile, x: float, net_mode: str = "per_dollar") -> dict[Pair, float
     return fill(cf, keep)
 
 
+def production(cf: CaseFile) -> dict[Pair, float]:
+    """The shipped rule (policy.allocate, D13), without an interpretation (no S2 hard stops or stated values)."""
+    from db import build_context
+    from policy import allocate
+    return allocate(build_context(cf)).amounts()
+
+
 def rules(xs: list[float]) -> dict[str, Callable[[CaseFile], dict[Pair, float]]]:
-    out: dict[str, Callable] = {}
+    out: dict[str, Callable] = {"R1[production]": production}
     for mode in ("per_dollar", "absolute"):
         out[f"R1[{mode}]"] = lambda cf, m=mode: r1(cf, m)
         out[f"R2[{mode}]"] = lambda cf, m=mode: r2(cf, m)

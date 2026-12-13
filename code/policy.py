@@ -1,30 +1,34 @@
 """Gate G3 (build_approach §7.2): the model proposes a FinalPlan; this code checks its meaning.
 
-check_plan(plan, ctx) -> list[Violation]      P1-P8, each with the pair, the value found and the value allowed
+allocate(ctx) -> AllocationResult            rule R1 (D13): the allocation code computes; the model never writes it
+complete_plan(body, ctx) -> FinalPlan         the model's PlanBody plus the code allocation
+check_plan(plan, ctx) -> list[Violation]      P1-P9, each with the pair, the value found and the value allowed
 gate(plan, ctx)                               raises PolicyViolation when check_plan finds anything
 repair(plan, ctx) -> (plan, changes)          deterministic fixes after the retry is used up (§7.3)
-fallback_row(ctx, reason) -> FinalPlan        the safe row of D8
+fallback_row(ctx, reason) -> FinalPlan        the safe row of D8 (allocates nothing)
 code_metric(candidate, request)               the code-computed decision_metrics row for a pair
 """
 from __future__ import annotations
 
+import math
 import re
 from collections import defaultdict
+from dataclasses import dataclass, field
 
 from pydantic import BaseModel
 
 from schema import (
     Allocation, CaseContext, Candidate, ComparisonEntry, CreativeRecommendation, DecisionMetric, EvidenceRef,
-    FinalPlan, PrimaryMetric, Request, ScopeRef, SecondaryMetric,
+    FinalPlan, PlanBody, PrimaryMetric, Request, ScopeRef, SecondaryMetric,
 )
 
-P6_TOLERANCE = 0.01      # absolute, on 2-decimal values; samples match at 0.006 (open item §9, E2 settles it)
+P6_TOLERANCE = 0.0       # E2: exact after 2-decimal round-half-to-even (db.r2); 476/476 reference values match
 MONEY_TOLERANCE = 0.01
 ID_RE = re.compile(r"^([a-z][a-z\-]*)_\d+$")
 
 
 class Violation(BaseModel):
-    check: str          # P1..P8
+    check: str          # P1..P9
     where: str          # pair, field or citation
     found: str
     allowed: str
@@ -100,6 +104,92 @@ def citation_ok(sid: str, ctx: CaseContext) -> bool:
         "video-segment": lambda: sid in ctx.segment_ids,
         "ab-test": lambda: sid in ctx.comparison_ids,
     }.get(kind, lambda: False)()
+
+
+# ------------------------------------------------------------------------------------------------
+# Allocation rule R1 (D13; eval_plan S-7). E1: reproduces all 37 reference allocations.
+# ------------------------------------------------------------------------------------------------
+
+R1_TEXT = ("Rank the pairs that are proven, open and not hard-stopped by value per dollar of past spend "
+           "(outcomes per dollar for cost_per_outcome and max_confirmed_outcomes, net value per dollar for "
+           "net_value); fund each in that order with min(budget left, ad-limit in force, scope room left); skip an "
+           "indivisible booking that cannot be funded in full; leave the rest unallocated.")
+
+
+@dataclass
+class AllocationResult:
+    allocations: list[Allocation]
+    unallocated_usd: float
+    ranking: list[dict] = field(default_factory=list)       # funded and unfunded candidates in rank order
+    not_ranked: list[dict] = field(default_factory=list)    # candidates excluded before ranking, with the reason
+
+    def amounts(self) -> dict[tuple, float]:
+        return {(a.ad_variant_id, a.scope.scope_id): float(a.allocation_usd) for a in self.allocations}
+
+
+def value_per_dollar(c: Candidate, objective: str) -> float:
+    """Higher is better. cost_per_outcome: outcomes per dollar (= 1 / cost); net_value: net value / spend;
+    max_confirmed_outcomes: outcomes / spend."""
+    v = float(c.primary.value)
+    spend = c.spend_usd
+    if objective == "cost_per_outcome":
+        return 1.0 / v if v > 0 else math.inf
+    if spend <= 0:
+        return math.inf if v > 0 else -math.inf
+    return v / spend
+
+
+def allocate(ctx: CaseContext) -> AllocationResult:
+    cf, req = ctx.case_file, ctx.case_file.request
+    hard = _hard_stop_pairs(ctx)
+    ranked, not_ranked = [], []
+    for c in cf.candidates:
+        pair = _pair(c.ad_id, c.scope_id)
+        if pair in hard:
+            not_ranked.append({"pair": pair, "reason": f"hard stop in {', '.join(hard[pair])} (interpretation)"})
+        elif c.blocks or not c.proven:
+            not_ranked.append({"pair": pair, "reason": "; ".join(c.blocks) or "not proven"})
+        else:
+            ranked.append(c)
+    ranked.sort(key=lambda c: (-value_per_dollar(c, req.objective), c.scope_id, c.ad_id))
+    budget = req.budget_usd
+    scope_left = {s.scope_id: s.room_usd for s in cf.scopes}
+    allocations, ranking = [], []
+    for i, c in enumerate(ranked, 1):
+        caps = {"budget left": budget}
+        if c.ad_limit and c.ad_limit.max_spend_usd is not None:
+            caps[f"{c.ad_limit.limit_id} (${_num(c.ad_limit.max_spend_usd)})"] = c.ad_limit.max_spend_usd
+        if scope_left.get(c.scope_id) is not None:
+            caps[f"{c.scope_id} room left ({cf.scope(c.scope_id).room_source})"] = scope_left[c.scope_id]
+        amt = max(0.0, min(caps.values()))
+        binding = min(caps, key=caps.get)
+        entry = {"rank": i, "pair": _pair(c.ad_id, c.scope_id), "value_per_dollar": round(value_per_dollar(
+            c, req.objective), 4), "primary": c.primary.value}
+        if c.ad_limit and "indivisible" in c.ad_limit.flags and amt + MONEY_TOLERANCE < (c.ad_limit.max_spend_usd or 0):
+            ranking.append({**entry, "funded_usd": 0, "why": f"indivisible booking needs ${_num(c.ad_limit.max_spend_usd)}"
+                                                             f"; only ${_num(_clean(amt))} left"})
+            continue
+        amt = round(amt, 2)
+        if amt <= 0:
+            ranking.append({**entry, "funded_usd": 0, "why": f"no room: {binding} is $0"})
+            continue
+        allocations.append(Allocation(ad_variant_id=c.ad_id, scope=ScopeRef(scope_id=c.scope_id),
+                                      allocation_usd=_clean(amt)))
+        ranking.append({**entry, "funded_usd": _clean(amt), "why": f"limited by {binding}"})
+        budget -= amt
+        if scope_left.get(c.scope_id) is not None:
+            scope_left[c.scope_id] -= amt
+    unalloc = _clean(req.budget_usd - sum(float(a.allocation_usd) for a in allocations))
+    return AllocationResult(allocations, unalloc, ranking, not_ranked)
+
+
+def complete_plan(body: PlanBody | FinalPlan, ctx: CaseContext) -> FinalPlan:
+    """The model's fields plus the code allocation. Nested models are passed through, so exclude_unset dumps
+    keep exactly what the model set."""
+    a = allocate(ctx)
+    return FinalPlan(allocations=a.allocations, unallocated_budget_usd=a.unallocated_usd,
+                     decision_metrics=body.decision_metrics, creative_recommendations=body.creative_recommendations,
+                     comparisons=body.comparisons, evidence_refs=body.evidence_refs, rationale=body.rationale)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -282,6 +372,15 @@ def check_plan(plan: FinalPlan, ctx: CaseContext, p6_tol: float = P6_TOLERANCE) 
 
     if not plan.rationale.strip():
         add("P8", "rationale", "empty", "a brief explanation of the plan")
+
+    # P9 (D13): the allocation is the code allocation
+    want = allocate(ctx).amounts()
+    got: dict[tuple, float] = defaultdict(float)
+    for al in plan.allocations:
+        got[(al.ad_variant_id, al.scope.scope_id)] += float(al.allocation_usd)
+    if set(got) != set(want) or any(abs(got[k] - want[k]) > MONEY_TOLERANCE for k in want):
+        fmt = lambda d: ", ".join(f"{_pair(*k)} ${_num(_clean(v))}" for k, v in sorted(d.items())) or "nothing"  # noqa: E731
+        add("P9", "allocations", fmt(dict(got)), f"the code allocation (rule R1): {fmt(want)}")
     return V
 
 
@@ -305,54 +404,16 @@ def _estimated_test_cost(ctx: CaseContext) -> float | None:
 def repair(plan: FinalPlan, ctx: CaseContext) -> tuple[FinalPlan, list[str]]:
     cf, req = ctx.case_file, ctx.case_file.request
     changes: list[str] = []
-    hard = _hard_stop_pairs(ctx)
 
-    # Allocations: drop P1-P3 failures, merge duplicates, clip to room (P4)
-    merged: dict[tuple, float] = {}
+    # Allocations (P1-P5, P9): the code allocation is the source of truth (D13)
+    code = allocate(ctx)
+    allocations, unalloc = code.allocations, code.unallocated_usd
+    got: dict[tuple, float] = defaultdict(float)
     for al in plan.allocations:
-        key = (al.ad_variant_id, al.scope.scope_id)
-        c = cf.candidate(*key)
-        why = None
-        if c is None:
-            why = "P1 not a candidate pair"
-        elif cf.scope(key[1]).status == "closed" or (c.ad_limit and c.ad_limit.max_spend_usd == 0):
-            why = "P2 closed"
-        elif _pair(*key) in hard:
-            why = "P2 hard stop"
-        elif not c.proven:
-            why = "P3 not proven"
-        elif al.allocation_usd <= 0:
-            why = "P4 non-positive amount"
-        if why:
-            changes.append(f"dropped allocation {_pair(*key)} ${_num(al.allocation_usd)}: {why}")
-            continue
-        merged[key] = merged.get(key, 0.0) + float(al.allocation_usd)
-    scope_left = {s.scope_id: s.room_usd for s in cf.scopes}
-    budget_left = req.budget_usd
-    allocations = []
-    for key, amt in merged.items():
-        c = cf.candidate(*key)
-        caps = [amt, budget_left]
-        if c.ad_limit and c.ad_limit.max_spend_usd is not None:
-            caps.append(c.ad_limit.max_spend_usd)
-        if scope_left.get(key[1]) is not None:
-            caps.append(scope_left[key[1]])
-        new = max(0.0, min(caps))
-        if c.ad_limit and "indivisible" in c.ad_limit.flags and abs(new - c.ad_limit.max_spend_usd) > MONEY_TOLERANCE:
-            changes.append(f"dropped allocation {_pair(*key)}: indivisible booking cannot be funded in full")
-            continue
-        if new <= 0:
-            changes.append(f"dropped allocation {_pair(*key)}: no room left")
-            continue
-        if abs(new - amt) > MONEY_TOLERANCE:
-            changes.append(f"clipped {_pair(*key)} from ${_num(amt)} to ${_num(_clean(new))} (P4)")
-        allocations.append(Allocation(ad_variant_id=key[0], scope=ScopeRef(scope_id=key[1]),
-                                      allocation_usd=_clean(new)))
-        budget_left -= new
-        if scope_left.get(key[1]) is not None:
-            scope_left[key[1]] -= new
-    total = sum(float(a.allocation_usd) for a in allocations)
-    unalloc = _clean(req.budget_usd - total)
+        got[(al.ad_variant_id, al.scope.scope_id)] += float(al.allocation_usd)
+    if dict(got) != code.amounts():
+        changes.append(f"allocations replaced with the code allocation (P9): {len(plan.allocations)} -> "
+                       f"{len(allocations)} entries")
     if not _close(plan.unallocated_budget_usd, unalloc, MONEY_TOLERANCE):
         changes.append(f"unallocated_budget_usd {_num(plan.unallocated_budget_usd)} -> {_num(unalloc)} (P5)")
     funded = {(a.ad_variant_id, a.scope.scope_id) for a in allocations}

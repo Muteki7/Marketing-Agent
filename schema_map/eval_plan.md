@@ -16,7 +16,8 @@ This section records what was built and decided after the rest of this file was 
 
 ### 0.1 Status
 
-- **Builder, T0 green** (`build_approach.md` §10 steps 1–4). All offline tests pass: `python -m unittest discover -s code/tests -t code/tests` (97 tests, no model calls).
+- **Builder, T0 green** (`build_approach.md` §10 steps 1–4). All offline tests pass: `python -m unittest discover -s code/tests -t code/tests` (110 tests, no model calls).
+- **Builder, E1 and E2 applied** (S-7, S-8). Code computes the allocation (`policy.allocate`, check P9), and the production rule reproduces 37/37 (`R1[production]` in `allocation_rules.py`). The P6 tolerance is 0.0, and `plan.md` now asks the model to explain the given allocation and copy metric values exactly. Ranking `max_confirmed_outcomes` per dollar or by raw count gives the same allocation in all 31 such requests.
 - **Builder, step 5 built:** the harness in `code/eval/` (§8). Self-test passes: the 37 reference plans scored against themselves give `pair_f1` = 1, every error = 0, `metric_agree` = 1.
 - **Vision pre-pass done** (`code/media_pass.py`, 2026-12-13): all 88 files are described and cached in `code/media_cache/descriptions.json`, and all 28 videos have a timeline. It took 103 Haiku 5.5 calls (including the trial, retries and one diagnostic call), 439K input and 120K output tokens, for **$0.10** in total. **E7 is now runnable** with `--variant media=descriptions`.
 - **No experiment has run.** The only model run so far is `code/runs/t0-smoke-cli`: 3 cases on the CLI, made **before** the model decision with `claude-opus-5-5`. It is not a baseline.
@@ -31,11 +32,13 @@ This section records what was built and decided after the rest of this file was 
 | S-4 | **Media content is allowed** through a one-time, cached vision pass: frames about once per second plus every video-segment boundary, no audio. The cache is `code/media_cache/descriptions.json`, and its usage (`media_cache/usage.jsonl`) gets its own section in `usage_report.md`. **E7 is unblocked once the cache exists**, as the variant `media=descriptions`. The judge sees the descriptions whenever the cache exists, in both arms. |
 | S-5 | **CLI backend** stays as a dev-only tool. Whether it ships in `code.zip` is undecided. |
 | S-6 | **CLI batch cap:** `CLI_BATCH_CAP = 15` in `code/eval/run_eval.py`. The user raises it to 30 after E3 by editing the constant. Judge calls are checked against the same cap, separately from case-runs. |
+| S-7 | **Allocation is computed by code (option A, after E1; amends D5 for allocations only).** `policy.allocate()` runs rule R1 after S2: rank the pairs that are proven, open and not hard-stopped by **value per dollar of past spend** (outcomes per dollar for `cost_per_outcome` and `max_confirmed_outcomes`, net value per dollar for `net_value`), then fund each in order with min(budget left, ad-limit in force, scope room left), skipping an indivisible booking that can't be funded in full. Code fills `allocations` and `unallocated_budget_usd`; the model writes every other field. New gate check **P9**: the plan's allocation equals the code allocation. E1: R1[per_dollar] reproduces 37/37 reference allocations. `max_confirmed_outcomes` ranking per dollar is the user's choice (untested by samples; E5's case_54 watches it). D8 is unchanged: a fallback row still allocates nothing. |
+| S-8 | **P6 tolerance is 0.0 (E2):** a plan's metric value must equal the code value after 2-decimal round-half-to-even (476/476 reference values). `plan.md` tells the model to copy metric values, not recompute them. |
 
 ### 0.3 Order of work now
 
 1. ~~💳 Vision pass~~: **done** (see §0.1). Re-running `python code/media_pass.py --max-usd 1.00` sends only files whose content, model or prompt changed.
-2. **Experimenter:** E1 and E2 (offline, free), then E3 → E4 → E5, then E6, E7 and E8, per §6.
+2. **Experimenter:** E1 and E2 are **done** (`code/eval/results/E1_20261213-1026`, `E2_20261213-1027`) and applied. **Next: E3**, then E4 → E5, then E6, E7 and E8, per §6. Then the exception-constraints variant (§0.7) against the E4 baseline.
    - **E7's rule needs judge scores in both arms.** Either run E4 with `--judge`, or run a `media=off` arm with `--judge` as E7's baseline. Either way it needs the cap at 30.
 
 ### 0.4 Commands (these replace §8's `python -m code.eval.run_eval`)
@@ -62,10 +65,29 @@ Run from the repository root. The code uses flat imports from `code/`, because a
   - The P6 tolerance defaults to 0.01 (`policy.P6_TOLERANCE`); E2 measures it through `check_plan(..., p6_tol=...)`.
 - **`harness_errors`** counts rung-4 exceptions, `harness_error` events and fallbacks caused by backend errors. CLI parse failures are reported separately as `cli_parse_failures`; the E3 rule uses both, as written.
 - **`prompts/plan.md`** gained one line before any experiment: cite the campaign ID as the cap source of a brief-bounded scope (D10). E5's case_38 check relies on it.
-- **Open question for E1:** `plan.md` ranks net value by its absolute value, but `Schema.md` §5.6 says the samples rank it per dollar. E1 tests both (`R*[absolute]` and `R*[per_dollar]`).
+- **Settled by E1:** net value is ranked per dollar (37/37), not by its absolute value (36/37). See S-7.
 - **Results:** `run_eval.py` creates `code/eval/results/<ID>_<YYYYMMDD-HHMM>/` with `config.json`, `metrics.json` and a draft `summary.md`, including the result against the rule. The experimenter fills in the recommended change.
 - **Rules unchanged from §6–§7:** never edit `code/` outside `code/eval/results/`; never change a threshold; never run anything marked 💳 without the user's go-ahead.
 - **Logging:** append to the same root `log.txt` per `AGENTS.md`, naming the parent agent, and only for turns that change files or settle a decision.
+
+### 0.7 Planned after E4: the exception-constraints variant (decided 2026-12-13, not built)
+
+**Why.** Plain R1 has no way to honour an exception. A scan of the questions found no money-split exceptions: "reserve", "first book … up to the cap" and per-arm test prices all match R1, and so do the 5 samples that use that wording. The exceptions that do occur change **which pairs may be funded**: an ad-limit whose text sets a creative requirement the ad may not meet (for example case_303: "The paid unit accepts exactly one image… a real hand holding the dark-red case"), or a question that rules a pair out. A loose keyword count finds 52 scored cases where R1 funds a pair whose in-force ad-limit states a creative requirement.
+
+**Rejected alternative:** routing requests to a model-decided money split. A router would misroute R1-compatible wording, give arithmetic back to Haiku, and the labelled samples contain no exception, so no comparison could show a benefit.
+
+**Design (the model interprets, code computes):**
+- S2 gains typed constraints that `allocate()` obeys, each with a quote G2 checks:
+  - **exclusions** `{ad_id, scope_id, reason, quote}`: a creative that breaks its placement requirement, judged against the cached vision descriptions (`media_cache`), or a pair the question rules out
+  - **per-pair caps or minimums** stated in the question
+  - **`unsupported_instruction`** with a quote: R1 still runs, the rationale says what was not applied, and the evaluation flags the case
+- Built as a **variant flag, off by default** (`--variant constraints=on`), so both arms run from one code version. A `Labeled_allocation` branch may be used while developing it, but it merges back as the flag.
+
+**How it will be judged:**
+- **Baseline:** E4 (plain R1), not E3.
+- **Regression guard:** the 37 labelled samples must stay 37/37 exact.
+- **Benefit:** a new probe set of about 8–10 scored cases, chosen from those 52 **before** any run (include case_303 and case_638). No reference plans exist for them, so it is scored with the T2 judge, the §4.2 invariants and a manual review.
+- The decision rule is written down before the run.
 
 ### 0.6 Reading list for the experimenter
 

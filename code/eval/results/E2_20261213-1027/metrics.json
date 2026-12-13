@@ -1,0 +1,21 @@
+{
+ "cases": 37,
+ "accepted_by_tolerance": {
+  "0.0": 37,
+  "0.0001": 37,
+  "0.001": 37,
+  "0.002": 37,
+  "0.005": 37,
+  "0.006": 37,
+  "0.01": 37,
+  "0.02": 37,
+  "0.05": 37
+ },
+ "smallest_tolerance_accepting_all": 0.0,
+ "rounding_matches": {
+  "half_up": "466/476",
+  "half_even_decimal": "476/476",
+  "python_round": "476/476",
+  "truncate": "339/476"
+ }
+}

@@ -1,0 +1,1606 @@
+{
+ "rules": {
+  "R1[per_dollar]": {
+   "pair_f1": 1.0,
+   "amount_err": 0.0,
+   "unalloc_err": 0.0,
+   "exact": 25,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R2[per_dollar]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.009,
+   "unalloc_err": 0.009,
+   "exact": 24,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R3[x=0.1,per_dollar]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.009,
+   "unalloc_err": 0.009,
+   "exact": 24,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R3[x=0.25,per_dollar]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.009,
+   "unalloc_err": 0.009,
+   "exact": 24,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R3[x=0.5,per_dollar]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.009,
+   "unalloc_err": 0.009,
+   "exact": 24,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R1[absolute]": {
+   "pair_f1": 1.0,
+   "amount_err": 0.025,
+   "unalloc_err": 0.0,
+   "exact": 24,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.624,
+     "unalloc_err": 0.0,
+     "exact": false
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R2[absolute]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.034,
+   "unalloc_err": 0.009,
+   "exact": 23,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.624,
+     "unalloc_err": 0.0,
+     "exact": false
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R3[x=0.1,absolute]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.034,
+   "unalloc_err": 0.009,
+   "exact": 23,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.624,
+     "unalloc_err": 0.0,
+     "exact": false
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R3[x=0.25,absolute]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.034,
+   "unalloc_err": 0.009,
+   "exact": 23,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.624,
+     "unalloc_err": 0.0,
+     "exact": false
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  },
+  "R3[x=0.5,absolute]": {
+   "pair_f1": 0.992,
+   "amount_err": 0.034,
+   "unalloc_err": 0.009,
+   "exact": 23,
+   "cases": 25,
+   "per_case": {
+    "case_01": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_03": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_06": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_11": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_12": {
+     "pair_f1": 1.0,
+     "amount_err": 0.624,
+     "unalloc_err": 0.0,
+     "exact": false
+    },
+    "case_13": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_16": {
+     "pair_f1": 0.8,
+     "amount_err": 0.225,
+     "unalloc_err": 0.225,
+     "exact": false
+    },
+    "case_24": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_30": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_636": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_02": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_05": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_07": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_08": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_09": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_14": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_15": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_17": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_19": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_20": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_21": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_23": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_25": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_31": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    },
+    "case_35": {
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "exact": true
+    }
+   }
+  }
+ },
+ "order": [
+  "R1[per_dollar]",
+  "R1[absolute]",
+  "R2[per_dollar]",
+  "R3[x=0.1,per_dollar]",
+  "R3[x=0.25,per_dollar]",
+  "R3[x=0.5,per_dollar]",
+  "R2[absolute]",
+  "R3[x=0.1,absolute]",
+  "R3[x=0.25,absolute]",
+  "R3[x=0.5,absolute]"
+ ]
+}

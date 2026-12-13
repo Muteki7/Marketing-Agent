@@ -70,6 +70,8 @@ def _f(v: str | None) -> float | None:
 
 
 def r2(x: float | None) -> float | None:
+    """2-decimal round half to even, applied once to the pooled value (E2: matches 476/476 reference values;
+    e.g. 3.625 -> 3.62). The gate compares plan values to these exactly (P6 tolerance 0.0)."""
     return None if x is None else round(x + 0.0, 2)
 
 
