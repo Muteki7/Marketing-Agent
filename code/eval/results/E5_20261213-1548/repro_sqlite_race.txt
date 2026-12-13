@@ -1,0 +1,43 @@
+1. case_36 alone, one thread: built OK
+2. {"workers": 3, "shared_connection": true, "builds": 160, "identical": 137, "silently_different": 10, "raised": 13, "exceptions": {"InterfaceError: bad parameter or other API misuse": 8, "KeyError: 'scope_137'": 2, "IndexError: tuple index out of range": 2, "ValidationError: 4 validation errors for OtherDelivery": 1}}
+2. {"workers": 12, "shared_connection": true, "builds": 160, "identical": 100, "silently_different": 34, "raised": 26, "exceptions": {"InterfaceError: bad parameter or other API misuse": 10, "IndexError: tuple index out of range": 4, "KeyError: 'scope_1380'": 3, "KeyError: 'scope_329'": 2, "KeyError: 'scope_1379'": 1, "KeyError: 'scope_287'": 1, "ValidationError: 2 validation errors for OtherDelivery": 1, "KeyError: 'scope_389'": 1, "ValidationError: 3 validation errors for ArmSummary": 1, "TypeError: '<=' not supported between instances of 'NoneType' and 'str'": 1, "ValidationError: 2 validation errors for AdInfo": 1}}
+3. {"workers": 3, "shared_connection": false, "builds": 160, "identical": 160, "silently_different": 0, "raised": 0, "exceptions": {}}
+3. {"workers": 12, "shared_connection": false, "builds": 160, "identical": 160, "silently_different": 0, "raised": 0, "exceptions": {}}
+4. {
+ "E3-20261213-1342-r1": {
+  "case_files_checked": 10,
+  "mismatches": []
+ },
+ "E4-20261213-1511-r1": {
+  "case_files_checked": 10,
+  "mismatches": []
+ },
+ "E4-20261213-1511-r2": {
+  "case_files_checked": 10,
+  "mismatches": []
+ },
+ "E4-20261213-1511-r3": {
+  "case_files_checked": 10,
+  "mismatches": []
+ },
+ "E5-20261213-1548-r1": {
+  "case_files_checked": 7,
+  "mismatches": [
+   {
+    "case": "case_59",
+    "recorded": [
+     2,
+     2,
+     0,
+     7174
+    ],
+    "rebuilt": [
+     2,
+     2,
+     0,
+     8424
+    ]
+   }
+  ]
+ }
+}

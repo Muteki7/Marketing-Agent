@@ -1,0 +1,175 @@
+{
+ "scored_cases": 500,
+ "scored_skipped_over_7_pairs": 0,
+ "scored_r1_suboptimal": 10,
+ "scored_r1_suboptimal_by_objective": {
+  "max_confirmed_outcomes": 10
+ },
+ "scored_r1_suboptimal_with_one_booking_wording": 10,
+ "scored_best_funds_2plus_indivisible_under_one_booking_wording": [],
+ "labelled_r1_suboptimal": [],
+ "labelled_best_matches_reference": 37,
+ "labelled_checked": 37,
+ "scored_suboptimal_cases": [
+  {
+   "case": "case_54",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_42@scope_336": 71.0
+   },
+   "r1_total": 7.6224,
+   "best": {
+    "ad_41@scope_336": 150.0
+   },
+   "best_total": 11.1487,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_63",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_29@scope_345": 62.0
+   },
+   "r1_total": 9.5808,
+   "best": {
+    "ad_28@scope_345": 131.0
+   },
+   "best_total": 15.1825,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_197",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_75@scope_417": 69.0
+   },
+   "r1_total": 20.7351,
+   "best": {
+    "ad_76@scope_417": 142.0
+   },
+   "best_total": 32.8248,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_247",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_131@scope_451": 53.0
+   },
+   "r1_total": 12.5741,
+   "best": {
+    "ad_132@scope_451": 107.0
+   },
+   "best_total": 17.7699,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_307",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_41@scope_480": 75.0
+   },
+   "r1_total": 13.6822,
+   "best": {
+    "ad_42@scope_480": 151.0
+   },
+   "best_total": 18.8478,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_308",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_132@scope_482": 55.0
+   },
+   "r1_total": 8.7311,
+   "best": {
+    "ad_131@scope_482": 112.0
+   },
+   "best_total": 12.6999,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_440",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_28@scope_556": 65.0
+   },
+   "r1_total": 12.7941,
+   "best": {
+    "ad_29@scope_556": 138.0
+   },
+   "best_total": 19.7549,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_477",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_13@scope_568": 57.0
+   },
+   "r1_total": 12.1851,
+   "best": {
+    "ad_12@scope_568": 116.0
+   },
+   "best_total": 18.3288,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_520",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_12@scope_596": 60.0
+   },
+   "r1_total": 8.8007,
+   "best": {
+    "ad_13@scope_596": 123.0
+   },
+   "best_total": 13.7964,
+   "r1_suboptimal": true
+  },
+  {
+   "case": "case_586",
+   "objective": "max_confirmed_outcomes",
+   "ranked": 2,
+   "indivisible_ranked": 2,
+   "one_booking_wording": true,
+   "r1": {
+    "ad_76@scope_638": 73.0
+   },
+   "r1_total": 19.2612,
+   "best": {
+    "ad_75@scope_638": 139.0
+   },
+   "best_total": 29.3404,
+   "r1_suboptimal": true
+  }
+ ]
+}
