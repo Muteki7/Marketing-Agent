@@ -137,21 +137,22 @@ def run_case(case_id: str, backend, recorder: Recorder, db: DB | None = None, es
     except RefusalError as e:
         rec.event("refusal", model=backend.model, detail=str(e))
         if escalation_backend is None or escalation_backend.model == backend.model:
-            return _fallback_result(case_id, rec, db, f"model refused: {e}", backend.model, t0)
+            return _fallback_result(case_id, rec, db, f"model refused: {e}", backend.model, t0,
+                                    ctx=getattr(e, "ctx", None))
     rec.event("escalate", from_model=backend.model, to_model=escalation_backend.model)
     try:
         r = _run_case_once(case_id, escalation_backend, rec, db)
     except RefusalError as e:
         rec.event("refusal", model=escalation_backend.model, detail=str(e))
         return _fallback_result(case_id, rec, db, f"refused by {backend.model} and {escalation_backend.model}",
-                                escalation_backend.model, t0, escalated=True)
+                                escalation_backend.model, t0, escalated=True, ctx=getattr(e, "ctx", None))
     r.escalated = True
     r.seconds = time.monotonic() - t0
     return r
 
 
-def _fallback_result(case_id, rec, db, reason, model, t0, escalated=False) -> CaseResult:
-    ctx = build_context(build_case_file(case_id, db), db)
+def _fallback_result(case_id, rec, db, reason, model, t0, escalated=False, ctx=None) -> CaseResult:
+    ctx = ctx or build_context(build_case_file(case_id, db), db)
     rec.event("fallback", reason=reason)
     return CaseResult(case_id, fallback_row(ctx, reason).to_csv_row(case_id), "fallback", "n/a", reason=reason,
                       seconds=time.monotonic() - t0, model=model, escalated=escalated)
@@ -172,7 +173,10 @@ def _run_case_once(case_id: str, backend, rec, db: DB) -> CaseResult:
         s3 = run_plan_step(backend, ctx, rec, max_turns=SETTINGS["max_turns"],   # S3 + G3
                            examples=few_shot_examples(case_id, SETTINGS["few_shot"], db),
                            media=media_notes(cf) if SETTINGS["media_descriptions"] else None)
-    except (UsageLimitError, RefusalError):
+    except UsageLimitError:
+        raise
+    except RefusalError as e:
+        e.ctx = ctx                       # keeps S2's interpretation (and stated values) for a fallback row
         raise
     except BackendError as e:
         rec.event("fallback", reason=f"backend error: {e}")

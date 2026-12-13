@@ -23,7 +23,7 @@
 | D5 | **Seam 6:** the model proposes the plan; the policy code checks it. A rejected plan gets one retry with reasons. After that, code repairs it deterministically (§7.3) or falls back (D8). |
 | D6 | **Module split:** `schema.py`, `db.py`, `tools.py`, `policy.py`, `loop.py`, `run.py`, plus `prompts/` (§2). |
 | D7 | **Ad-limit version in force:** **strict.** Use the latest version with `effective_on <= as_of` **and** `reported_on <= as_of`. |
-| D8 | **When a case fails** (turn limit, or retries and repair don't produce a valid plan), write a **safe fallback row**: no allocations, the full budget unallocated, citations of what was retrieved, and the reason in the rationale. Mark it failed in the trace and the evaluation. |
+| D8 | **When a case fails** (turn limit, or retries and repair don't produce a valid plan), write a **safe fallback row**. *Amended 2026-12-13 (after D13): the row carries the code allocation and code-computed metrics and citations, has no creative recommendations or comparisons, and states the failure in its rationale. It keeps the outcome label `fallback`, and `evaluation.md` gives it the verdict `fallback_code_only` (the allocation is valid, the written analysis is missing).* The original version allocated nothing and left the full budget unallocated. |
 | D9 | **Ineligible deliveries never count**, including when pooling an A/B arm. *(From the earlier session.)* |
 | D10 | **An eligible scope with no cap and no ad-limit is bookable.** Its cap is the campaign brief's budget; in practice the request's `budget_usd` is lower and binds. *(From the earlier session.)* |
 | D11 | **Client:** the plain `anthropic.Anthropic()` SDK, with a hand-written loop and hand-written tools. No agent framework. |

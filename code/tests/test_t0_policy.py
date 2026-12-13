@@ -208,14 +208,28 @@ class RepairAndFallback(unittest.TestCase):
             self.assertFalse([c for c in changes if not c.startswith("decision_metrics")], (cid, changes))
 
     def test_fallback_rows_pass(self):
-        """D8 is unchanged: a fallback row allocates nothing, so P9 is its only possible violation."""
-        from policy import allocate
+        """D8 as amended: the code allocation, code metrics and citations, nothing that needs judgment, the
+        failure in the rationale. Every sample's fallback row passes P1-P9 and carries the reference allocation."""
         for cid in sample_rows():
-            fb = fallback_row(context(cid), "test")
-            expected = ["P9"] if allocate(context(cid)).allocations else []
-            self.assertEqual(checks(check_plan(fb, context(cid))), expected, cid)
-            self.assertEqual(fb.allocations, [])
-            self.assertEqual(fb.unallocated_budget_usd, context(cid).budget_usd)
+            fb = fallback_row(context(cid), "no plan after nudge")
+            self.assertEqual(check_plan(fb, context(cid)), [], cid)
+            ref = sample_plan(cid)
+            self.assertEqual({(a.ad_variant_id, a.scope.scope_id): float(a.allocation_usd) for a in fb.allocations},
+                             {(a.ad_variant_id, a.scope.scope_id): float(a.allocation_usd) for a in ref.allocations},
+                             cid)
+            self.assertEqual(fb.unallocated_budget_usd, ref.unallocated_budget_usd, cid)
+            self.assertEqual((fb.creative_recommendations, fb.comparisons), ([], []))
+            self.assertTrue(fb.rationale.startswith("Automated fallback"), cid)
+            self.assertIn("no plan after nudge", fb.rationale)
+
+    def test_fallback_cites_the_cap_behind_each_amount(self):
+        ids = {e.source_id for e in fallback_row(context("case_01"), "x").evidence_refs}
+        self.assertTrue({"case_01", "scope_29", "ad-limit_01", "outcome-report_04", "secondary-report_02"} <= ids)
+
+    def test_fallback_notes_missing_interpretation(self):
+        self.assertIn("interpretation was unavailable", fallback_row(context("case_01"), "x").rationale)
+        ctx = context("case_01").model_copy(update={"interpretation": Interpretation(asks=["fund"])})
+        self.assertNotIn("interpretation was unavailable", fallback_row(ctx, "x").rationale)
 
 
 class G2(unittest.TestCase):

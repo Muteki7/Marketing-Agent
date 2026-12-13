@@ -103,7 +103,8 @@ class PlanLoop(LoopBase):
         d["comparisons"] = []                          # prices given but no proposed test: repair cannot invent one
         out = run_plan_step(FakeBackend([submit(d, 0), submit(d, 1)]), ctx, self.recorder.for_case("case_636"))
         self.assertEqual(out.label, "fallback")
-        self.assertEqual(out.plan.allocations, [])
+        self.assertEqual([(a.ad_variant_id, a.allocation_usd) for a in out.plan.allocations], [("ad_139", 90)])
+        self.assertEqual(out.plan.comparisons, [])
         self.assertIn("repair left violations", out.reason)
 
     def test_drilldown_then_submit_parallel_results_in_one_message(self):
@@ -130,7 +131,9 @@ class PlanLoop(LoopBase):
         out = run_plan_step(FakeBackend([Turn(stop="end_turn", text="a"), Turn(stop="end_turn", text="b")]),
                             self.ctx, self.rec)
         self.assertEqual((out.label, out.reason), ("fallback", "no plan after nudge"))
-        self.assertEqual(out.plan.unallocated_budget_usd, 180)
+        self.assertEqual(out.plan.unallocated_budget_usd, 15)              # D8 amended: code allocation kept
+        self.assertEqual((out.plan.creative_recommendations, out.plan.comparisons), ([], []))
+        self.assertIn("no plan after nudge", out.plan.rationale)
 
     def test_max_tokens_nudged_then_accepted(self):
         fb = FakeBackend([Turn(stop="max_tokens", text="partial"), submit(good())])
@@ -176,8 +179,9 @@ class RunCaseFallsBackOnBackendError(LoopBase):
         fb = FakeBackend([BackendError("APIConnectionError: ")])
         r = run.run_case("case_01", fb, self.recorder)
         self.assertEqual(r.label, "fallback")
-        self.assertEqual(json.loads(r.row["allocations_json"]), [])
-        self.assertEqual(r.row["unallocated_budget_usd"], "180")
+        self.assertEqual(len(json.loads(r.row["allocations_json"])), 2)
+        self.assertEqual(r.row["unallocated_budget_usd"], "15")
+        self.assertIn("model call failed", r.row["rationale"])
 
 
 class InterpretStep(LoopBase):

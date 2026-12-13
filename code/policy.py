@@ -5,7 +5,7 @@ complete_plan(body, ctx) -> FinalPlan         the model's PlanBody plus the code
 check_plan(plan, ctx) -> list[Violation]      P1-P9, each with the pair, the value found and the value allowed
 gate(plan, ctx)                               raises PolicyViolation when check_plan finds anything
 repair(plan, ctx) -> (plan, changes)          deterministic fixes after the retry is used up (§7.3)
-fallback_row(ctx, reason) -> FinalPlan        the safe row of D8 (allocates nothing)
+fallback_row(ctx, reason) -> FinalPlan        D8 (amended): code allocation, metrics and citations; failure stated
 code_metric(candidate, request)               the code-computed decision_metrics row for a pair
 """
 from __future__ import annotations
@@ -157,10 +157,15 @@ def allocate(ctx: CaseContext) -> AllocationResult:
     allocations, ranking = [], []
     for i, c in enumerate(ranked, 1):
         caps = {"budget left": budget}
+        source = {"budget left": ctx.case_id}             # the record a citation of each cap points to
         if c.ad_limit and c.ad_limit.max_spend_usd is not None:
-            caps[f"{c.ad_limit.limit_id} (${_num(c.ad_limit.max_spend_usd)})"] = c.ad_limit.max_spend_usd
+            lab = f"{c.ad_limit.limit_id} (${_num(c.ad_limit.max_spend_usd)})"
+            caps[lab], source[lab] = c.ad_limit.max_spend_usd, c.ad_limit.limit_id
         if scope_left.get(c.scope_id) is not None:
-            caps[f"{c.scope_id} room left ({cf.scope(c.scope_id).room_source})"] = scope_left[c.scope_id]
+            sc = cf.scope(c.scope_id)
+            lab = f"{c.scope_id} room left ({sc.room_source})"
+            caps[lab] = scope_left[c.scope_id]
+            source[lab] = c.scope_id if sc.room_source == "scope cap" else ctx.campaign_id   # D10: the brief
         amt = max(0.0, min(caps.values()))
         binding = min(caps, key=caps.get)
         entry = {"rank": i, "pair": _pair(c.ad_id, c.scope_id), "value_per_dollar": round(value_per_dollar(
@@ -175,7 +180,8 @@ def allocate(ctx: CaseContext) -> AllocationResult:
             continue
         allocations.append(Allocation(ad_variant_id=c.ad_id, scope=ScopeRef(scope_id=c.scope_id),
                                       allocation_usd=_clean(amt)))
-        ranking.append({**entry, "funded_usd": _clean(amt), "why": f"limited by {binding}"})
+        ranking.append({**entry, "funded_usd": _clean(amt), "why": f"limited by {binding}",
+                        "binding_source": source[binding]})
         budget -= amt
         if scope_left.get(c.scope_id) is not None:
             scope_left[c.scope_id] -= amt
@@ -504,21 +510,57 @@ def repair(plan: FinalPlan, ctx: CaseContext) -> tuple[FinalPlan, list[str]]:
     return new, changes
 
 
-def fallback_row(ctx: CaseContext, reason: str) -> FinalPlan:
-    """D8: no allocations, the full budget unallocated, citations of what was retrieved, the reason stated."""
+def code_evidence(ctx: CaseContext, alloc: AllocationResult) -> list[EvidenceRef]:
+    """Citations code can state on its own: the request, each candidate's reports, and the cap behind each amount."""
     cf, req = ctx.case_file, ctx.case_file.request
     refs = [EvidenceRef(source_id=ctx.case_id, detail=f"${_num(req.budget_usd)} budget; {req.secondary_metric} "
                                                       f"{req.secondary_operator} {_num(req.secondary_limit_pct)}%")]
+    funded = alloc.amounts()
     for c in cf.candidates:
+        pair = _pair(c.ad_id, c.scope_id)
+        tag = "funded" if (c.ad_id, c.scope_id) in funded else "not funded"
         for rid in c.outcome.report_ids:
-            refs.append(EvidenceRef(source_id=rid, detail=f"{_pair(c.ad_id, c.scope_id)} outcome {c.outcome.status}"
-                                                          f" ({_num(c.outcome.count)})"))
+            refs.append(EvidenceRef(source_id=rid, detail=f"{pair} ({tag}): {_num(c.outcome.count)} qualifying "
+                                                          f"outcomes, {c.outcome.status}, on ${_num(c.spend_usd)} spend"))
         for rid in c.secondary.report_ids:
-            refs.append(EvidenceRef(source_id=rid, detail=f"{_pair(c.ad_id, c.scope_id)} secondary "
-                                                          f"{c.secondary.status} ({_num(c.secondary.value_pct)}%)"))
+            refs.append(EvidenceRef(source_id=rid, detail=f"{pair} ({tag}): {req.secondary_metric} "
+                                                          f"{_num(c.secondary.value_pct)}%, {c.secondary.status}"))
+    seen = {r.source_id for r in refs}
+    for r in alloc.ranking:
+        src = r.get("binding_source")
+        if src and src not in seen:
+            refs.append(EvidenceRef(source_id=src, detail=f"sets the {r['pair']} amount (${_num(r['funded_usd'])}): "
+                                                          f"{r['why'].removeprefix('limited by ')}"))
+            seen.add(src)
+    return refs
+
+
+def fallback_rationale(ctx: CaseContext, alloc: AllocationResult, reason: str, limit: int = 6) -> str:
+    funded = [r for r in alloc.ranking if r["funded_usd"]]
+    unfunded = [f"{r['pair']} ({r['why']})" for r in alloc.ranking if not r["funded_usd"]] + \
+               [f"{r['pair']} ({r['reason']})" for r in alloc.not_ranked]
+    parts = [f"Automated fallback: the planning model did not return a valid plan ({reason}); the allocation, metrics "
+             f"and citations below come from code, and no creative recommendations or comparisons were written."]
+    if funded:
+        parts.append("Funded by rule R1 (value per dollar of past spend): " + "; ".join(
+            f"{r['pair']} ${_num(r['funded_usd'])} ({r['why']})" for r in funded[:limit]) + ".")
+    else:
+        parts.append("No pair qualifies for funding (each needs a confirmed result and a passing secondary metric).")
+    if unfunded:
+        parts.append("Not funded: " + "; ".join(unfunded[:limit]) + ("; ..." if len(unfunded) > limit else "") + ".")
+    parts.append(f"${_num(alloc.unallocated_usd)} of ${_num(ctx.budget_usd)} is left unallocated.")
+    if ctx.interpretation is None:
+        parts.append("The request interpretation was unavailable, so hard stops stated only in ad-limit reason "
+                     "texts were not checked.")
+    return " ".join(parts)
+
+
+def fallback_row(ctx: CaseContext, reason: str) -> FinalPlan:
+    """D8 as amended (2026-12-13): the code allocation, code-computed metrics and citations, no creative
+    recommendations or comparisons, and the failure stated in the rationale. Outcome label stays 'fallback'."""
+    cf, req = ctx.case_file, ctx.case_file.request
+    alloc = allocate(ctx)
     return FinalPlan(
-        allocations=[], unallocated_budget_usd=_clean(req.budget_usd),
+        allocations=alloc.allocations, unallocated_budget_usd=alloc.unallocated_usd,
         decision_metrics=[code_metric(c, req) for c in cf.candidates], creative_recommendations=[],
-        comparisons=[], evidence_refs=refs,
-        rationale=(f"Fallback: no validated plan was produced ({reason}). The full ${_num(req.budget_usd)} is left "
-                   "unallocated; the decision metrics above are computed from the reports visible at the cutoff."))
+        comparisons=[], evidence_refs=code_evidence(ctx, alloc), rationale=fallback_rationale(ctx, alloc, reason))

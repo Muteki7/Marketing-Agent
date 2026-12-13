@@ -7,7 +7,14 @@ statement's three checks:
   Evidence  - P7: every citation is a record of this case visible at as_of; funded pairs cite their reports
   Reasoning - P6 metrics equal the code-computed values; P8 comparisons are well-formed and costed
   Decision  - P1-P5: eligible, open, proven pairs only, within caps and budget, arithmetic right
-Verdicts: pass | pass_with_repair | fail. The judge's verdict is added where the case is in the judge slice.
+Verdicts:
+  pass                the model's plan was accepted (first submit or after one retry) and the row passes G3
+  pass_with_repair    the model's plan was rejected twice and code repaired it
+  fallback_code_only  no valid model plan: the row is D8's code-only fallback (code allocation, metrics and
+                      citations; no creative recommendations or comparisons). The allocation is valid; the
+                      written analysis is missing.
+  fail                no valid row, or the written row fails a policy check
+The judge's verdict is added where the case is in the judge slice.
 """
 from __future__ import annotations
 
@@ -60,10 +67,12 @@ def case_verdict(run: RunData, case_id: str) -> dict:
     # Verdict
     if plan is None:
         verdict, reason = "fail", "no valid output row was written"
-    elif label == "fallback":
-        verdict, reason = "fail", f"safe fallback row (no allocation): {summary.get('reason') or 'see trace'}"
     elif violations:
         verdict, reason = "fail", f"the written row fails {len(violations)} policy checks"
+    elif label == "fallback":
+        verdict = "fallback_code_only"
+        reason = (f"code-only fallback row (D8): the allocation is valid, the written analysis is missing; "
+                  f"cause: {summary.get('reason') or 'see trace'}")
     elif label == "repaired":
         verdict, reason = "pass_with_repair", f"the model's plan was rejected twice; code repaired it ({len(repairs)} changes)"
     elif label in ("accepted", "accepted_after_retry"):
@@ -99,10 +108,12 @@ def render(run_id: str, verdicts: list[dict], judge: dict[str, dict]) -> str:
     out = [f"# Evaluation: run `{run_id}`", "",
            "One verdict per scored case. Each is deterministic: gate G3 is re-run on the written row against the "
            "case context rebuilt from the records visible at `as_of`, and grouped into the problem statement's three "
-           "checks (Evidence, Reasoning, Decision). Cases in the judge slice (every repaired or fallback case plus 50 "
+           "checks (Evidence, Reasoning, Decision). `fallback_code_only` marks a row where the model produced no valid plan "
+           "and the solution wrote its code-only fallback: allocation, metrics and citations from code, no creative "
+           "recommendations or comparisons. Cases in the judge slice (every repaired or fallback case plus 50 "
            "random cases, seed 13) also carry an LLM judge verdict on the free-text fields.", "",
            "| Verdict | Cases |", "| --- | ---: |"] + [f"| {k} | {counts[k]} |" for k in
-                                                       ("pass", "pass_with_repair", "fail")] + \
+                                                       ("pass", "pass_with_repair", "fallback_code_only", "fail")] + \
           ["", "Outcome labels: " + ", ".join(f"{k} {v}" for k, v in sorted(labels.items())) + "."]
     if judge:
         out.append("Judge verdicts: " + ", ".join(f"{k} {v}" for k, v in sorted(jcounts.items())) + ".")

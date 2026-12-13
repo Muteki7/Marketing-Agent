@@ -207,12 +207,46 @@ class Escalation(unittest.TestCase):
         r = b.results[0]
         self.assertEqual((r.label, r.escalated), ("fallback", True))
         self.assertIn("refused by claude-haiku-5-5 and claude-sonnet-5-5", r.reason)
-        self.assertEqual(json.loads(r.row["allocations_json"]), [])
+        self.assertEqual(len(json.loads(r.row["allocations_json"])), 2)   # D8 amended: the code allocation
+        self.assertIn("Automated fallback", r.row["rationale"])
 
     def test_no_escalation_backend_falls_back(self):
         b = runmod.run_batch(["case_01"], "api", "claude-haiku-5-5", run_id=self.run_id, backend=RefusingBackend())
         self.assertEqual(b.results[0].label, "fallback")
         self.assertIn("model refused", b.results[0].reason)
+
+
+class SilentPlanner:
+    """S2 answers; S3 never submits a plan, so the case ends in the code-only fallback (D8)."""
+    name, model = "api", "claude-haiku-5-5"
+
+    def complete(self, *, system, messages, tools, force_tool):
+        if any(t["name"] == "record_interpretation" for t in tools):
+            return Turn(stop="tool_use", tool_calls=[ToolCall(id="i", name="record_interpretation",
+                                                              args={"asks": ["fund"]})], usage=Usage(), model=self.model)
+        return Turn(stop="end_turn", text="I would fund the video.", usage=Usage(), model=self.model)
+
+
+class FallbackVerdict(unittest.TestCase):
+    def setUp(self):
+        self.run_id = "test-eval-fallback"
+        self.run_dir = CODE / "runs" / self.run_id
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+        self.tmp = Path(tempfile.mkdtemp(prefix="fbverdict-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_code_only_fallback_gets_its_own_verdict(self):
+        b = runmod.run_batch(["case_01"], "api", "claude-haiku-5-5", run_id=self.run_id, backend=SilentPlanner())
+        self.assertEqual(b.results[0].label, "fallback")
+        text = write_evaluation(self.run_id, self.tmp / "evaluation.md").read_text(encoding="utf-8")
+        self.assertIn("## case_01: fallback_code_only", text)
+        self.assertIn("| fallback_code_only | 1 |", text)
+        row = load_run(self.run_id).plan("case_01")
+        self.assertEqual(len(row.allocations), 2)
+        self.assertNotIn("interpretation was unavailable", row.rationale)   # S2 succeeded, so its stops applied
 
 
 class EnvFile(unittest.TestCase):
