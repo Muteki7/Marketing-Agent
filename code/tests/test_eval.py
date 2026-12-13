@@ -94,6 +94,64 @@ class Guards(unittest.TestCase):
             runmod.make_backend("api", "claude-opus-5-5")
 
 
+class JudgeRetry(unittest.TestCase):
+    """E4 finding 3 (case_03 r1): text in an integer field, then prose. Retries are fresh calls with a plain note."""
+
+    def setUp(self):
+        self.run_id = "test-eval-judgeretry"
+        self.run_dir = CODE / "runs" / self.run_id
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+        runmod.run_batch(["case_01"], "api", "claude-haiku-5-5", run_id=self.run_id, backend=ReferenceBackend())
+
+    def tearDown(self):
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+
+    def test_rejected_then_prose_then_valid(self):
+        from eval.judge import judge_case
+        from loop import Recorder
+        good = {"evidence": 5, "evidence_reason": "e", "reasoning": 4, "reasoning_reason": "r", "decision": 4,
+                "decision_reason": "d", "verdict": "pass"}
+        bad = dict(good, reasoning="The reasoning is solid.")
+        del bad["reasoning_reason"]
+        seen = []
+
+        class Scripted:
+            name, model = "cli", "claude-haiku-5-5"
+            steps = [Turn(stop="tool_use", tool_calls=[ToolCall(id="a", name="record_verdict", args=bad)]),
+                     Turn(stop="end_turn", text="The verdict was already recorded."),
+                     Turn(stop="tool_use", tool_calls=[ToolCall(id="c", name="record_verdict", args=good)])]
+
+            def complete(self, *, system, messages, tools, force_tool):
+                seen.append(messages)
+                return self.steps[len(seen) - 1].model_copy(update={"usage": Usage(), "model": self.model})
+
+        v = judge_case(Scripted(), load_run(self.run_id), "case_01",
+                       Recorder(self.run_dir / "judge", "j", "cli"))
+        self.assertEqual(v.verdict, "pass")
+        self.assertEqual([len(m) for m in seen], [1, 1, 1])                 # each attempt is a fresh, single message
+        self.assertIn("NOTHING WAS RECORDED", seen[1][0].text)
+        self.assertIn("reasoning", seen[1][0].text)
+        self.assertIn("reasoning_reason", seen[1][0].text)
+        self.assertIn("NOTHING WAS RECORDED", seen[2][0].text)
+
+    def test_usage_limit_while_judging_keeps_partial_results(self):
+        from unittest import mock
+        from backends import UsageLimitError
+        from eval import judge as judgemod
+
+        real_judge_run = judgemod.judge_run
+
+        def judge_one_then_stop(rid, backend, backend_name, ids):
+            real_judge_run(rid, ReferenceBackend(), "api", ids[:1])
+            raise UsageLimitError("You've hit your session limit")
+        score = {"per_case": {"case_01": {}}}
+        with mock.patch.object(judgemod, "judge_run", side_effect=judge_one_then_stop) as m:
+            stopped = run_eval.judge_step(self.run_id, ["case_01"], "E4", None, "cli", score)
+        self.assertTrue(stopped)
+        self.assertEqual(m.call_count, 1)
+        self.assertEqual(score["per_case"]["case_01"]["judge_reasoning"], 4)   # the verdict written before the stop
+
+
 class RewrittenRules(unittest.TestCase):
     """S-13: E6, E8 and E9 use evidence_recall / comparison_agree / judge_reasoning, not the saturated pair_f1."""
 

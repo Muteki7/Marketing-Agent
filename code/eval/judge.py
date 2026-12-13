@@ -23,7 +23,7 @@ if str(CODE) not in sys.path:
 
 from pydantic import BaseModel, Field, ValidationError  # noqa: E402
 
-from backends import LLMBackend, Msg, ToolResult  # noqa: E402
+from backends import LLMBackend, Msg  # noqa: E402
 from eval.rundata import RunData, load_run, references  # noqa: E402
 from eval.sets import LABELLED  # noqa: E402
 from loop import Recorder, brief_validation  # noqa: E402
@@ -100,32 +100,41 @@ def judge_message(run: RunData, case_id: str) -> str:
     return "\n\n".join(parts)
 
 
+JUDGE_ATTEMPTS = 3
+VERDICT_FIELDS = "evidence, evidence_reason, reasoning, reasoning_reason, decision, decision_reason, verdict"
+
+
 def judge_case(backend: LLMBackend, run: RunData, case_id: str, recorder: Recorder) -> JudgeVerdict | None:
+    """Each retry is a fresh call: the original message plus a plain note that the previous reply was rejected and
+    nothing was recorded (E4 finding 3: replaying the rejected call made the CLI model think it had recorded one)."""
     rec = recorder.for_case(case_id)
     system = PROMPT.read_text(encoding="utf-8")
     user = judge_message(run, case_id)
     rec.message("JUDGE", user)
-    messages = [Msg(role="user", text=user)]
-    for attempt in (1, 2):
-        turn = backend.complete(system=system, messages=messages, tools=[VERDICT_TOOL], force_tool=True)
+    note = ""
+    for attempt in range(1, JUDGE_ATTEMPTS + 1):
+        text = user if not note else (user + "\n\n# Your previous reply was rejected\n" + note)
+        turn = backend.complete(system=system, messages=[Msg(role="user", text=text)], tools=[VERDICT_TOOL],
+                                force_tool=True)
         rec.usage("JUDGE", attempt, turn)
         call = next((c for c in turn.tool_calls if c.name == "record_verdict"), None)
         if call is None:
-            if turn.raw or turn.text:
-                messages.append(Msg(role="assistant", text=turn.text,
-                                    raw=[b for b in (turn.raw or []) if b.get("type") != "tool_use"] or None))
-            messages.append(Msg(role="user", text="Call record_verdict with your scores."))
+            why = turn.error or ("a reply in prose" if turn.text else f"no tool call (stop {turn.stop})")
+            note = (f"It was rejected and NOTHING WAS RECORDED: {why}. No verdict exists yet for this case. Call "
+                    f"record_verdict once now with all seven fields: {VERDICT_FIELDS}.")
+            rec.event("judge_retry", attempt=attempt, reason=why[:300])
             continue
         try:
             v = JudgeVerdict.model_validate(call.args)
-            rec.event("judge_verdict", value=v.model_dump())
+            rec.event("judge_verdict", value=v.model_dump(), attempts=attempt)
             return v
         except ValidationError as e:
-            messages.append(Msg(role="assistant", text=turn.text, tool_calls=turn.tool_calls, raw=turn.raw))
-            messages.append(Msg(role="user", tool_results=[
-                ToolResult(tool_use_id=c.id, name=c.name, is_error=True,
-                           content=brief_validation(e) if c.id == call.id else "Not run.") for c in turn.tool_calls]))
-    rec.event("judge_verdict", value=None, error="no valid verdict after 2 attempts")
+            bad = brief_validation(e).removeprefix("Invalid arguments:\n").replace("\n", "; ")
+            note = (f"Your record_verdict call was rejected and NOTHING WAS RECORDED. Invalid fields: {bad}. The "
+                    f"scores evidence, reasoning and decision are integers 1-5; each *_reason field is one line of "
+                    f"text. Call record_verdict once now with all seven fields: {VERDICT_FIELDS}.")
+            rec.event("judge_retry", attempt=attempt, reason=bad[:300])
+    rec.event("judge_verdict", value=None, error=f"no valid verdict after {JUDGE_ATTEMPTS} attempts")
     return None
 
 

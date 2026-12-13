@@ -313,6 +313,25 @@ def cost_projection(run_ids: list[str], n_target: int = 500) -> list[str]:
             f"~{int(toks_out * k):,} output tokens, est. ${cost * k:.2f} (the user approves the budget)."]
 
 
+def judge_step(rid: str, ids: list[str], exp: str, backend, backend_name: str, score: dict) -> bool:
+    """Judge one run and attach its scores. Returns True if a usage limit stopped it (E4 finding 6): the verdicts
+    written so far are kept, results are still written, and nothing after it runs."""
+    from backends import UsageLimitError
+    jids = judgemod.final_slice(load_run(rid), ids) if exp == "E12" else ids   # E-D2 slice on the full run
+    stopped = False
+    try:
+        judgemod.judge_run(rid, backend, backend_name, jids)
+    except UsageLimitError as e:
+        print(f"STOP: usage limit reached while judging ({e}); keeping the verdicts written so far.", file=sys.stderr)
+        stopped = True
+    for c, j in judgemod.load_verdicts(rid).items():
+        v = j.get("verdict")
+        if v and c in score["per_case"]:
+            score["per_case"][c].update({"judge_evidence": v["evidence"], "judge_reasoning": v["reasoning"],
+                                         "judge_decision": v["decision"], "judge_verdict": v["verdict"]})
+    return stopped
+
+
 # ------------------------------------------------------------------------------------------------
 # Writing results
 # ------------------------------------------------------------------------------------------------
@@ -425,14 +444,9 @@ def main(argv=None):
                                  extra_config={"experiment": exp, "variants": variants})
         scores.append(score_run(rid, ids))
         if a.judge and not batch.stopped_by_usage_limit:
-            jids = judgemod.final_slice(load_run(rid), ids) if exp == "E12" else ids   # E-D2 slice on the full run
-            judgemod.judge_run(rid, runmod.make_backend(a.backend, a.model), a.backend, jids)
-            for c, j in judgemod.load_verdicts(rid).items():
-                v = j.get("verdict")
-                if v and c in scores[-1]["per_case"]:
-                    scores[-1]["per_case"][c].update({"judge_evidence": v["evidence"],
-                                                      "judge_reasoning": v["reasoning"],
-                                                      "judge_decision": v["decision"], "judge_verdict": v["verdict"]})
+            if judge_step(rid, ids, exp, runmod.make_backend(a.backend, a.model), a.backend, scores[-1]):
+                stopped = True
+                break
         if batch.stopped_by_usage_limit:
             stopped = True
             break
