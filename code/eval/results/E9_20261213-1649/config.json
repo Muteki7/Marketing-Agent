@@ -1,0 +1,42 @@
+{
+ "experiment": "E9",
+ "created": "2026-12-13T16:49:30+0530",
+ "args": {
+  "exp": "E9",
+  "backend": "api",
+  "model": "claude-haiku-5-5",
+  "cases": "api3",
+  "repeats": 1,
+  "variant": [],
+  "judge": false,
+  "baseline": "code/eval/results/E4_20261213-1511",
+  "confirm_api": true
+ },
+ "run_ids": [
+  "E9-20261213-1649-r1"
+ ],
+ "variants": {},
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "escalation_model": "claude-sonnet-5-5",
+  "max_turns": 8,
+  "max_tokens": 16000,
+  "effort": null,
+  "server_fallbacks": false,
+  "version_rule": "strict",
+  "api_concurrency": 12,
+  "cli_concurrency": 3,
+  "cli_timeout_s": 300,
+  "cli_json_schema": true,
+  "few_shot": 0,
+  "media_descriptions": false
+ },
+ "cli_batch_cap": 30,
+ "git_commit": "2da19d6",
+ "code_dirty": false,
+ "prompt_sha256_12": {
+  "prompts/interpret.md": "090ff7dd3bd7",
+  "prompts/plan.md": "35e5e8b01e18",
+  "eval/prompts/judge.md": "cfb154ac9575"
+ }
+}
