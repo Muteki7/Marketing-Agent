@@ -82,4 +82,6 @@ code/
 evaluation/       evaluation.md, usage_report.md
 ```
 
+**Known limitation, deliberately deferred:** R1 has no way to honour a request-specific exception. The planned fix, typed exclusions and caps read by S2 that `allocate()` obeys, run as a variant against the E4 baseline, is designed in `schema_map/eval_plan.md` §0.7 but was not built before submission. Today a creative requirement in an ad-limit text excludes a pair only when S2 records it as a hard stop.
+
 `backends.py` also contains a CLI backend (`--backend cli`) used during development to run experiments on a personal Claude subscription. It is not used to produce `output.csv`, and `api` is the default.
