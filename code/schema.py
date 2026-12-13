@@ -466,7 +466,8 @@ class ComparisonEntry(BaseModel):
     model_config = ConfigDict(extra="allow")
     status: Literal["analyzed", "proposed"]
     comparison_id: str | None
-    arms: list[str]
+    arms: list[str] = Field(description="analyzed: the bare arm IDs from the case file, e.g. ['arm_01', 'arm_02'] "
+                                        "(describe arms in finding); proposed: short arm names")
     varied: list[str]
     held_fixed: list[str]
     finding: str | None = None

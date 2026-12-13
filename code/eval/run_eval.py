@@ -269,7 +269,8 @@ def rule_vs_baseline(exp: str, agg: dict, base: dict | None) -> tuple[str, list[
             for k in ("evidence_recall", "comparison_agree"):
                 bc, g = base["per_case"].get(c, {}).get(k), row.get(k)
                 if bc and g:
-                    inside = bc["min"] - 1e-9 <= g["mean"] <= bc["max"] + 1e-9
+                    # across_repeats rounds means to 4 decimals; E4's min/max are unrounded (E9 finding)
+                    inside = bc["min"] - 5e-5 <= g["mean"] <= bc["max"] + 5e-5
                     notes.append(f"{c}: api {k} {g['mean']} vs cli range [{bc['min']}, {bc['max']}]"
                                  + ("" if inside else "  <- outside"))
                     ok = ok and inside
@@ -470,8 +471,10 @@ def main(argv=None):
         notes = [str(runmod.usage_report(run_ids[0], n_requests=len(ids),
                                          judge_dir=runmod.CODE / "runs" / run_ids[0] / "judge")),
                  str(write_evaluation(run_ids[0]))]
-    else:                                            # E10: the user decides on these numbers
-        status, notes = "for the user's go/no-go decision", cost_projection(run_ids)
+    else:                                            # E10: held-out on the API; stands in for E8 (S-18)
+        s8, n8 = rule_vs_baseline("E8", agg, base)
+        status = f"held-out rule (E8's, via S-18): {s8}. The user decides go/no-go for E12"
+        notes = n8 + cost_projection(run_ids)
     payload = {"experiment": exp, "scores": scores, "across_repeats": agg}
     print(write_results(exp, rdir, cfg, payload, status, notes, "experimenter fills in"))
     print(f"{exp}: {status}")
