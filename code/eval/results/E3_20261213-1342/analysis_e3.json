@@ -1,0 +1,208 @@
+{
+ "dev10_model_only": {
+  "recall": 0.5635,
+  "precision": 0.8156,
+  "missed_by_kind": {
+   "case": 2,
+   "secondary-report": 34,
+   "outcome-report": 41,
+   "delivery": 12,
+   "scope": 2,
+   "ad": 1
+  }
+ },
+ "dev10_code_evidence_only": {
+  "recall": 0.8151,
+  "precision": 0.9909,
+  "missed_by_kind": {
+   "ab-test": 1,
+   "video-segment": 1,
+   "delivery": 22,
+   "scope": 7,
+   "ad": 3
+  }
+ },
+ "dev10_model_union_code_evidence": {
+  "recall": 0.9207,
+  "precision": 0.8731,
+  "missed_by_kind": {
+   "delivery": 12,
+   "ad": 1,
+   "scope": 1
+  }
+ },
+ "all37_code_evidence_only": {
+  "recall": 0.7986,
+  "precision": 0.9975,
+  "missed_by_kind": {
+   "ab-test": 2,
+   "video-segment": 4,
+   "delivery": 78,
+   "scope": 24,
+   "ad": 15,
+   "ad-limit": 4
+  }
+ },
+ "all37_code_plus_candidate_deliveries": {
+  "recall": 0.9005,
+  "precision": 0.8018,
+  "missed_by_kind": {
+   "ab-test": 2,
+   "video-segment": 4,
+   "delivery": 4,
+   "scope": 24,
+   "ad": 15,
+   "ad-limit": 4
+  }
+ },
+ "all37_code_plus_deliveries_and_scopes": {
+  "recall": 0.9393,
+  "precision": 0.806,
+  "missed_by_kind": {
+   "ab-test": 2,
+   "video-segment": 4,
+   "delivery": 4,
+   "ad": 15,
+   "ad-limit": 4
+  }
+ },
+ "dev10_counts_gen_vs_ref": {
+  "case_01": {
+   "creative": [
+    3,
+    1
+   ],
+   "comparisons": [
+    2,
+    2
+   ],
+   "s2_asks": [
+    "fund",
+    "test"
+   ]
+  },
+  "case_03": {
+   "creative": [
+    2,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_06": {
+   "creative": [
+    2,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_11": {
+   "creative": [
+    0,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_12": {
+   "creative": [
+    2,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_13": {
+   "creative": [
+    0,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_16": {
+   "creative": [
+    5,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_24": {
+   "creative": [
+    3,
+    0
+   ],
+   "comparisons": [
+    0,
+    0
+   ],
+   "s2_asks": [
+    "fund"
+   ]
+  },
+  "case_30": {
+   "creative": [
+    4,
+    1
+   ],
+   "comparisons": [
+    1,
+    1
+   ],
+   "s2_asks": [
+    "fund",
+    "test"
+   ]
+  },
+  "case_636": {
+   "creative": [
+    2,
+    1
+   ],
+   "comparisons": [
+    1,
+    1
+   ],
+   "s2_asks": [
+    "fund",
+    "test"
+   ]
+  }
+ },
+ "all37_reference_cooccurrence": {
+  "creative=True,comparison=True": 7,
+  "creative=False,comparison=False": 30
+ }
+}

@@ -1,0 +1,1818 @@
+{
+ "experiment": "E4",
+ "scores": [
+  {
+   "run_id": "E4-20261213-1511-r1",
+   "per_case": {
+    "case_01": {
+     "outcome_label": "accepted_after_retry",
+     "interpret_label": "accepted",
+     "violations_first_submit": 1,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 4,
+     "s3_turns": 3,
+     "tool_calls": 3,
+     "seconds": 78.3,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.7222222222222222,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_03": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted_after_retry",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 49.2,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.92,
+     "evidence_precision": 0.9583333333333334,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0
+    },
+    "case_06": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 41.6,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.9130434782608695,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_11": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 2,
+     "seconds": 46.1,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9090909090909091,
+     "evidence_precision": 0.9090909090909091,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_12": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": true,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 38.8,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9047619047619048,
+     "evidence_precision": 0.9047619047619048,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 4,
+     "judge_verdict": "pass"
+    },
+    "case_13": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 38.3,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9047619047619048,
+     "evidence_precision": 0.8636363636363636,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_16": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 36.4,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8695652173913043,
+     "evidence_precision": 0.9523809523809523,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 4,
+     "judge_verdict": "pass"
+    },
+    "case_24": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 39.4,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8636363636363636,
+     "evidence_precision": 1.0,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 4,
+     "judge_decision": 4,
+     "judge_verdict": "pass"
+    },
+    "case_30": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 50.2,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.92,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 1,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_636": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 44.0,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.9090909090909091,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    }
+   },
+   "summary": {
+    "pair_f1": 1.0,
+    "amount_err": 0.0,
+    "unalloc_err": 0.0,
+    "metric_agree": 1.0,
+    "evidence_recall": 0.9372,
+    "evidence_precision": 0.9053,
+    "comparison_agree": 1.0,
+    "creative_count_delta": 0.1,
+    "violations_first_submit": 0.1,
+    "harness_errors": 0.0,
+    "cli_parse_failures": 0.0,
+    "model_calls": 2.4,
+    "s3_turns": 1.3,
+    "tool_calls": 1.3,
+    "seconds": 46.23,
+    "input_tokens": null,
+    "output_tokens": null,
+    "outcome_labels": {
+     "accepted_after_retry": 1,
+     "accepted": 9
+    },
+    "cases": 10,
+    "rows_valid": 10,
+    "harness_fallbacks": 0,
+    "value_source_ok": "1/1",
+    "judge_evidence": 4.6667,
+    "judge_reasoning": 3.8889,
+    "judge_decision": 4.5556
+   }
+  },
+  {
+   "run_id": "E4-20261213-1511-r2",
+   "per_case": {
+    "case_01": {
+     "outcome_label": "accepted_after_retry",
+     "interpret_label": "accepted",
+     "violations_first_submit": 1,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 4,
+     "s3_turns": 3,
+     "tool_calls": 4,
+     "seconds": 81.1,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.8125,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_03": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 2,
+     "seconds": 49.4,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.9615384615384616,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 4,
+     "judge_decision": 4,
+     "judge_verdict": "pass"
+    },
+    "case_06": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 34.1,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.875,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_11": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 32.1,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8636363636363636,
+     "evidence_precision": 1.0,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_12": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": true,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 53.1,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8571428571428571,
+     "evidence_precision": 0.9473684210526315,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_13": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 35.0,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9523809523809523,
+     "evidence_precision": 0.8695652173913043,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 5,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_16": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 32.4,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8695652173913043,
+     "evidence_precision": 0.9523809523809523,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 3,
+     "judge_verdict": "weak"
+    },
+    "case_24": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 48.8,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8181818181818182,
+     "evidence_precision": 0.9473684210526315,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_30": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 3,
+     "seconds": 52.5,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8695652173913043,
+     "evidence_precision": 0.8695652173913043,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_636": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 2,
+     "seconds": 56.6,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.7,
+     "evidence_precision": 0.875,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 4,
+     "judge_verdict": "pass"
+    }
+   },
+   "summary": {
+    "pair_f1": 1.0,
+    "amount_err": 0.0,
+    "unalloc_err": 0.0,
+    "metric_agree": 1.0,
+    "evidence_recall": 0.893,
+    "evidence_precision": 0.911,
+    "comparison_agree": 1.0,
+    "creative_count_delta": 0.0,
+    "violations_first_submit": 0.1,
+    "harness_errors": 0.0,
+    "cli_parse_failures": 0.0,
+    "model_calls": 2.5,
+    "s3_turns": 1.5,
+    "tool_calls": 1.7,
+    "seconds": 47.51,
+    "input_tokens": null,
+    "output_tokens": null,
+    "outcome_labels": {
+     "accepted_after_retry": 1,
+     "accepted": 9
+    },
+    "cases": 10,
+    "rows_valid": 10,
+    "harness_fallbacks": 0,
+    "value_source_ok": "1/1",
+    "judge_evidence": 4.6,
+    "judge_reasoning": 3.6,
+    "judge_decision": 4.2
+   }
+  },
+  {
+   "run_id": "E4-20261213-1511-r3",
+   "per_case": {
+    "case_01": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 3,
+     "seconds": 68.2,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9230769230769231,
+     "evidence_precision": 0.7058823529411765,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 1,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_03": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 35.5,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.96,
+     "evidence_precision": 0.96,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_06": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 46.7,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.9130434782608695,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_11": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 36.2,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8636363636363636,
+     "evidence_precision": 0.95,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 3,
+     "judge_reasoning": 2,
+     "judge_decision": 4,
+     "judge_verdict": "fail"
+    },
+    "case_12": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": true,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 28.1,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9047619047619048,
+     "evidence_precision": 1.0,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_13": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 28.7,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.9047619047619048,
+     "evidence_precision": 0.8636363636363636,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_16": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 1,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 1,
+     "seconds": 60.6,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8695652173913043,
+     "evidence_precision": 0.9523809523809523,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_24": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 27.9,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.8181818181818182,
+     "evidence_precision": 0.9473684210526315,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 5,
+     "judge_reasoning": 4,
+     "judge_decision": 5,
+     "judge_verdict": "pass"
+    },
+    "case_30": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 2,
+     "s3_turns": 1,
+     "tool_calls": 1,
+     "seconds": 52.4,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 1.0,
+     "evidence_precision": 0.8846153846153846,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 3,
+     "judge_decision": 4,
+     "judge_verdict": "weak"
+    },
+    "case_636": {
+     "outcome_label": "accepted",
+     "interpret_label": "accepted",
+     "violations_first_submit": 0,
+     "harness_errors": 0,
+     "harness_fallback": false,
+     "cli_parse_failures": 0,
+     "row_valid": true,
+     "value_source_ok": null,
+     "model_calls": 3,
+     "s3_turns": 2,
+     "tool_calls": 4,
+     "seconds": 58.9,
+     "input_tokens": null,
+     "output_tokens": null,
+     "pair_f1": 1.0,
+     "amount_err": 0.0,
+     "unalloc_err": 0.0,
+     "metric_agree": 1.0,
+     "evidence_recall": 0.7,
+     "evidence_precision": 0.7,
+     "comparison_agree": 1.0,
+     "creative_count_delta": 0,
+     "judge_evidence": 4,
+     "judge_reasoning": 4,
+     "judge_decision": 4,
+     "judge_verdict": "pass"
+    }
+   },
+   "summary": {
+    "pair_f1": 1.0,
+    "amount_err": 0.0,
+    "unalloc_err": 0.0,
+    "metric_agree": 1.0,
+    "evidence_recall": 0.8944,
+    "evidence_precision": 0.8877,
+    "comparison_agree": 1.0,
+    "creative_count_delta": 0.1,
+    "violations_first_submit": 0.0,
+    "harness_errors": 0.0,
+    "cli_parse_failures": 0.1,
+    "model_calls": 2.3,
+    "s3_turns": 1.3,
+    "tool_calls": 1.5,
+    "seconds": 44.32,
+    "input_tokens": null,
+    "output_tokens": null,
+    "outcome_labels": {
+     "accepted": 10
+    },
+    "cases": 10,
+    "rows_valid": 10,
+    "harness_fallbacks": 0,
+    "value_source_ok": "1/1",
+    "judge_evidence": 4.4,
+    "judge_reasoning": 3.5,
+    "judge_decision": 4.5
+   }
+  }
+ ],
+ "across_repeats": {
+  "repeats": 3,
+  "metrics": {
+   "pair_f1": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "spread": 0.0
+   },
+   "amount_err": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "spread": 0.0
+   },
+   "unalloc_err": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "spread": 0.0
+   },
+   "metric_agree": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "spread": 0.0
+   },
+   "evidence_recall": {
+    "mean": 0.9082,
+    "min": 0.893,
+    "max": 0.9372,
+    "spread": 0.0442
+   },
+   "comparison_agree": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "spread": 0.0
+   },
+   "violations_first_submit": {
+    "mean": 0.0667,
+    "min": 0.0,
+    "max": 0.1,
+    "spread": 0.1
+   },
+   "harness_errors": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "spread": 0.0
+   },
+   "cli_parse_failures": {
+    "mean": 0.0333,
+    "min": 0.0,
+    "max": 0.1,
+    "spread": 0.1
+   },
+   "judge_evidence": {
+    "mean": 4.5556,
+    "min": 4.4,
+    "max": 4.6667,
+    "spread": 0.2667
+   },
+   "judge_reasoning": {
+    "mean": 3.663,
+    "min": 3.5,
+    "max": 3.8889,
+    "spread": 0.3889
+   },
+   "judge_decision": {
+    "mean": 4.4185,
+    "min": 4.2,
+    "max": 4.5556,
+    "spread": 0.3556
+   },
+   "model_calls": {
+    "mean": 2.4,
+    "min": 2.3,
+    "max": 2.5,
+    "spread": 0.2
+   },
+   "s3_turns": {
+    "mean": 1.3667,
+    "min": 1.3,
+    "max": 1.5,
+    "spread": 0.2
+   },
+   "tool_calls": {
+    "mean": 1.5,
+    "min": 1.3,
+    "max": 1.7,
+    "spread": 0.4
+   },
+   "seconds": {
+    "mean": 46.02,
+    "min": 44.32,
+    "max": 47.51,
+    "spread": 3.19
+   }
+  },
+  "per_case": {
+   "case_01": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.9744,
+     "min": 0.9230769230769231,
+     "max": 1.0
+    },
+    "evidence_precision": {
+     "mean": 0.7469,
+     "min": 0.7058823529411765,
+     "max": 0.8125
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.3333,
+     "min": 0,
+     "max": 1
+    },
+    "violations_first_submit": {
+     "mean": 0.6667,
+     "min": 0,
+     "max": 1
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 3.6667,
+     "min": 3,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "labels": [
+     "accepted_after_retry",
+     "accepted_after_retry",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_03": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.96,
+     "min": 0.92,
+     "max": 1.0
+    },
+    "evidence_precision": {
+     "mean": 0.96,
+     "min": 0.9583333333333334,
+     "max": 0.9615384615384616
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.0,
+     "min": 4,
+     "max": 4
+    },
+    "judge_reasoning": {
+     "mean": 3.5,
+     "min": 3,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.0,
+     "min": 4,
+     "max": 4
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_06": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_precision": {
+     "mean": 0.9004,
+     "min": 0.875,
+     "max": 0.9130434782608695
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.0,
+     "min": 4,
+     "max": 4
+    },
+    "judge_reasoning": {
+     "mean": 3.3333,
+     "min": 3,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.3333,
+     "min": 4,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_11": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.8788,
+     "min": 0.8636363636363636,
+     "max": 0.9090909090909091
+    },
+    "evidence_precision": {
+     "mean": 0.953,
+     "min": 0.9090909090909091,
+     "max": 1.0
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.3333,
+     "min": 3,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 3.3333,
+     "min": 2,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_12": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.8889,
+     "min": 0.8571428571428571,
+     "max": 0.9047619047619048
+    },
+    "evidence_precision": {
+     "mean": 0.9507,
+     "min": 0.9047619047619048,
+     "max": 1.0
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 5.0,
+     "min": 5,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 3.6667,
+     "min": 3,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.3333,
+     "min": 4,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     true,
+     true,
+     true
+    ]
+   },
+   "case_13": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.9206,
+     "min": 0.9047619047619048,
+     "max": 0.9523809523809523
+    },
+    "evidence_precision": {
+     "mean": 0.8656,
+     "min": 0.8636363636363636,
+     "max": 0.8695652173913043
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 5.0,
+     "min": 5,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 4.3333,
+     "min": 4,
+     "max": 5
+    },
+    "judge_decision": {
+     "mean": 5.0,
+     "min": 5,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_16": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.8696,
+     "min": 0.8695652173913043,
+     "max": 0.8695652173913043
+    },
+    "evidence_precision": {
+     "mean": 0.9524,
+     "min": 0.9523809523809523,
+     "max": 0.9523809523809523
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 3.6667,
+     "min": 3,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.0,
+     "min": 3,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_24": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.8333,
+     "min": 0.8181818181818182,
+     "max": 0.8636363636363636
+    },
+    "evidence_precision": {
+     "mean": 0.9649,
+     "min": 0.9473684210526315,
+     "max": 1.0
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 4.0,
+     "min": 4,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_30": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.9565,
+     "min": 0.8695652173913043,
+     "max": 1.0
+    },
+    "evidence_precision": {
+     "mean": 0.8914,
+     "min": 0.8695652173913043,
+     "max": 0.92
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.3333,
+     "min": 0,
+     "max": 1
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.3333,
+     "min": 4,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 3.0,
+     "min": 3,
+     "max": 3
+    },
+    "judge_decision": {
+     "mean": 4.0,
+     "min": 4,
+     "max": 4
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   },
+   "case_636": {
+    "pair_f1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "amount_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unalloc_err": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "metric_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "evidence_recall": {
+     "mean": 0.8,
+     "min": 0.7,
+     "max": 1.0
+    },
+    "evidence_precision": {
+     "mean": 0.828,
+     "min": 0.7,
+     "max": 0.9090909090909091
+    },
+    "comparison_agree": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "creative_count_delta": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "violations_first_submit": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "harness_errors": {
+     "mean": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "judge_evidence": {
+     "mean": 4.6667,
+     "min": 4,
+     "max": 5
+    },
+    "judge_reasoning": {
+     "mean": 4.0,
+     "min": 4,
+     "max": 4
+    },
+    "judge_decision": {
+     "mean": 4.3333,
+     "min": 4,
+     "max": 5
+    },
+    "labels": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "value_source_ok": [
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ }
+}

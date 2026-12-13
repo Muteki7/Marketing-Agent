@@ -103,6 +103,22 @@ class GateAndMerge(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_code_citations_are_merged_and_model_detail_wins(self):
+        """S-10 (E3): every candidate's reports and the caps behind the amounts are added to the model's citations."""
+        from schema import EvidenceRef
+        ctx = context("case_01")
+        body = PlanBody.model_validate(sample_plan("case_01").model_dump(mode="json", exclude_unset=True))
+        body = body.model_copy(update={"evidence_refs": [
+            EvidenceRef(source_id="ab-test_01", detail="model: Boston video vs text"),
+            EvidenceRef(source_id="outcome-report_02", detail="model: 12 Boston video orders")]})
+        plan = complete_plan(body, ctx)
+        refs = {e.source_id: e.detail for e in plan.evidence_refs}
+        self.assertEqual(refs["outcome-report_02"], "model: 12 Boston video orders")   # model's wording kept
+        self.assertTrue({"case_01", "ab-test_01", "outcome-report_08", "secondary-report_04", "scope_29",
+                         "ad-limit_01"} <= set(refs))
+        self.assertEqual(len(refs), len(plan.evidence_refs))                             # no duplicates
+        self.assertEqual(check_plan(plan, ctx), [])
+
     def test_s3_message_carries_the_allocation(self):
         msg = plan_user_message(context("case_636"))
         self.assertIn("# Allocation (computed by code; final.", msg)

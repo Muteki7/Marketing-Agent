@@ -1,0 +1,529 @@
+{
+ "metrics_not_in_harness_summary": {
+  "evidence_precision": {
+   "per_run": [
+    0.9053,
+    0.911,
+    0.8877
+   ],
+   "mean": 0.9013,
+   "min": 0.8877,
+   "max": 0.911,
+   "spread": 0.0233
+  },
+  "creative_count_delta": {
+   "per_run": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "mean": 0.0667,
+   "min": 0.0,
+   "max": 0.1,
+   "spread": 0.1
+  }
+ },
+ "creative_and_comparison_counts": {
+  "case_01": {
+   "ref_creative": 1,
+   "ref_comparisons": 2,
+   "gen_creative": [
+    1,
+    1,
+    2
+   ],
+   "gen_comparisons": [
+    2,
+    2,
+    2
+   ],
+   "asks": [
+    [
+     "fund",
+     "test"
+    ],
+    [
+     "fund",
+     "test"
+    ],
+    [
+     "fund",
+     "test"
+    ]
+   ]
+  },
+  "case_03": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_06": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_11": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_12": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_13": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_16": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_24": {
+   "ref_creative": 0,
+   "ref_comparisons": 0,
+   "gen_creative": [
+    0,
+    0,
+    0
+   ],
+   "gen_comparisons": [
+    0,
+    0,
+    0
+   ],
+   "asks": [
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ],
+    [
+     "fund"
+    ]
+   ]
+  },
+  "case_30": {
+   "ref_creative": 1,
+   "ref_comparisons": 1,
+   "gen_creative": [
+    2,
+    1,
+    1
+   ],
+   "gen_comparisons": [
+    1,
+    1,
+    1
+   ],
+   "asks": [
+    [
+     "fund",
+     "test"
+    ],
+    [
+     "fund",
+     "test"
+    ],
+    [
+     "fund",
+     "test"
+    ]
+   ]
+  },
+  "case_636": {
+   "ref_creative": 1,
+   "ref_comparisons": 1,
+   "gen_creative": [
+    1,
+    1,
+    1
+   ],
+   "gen_comparisons": [
+    1,
+    1,
+    1
+   ],
+   "asks": [
+    [
+     "fund",
+     "test"
+    ],
+    [
+     "fund",
+     "test"
+    ],
+    [
+     "fund",
+     "test"
+    ]
+   ]
+  }
+ },
+ "creative_totals": {
+  "generated_over_3_repeats": 11,
+  "reference_x3": 9
+ },
+ "judge_E_R_D_by_case": {
+  "case_01": [
+   "5/4/5 pass",
+   "4/3/4 weak",
+   "5/4/5 pass"
+  ],
+  "case_03": [
+   null,
+   "4/4/4 pass",
+   "4/3/4 weak"
+  ],
+  "case_06": [
+   "4/4/5 pass",
+   "4/3/4 weak",
+   "4/3/4 weak"
+  ],
+  "case_11": [
+   "5/4/5 pass",
+   "5/4/5 pass",
+   "3/2/4 fail"
+  ],
+  "case_12": [
+   "5/4/4 pass",
+   "5/3/4 weak",
+   "5/4/5 pass"
+  ],
+  "case_13": [
+   "5/4/5 pass",
+   "5/5/5 pass",
+   "5/4/5 pass"
+  ],
+  "case_16": [
+   "5/4/4 pass",
+   "4/3/3 weak",
+   "5/4/5 pass"
+  ],
+  "case_24": [
+   "4/4/4 pass",
+   "5/4/5 pass",
+   "5/4/5 pass"
+  ],
+  "case_30": [
+   "4/3/4 weak",
+   "5/3/4 weak",
+   "4/3/4 weak"
+  ],
+  "case_636": [
+   "5/4/5 pass",
+   "5/4/4 pass",
+   "4/4/4 pass"
+  ]
+ },
+ "judge_verdict_counts": {
+  "pass": 19,
+  "weak": 9,
+  "no verdict": 1,
+  "fail": 1
+ },
+ "judge_reasoning_mean_by_case": {
+  "case_01": 3.6667,
+  "case_03": 3.5,
+  "case_06": 3.3333,
+  "case_11": 3.3333,
+  "case_12": 3.6667,
+  "case_13": 4.3333,
+  "case_16": 3.6667,
+  "case_24": 4.0,
+  "case_30": 3.0,
+  "case_636": 4.0
+ },
+ "judge_nonpass": [
+  {
+   "run": "r1",
+   "case": "case_03",
+   "verdict": null,
+   "scores": null,
+   "reasoning_reason": null,
+   "decision_reason": null
+  },
+  {
+   "run": "r1",
+   "case": "case_30",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "reasoning_reason": "The rationale says the funded ads have 'the lowest confirmed cost per review in their scope,' which ignores ad_135@scope_27 at $3.88, cheaper than ad_137's $3.93 though it fails the limit. The comparison's arm A is not tied to a specific delivery, and arm B's timing line duplicates ad_136's existing copy. The decision rule benchmarks B against ad_137's $3.93 rather than its own control.",
+   "decision_reason": "Funds only confirmed pairs under the 16% limit within scope caps ($71 and $81) and leaves $36 unallocated. However, the proposed test has estimated_cost_usd null, fits_deadline false, and no scope with room, so the plan does not say which placement would carry it. The rationale does state what would change the decision."
+  },
+  {
+   "run": "r2",
+   "case": "case_01",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "reasoning_reason": "The comparison findings report both arms on both metrics and credit only the attachment, but the test block leaves estimated_cost_usd, fits_budget and fits_deadline as null even though the request gives a $180 budget and a 2026-06-07 deadline. It also calls the $15 'test budget' while stating that its 48-hour and 7-day windows cannot settle by the deadline, and it does not say how $15 is split across arms.",
+   "decision_reason": "Funds only confirmed placements within the 10% uninstall limit: $110 to ad_13@scope_29 (3.33%) and $55 to ad_12@scope_110 (4%, capped). It excludes Boston video (12%) and the pending Seattle text, and the decision_rule states what would change the plan."
+  },
+  {
+   "run": "r2",
+   "case": "case_06",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "reasoning_reason": "Both arms of the secondary metric are reported per pair, but the rationale says 'I did not compute a pooled figure', so the single US+Canada cost per download the question asks for (105 USD / 37 downloads) is missing, and the form-submission contrast is asserted without any data.",
+   "decision_reason": "Funds ad_27 in scope_02 ($74, US cap) and scope_104 ($86, remaining budget under the $95 cap), totalling $160 with nothing left unallocated, and the rationale explains why the pending ad_24@scope_104 and ad_25@scope_02 rows cannot displace the proven ad."
+  },
+  {
+   "run": "r2",
+   "case": "case_12",
+   "verdict": "weak",
+   "scores": [
+    5,
+    3,
+    4
+   ],
+   "reasoning_reason": "The rationale says ad_53 wins and explains the funded and excluded pairs, but it never states net contribution per dollar of spend for the bookable winners (for example 329/61 and 343/73) and never states the reservation order for the buyer. It also implies that the pending ad_52 result could change the plan, though its per-dollar value (266/72 and 232/80) is below ad_53's and would not displace it.",
+   "decision_reason": "The full $125 goes to ad_53 at $75 in scope_101 and $50 in scope_46, both within the scope caps and the budget. Only pairs with confirmed return rates at or under 13% are funded, and the 0 unallocated budget and the net-value objective fit the request. The pending ad_52 is left unfunded, which is correct."
+  },
+  {
+   "run": "r2",
+   "case": "case_16",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    3
+   ],
+   "reasoning_reason": "The rationale says a Dec 18 pass 'would not change the funded amounts unless a scope cap is raised', but the $45 left in scope_93 after the $30 top-up could fund the pending ad_67@scope_93 (4.0 primary) instead of ad_70 (6.64), so that claim does not follow from the case file.",
+   "decision_reason": "The plan funds only confirmed, secondary-passing placements and leaves $36 unallocated, but it commits the London $45 to the costliest proven option rather than holding it for the pending cheaper ad_67@scope_93, and it does not say what a pending result would change."
+  },
+  {
+   "run": "r2",
+   "case": "case_30",
+   "verdict": "weak",
+   "scores": [
+    5,
+    3,
+    4
+   ],
+   "reasoning_reason": "The proposed comparison has estimated_cost_usd and fits_budget both null, so cost is not addressed, and the video-segment CTA-click evidence behind the timing line does not show when developers should run tests.",
+   "decision_reason": "Allocations match the caps ($71 and $81), $36 stays unallocated as the rule requires, and the rationale names the pending results that would change the plan; the test is admitted not to fit the 2026-10-24 deadline, though the $36 is not tied to a costed test."
+  },
+  {
+   "run": "r3",
+   "case": "case_03",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "reasoning_reason": "Both arms are reported on primary and secondary metrics and the pass/fail calls match the records, but the rationale dismisses the late-order tolerance question as 'not a funding input' instead of computing the largest tolerable late count for the top Chicago creative.",
+   "decision_reason": "Funds only ad_06 at scope_76 ($73, the confirmed pair under the 6% limit), respects the $73 cap, leaves $112 unallocated, correctly skips the closed Twin Cities scope and the pending ad_11 pairs, and explains that settling ad_11 would not change the allocation."
+  },
+  {
+   "run": "r3",
+   "case": "case_06",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "reasoning_reason": "The pooled $105 / 37 = about $2.84 figure follows from the copied counts and the plan discloses that deduplication was not verified; however, it cannot explain the form-submission contrast (it says no such data exists), and the '600x600' image detail in evidence_refs is not supported by the creative pass.",
+   "decision_reason": "Funds only ad_27 in the two placements whose secondary is confirmed at or under 7% (5.26% and 5%), stays within each cap ($74 of $74, $86 of $95), and allocates the full $160; the rationale, however, never states what result would change the split."
+  },
+  {
+   "run": "r3",
+   "case": "case_11",
+   "verdict": "fail",
+   "scores": [
+    3,
+    2,
+    4
+   ],
+   "reasoning_reason": "The rationale says the pp gap 'cannot be computed because the case file gives no delivery-success rate' for the volume leader, which is false: ad_48@scope_17 has 80.0% confirmed (20 of 25), so the gap is 12 pp.",
+   "decision_reason": "The funded pairs match the reference (ad_47 in scope_17 at 78, ad_48 in scope_96 at 66), both meet the 92% floor, scope caps are respected, and the pending ad_46 is correctly held back with a rule for what would change the plan."
+  },
+  {
+   "run": "r3",
+   "case": "case_30",
+   "verdict": "weak",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "reasoning_reason": "The timing-line test is well sourced from the ad_136 copy line and has a two-metric rule, but its placement is never named and the rule benchmarks against ad_137@scope_27 cost while the rationale says the test cannot finish before the deadline, so the rule cannot be applied as written.",
+   "decision_reason": "Funds only proven ads inside the 16% limit (ad_135@scope_71 at $71, ad_137@scope_27 at $81), respects both scope caps, and leaves $36 unallocated rather than spending it on a test with no open placement."
+  }
+ ],
+ "protocol_events": {
+  "case:S2:parse_error": 1,
+  "case:S2:unwrapped": 9,
+  "case:S3:parse_error": 1,
+  "case:S3:unwrapped": 2,
+  "judge:JUDGE:parse_error": 3,
+  "judge:JUDGE:unwrapped": 11
+ },
+ "parse_error_detail": [
+  "E4-20261213-1511-r1 case case_03 S2 turn 1: reply did not match the protocol: no JSON object in the reply",
+  "E4-20261213-1511-r1 judge case_03 JUDGE turn 2: reply did not match the protocol: no JSON object in the reply",
+  "E4-20261213-1511-r3 case case_16 S3 turn 1: reply did not match the protocol: Expecting ',' delimiter: line 1 column 5669 (char 5668)",
+  "E4-20261213-1511-r3 judge case_01 JUDGE turn 1: reply did not match the protocol: no JSON object in the reply",
+  "E4-20261213-1511-r3 judge case_16 JUDGE turn 1: reply did not match the protocol: no JSON object in the reply"
+ ],
+ "counted_cli_parse_failures": {
+  "E4-20261213-1511-r1": {},
+  "E4-20261213-1511-r2": {},
+  "E4-20261213-1511-r3": {
+   "case_16": 1
+  }
+ },
+ "violations": [
+  "E4-20261213-1511-r1 case_01 attempt 1: P8 comparisons[0] arms: found arm_01 (Boston video, ad_13), arm_02 (Boston text, ad_12); allowed arm IDs of ab-test_01: arm_01, arm_02",
+  "E4-20261213-1511-r2 case_01 attempt 1: P8 comparisons[0] arms: found arm_01 (ad_13 video, control), arm_02 (ad_12 text, treatment); allowed arm IDs of ab-test_01: arm_01, arm_02"
+ ],
+ "usage": {
+  "case_calls": 72,
+  "case_input_tokens": 474,
+  "case_output_tokens": 326074,
+  "case_cache_read_input_tokens": 1475812,
+  "case_cache_creation_input_tokens": 606692,
+  "judge_calls": 36,
+  "judge_input_tokens": 206,
+  "judge_output_tokens": 103290,
+  "judge_cache_read_input_tokens": 665608,
+  "judge_cache_creation_input_tokens": 575693
+ }
+}

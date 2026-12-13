@@ -14,6 +14,7 @@ query is parameterized by IDs and the case's as_of. Rules applied here:
 from __future__ import annotations
 
 import csv
+import os
 import re
 import sqlite3
 import struct
@@ -29,7 +30,7 @@ from schema import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "dataset"
+DATASET = Path(os.environ.get("ORCH_DATASET") or ROOT / "dataset")   # ORCH_DATASET overrides the location
 
 DBS = {  # alias -> table/file name
     "cs": "case_scopes", "dr": "delivery_report", "ad": "ads", "al": "ad_limits",

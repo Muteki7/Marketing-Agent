@@ -25,7 +25,7 @@ if str(CODE) not in sys.path:
     sys.path.insert(0, str(CODE))
 
 from backends import ApiBackend, BackendError, CliBackend, RefusalError, UsageLimitError  # noqa: E402
-from db import DB, apply_stated_values, build_case_file, build_context, default_db  # noqa: E402
+from db import DATASET, DB, apply_stated_values, build_case_file, build_context, default_db  # noqa: E402
 from loop import MAX_TURNS, Recorder, run_interpret, run_plan_step  # noqa: E402
 from policy import fallback_row  # noqa: E402
 from schema import OUTPUT_COLUMNS  # noqa: E402
@@ -44,7 +44,7 @@ SETTINGS = {
     "server_fallbacks": False,          # off: Haiku 5.5 has none, and Sonnet's "default" routing could pick a model
                                         # above the Sonnet 5.5 ceiling. Refusals escalate client-side instead.
     "version_rule": "strict",           # D7
-    "api_concurrency": 4,
+    "api_concurrency": 12,              # wall time only; the same calls cost the same. 429s are retried by the SDK.
     "cli_concurrency": 3,               # §11.5: 3-4 processes
     "cli_timeout_s": 300,
     "cli_json_schema": True,            # setup check 2026-12-13 (CLI 2.1.346): --json-schema returns structured_output
@@ -89,7 +89,7 @@ def few_shot_examples(case_id: str, k: int, db: DB) -> list[str]:
     if k <= 0:
         return []
     req = db.requests[case_id]
-    with open(ROOT / "dataset" / "sample_output.csv", encoding="utf-8", newline="") as fh:
+    with open(DATASET / "sample_output.csv", encoding="utf-8", newline="") as fh:
         plans = {r["case_id"]: r for r in csv.DictReader(fh)}
     pool = [c for c in FEW_SHOT_POOL if c != case_id]
     score = lambda c: 2 * (db.requests[c].objective == req.objective) + (db.requests[c].success_event == req.success_event)  # noqa: E731
@@ -194,7 +194,7 @@ def _run_case_once(case_id: str, backend, rec, db: DB) -> CaseResult:
 # ------------------------------------------------------------------------------------------------
 
 def request_ids(set_name: str) -> list[str]:
-    with open(ROOT / "dataset" / REQUEST_SETS[set_name], encoding="utf-8", newline="") as fh:
+    with open(DATASET / REQUEST_SETS[set_name], encoding="utf-8", newline="") as fh:
         return [r["case_id"] for r in csv.DictReader(fh)]
 
 

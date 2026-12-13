@@ -71,11 +71,12 @@ class Guards(unittest.TestCase):
             run_eval.check_guards("E10", "cli", 12, 0, confirm_api=True)
 
     def test_cli_cap(self):
-        run_eval.check_guards("E3", "cli", 15, 0, confirm_api=False)
+        self.assertEqual(run_eval.CLI_BATCH_CAP, 30)                                # raised after E3 (E-D4)
+        run_eval.check_guards("E4", "cli", 30, 0, confirm_api=False)                # dev10 x 3
         with self.assertRaises(run_eval.Refused):
-            run_eval.check_guards("E4", "cli", 30, 0, confirm_api=False)            # cap is 15 until the user raises it
+            run_eval.check_guards("E4", "cli", 31, 0, confirm_api=False)
         with self.assertRaises(run_eval.Refused):
-            run_eval.check_guards("E3", "cli", 10, 16, confirm_api=False)           # judge calls too
+            run_eval.check_guards("E3", "cli", 10, 31, confirm_api=False)           # judge calls too
 
     def test_variants(self):
         self.assertEqual(run_eval.parse_variants(["few_shot=on", "max_turns=6"]), {"few_shot": 2, "max_turns": 6})
@@ -91,6 +92,41 @@ class Guards(unittest.TestCase):
     def test_models_restricted(self):
         with self.assertRaises(ValueError):
             runmod.make_backend("api", "claude-opus-5-5")
+
+
+class RewrittenRules(unittest.TestCase):
+    """S-13: E6, E8 and E9 use evidence_recall / comparison_agree / judge_reasoning, not the saturated pair_f1."""
+
+    def agg(self, rec, judge=None, per_case=None):
+        m = {"evidence_recall": {"mean": rec, "min": rec, "max": rec, "spread": 0.0},
+             "comparison_agree": {"mean": 1.0, "min": 1.0, "max": 1.0, "spread": 0.0},
+             "violations_first_submit": {"mean": 0.0, "min": 0, "max": 0, "spread": 0.0},
+             "pair_f1": {"mean": 1.0, "min": 1.0, "max": 1.0, "spread": 0.0}}
+        if judge is not None:
+            m["judge_reasoning"] = {"mean": judge, "min": judge, "max": judge, "spread": 0.0}
+        return {"metrics": m, "per_case": per_case or {}}
+
+    def test_e6(self):
+        base = self.agg(0.90, judge=3.5)
+        base["metrics"]["evidence_recall"]["spread"] = 0.02
+        self.assertEqual(run_eval.rule_vs_baseline("E6", self.agg(0.95, judge=3.5), base)[0], "adopt")
+        self.assertTrue(run_eval.rule_vs_baseline("E6", self.agg(0.91, judge=3.5), base)[0].startswith("do not"))
+
+    def test_e8(self):
+        base = self.agg(0.90)
+        base["metrics"]["evidence_recall"]["spread"] = 0.03
+        self.assertEqual(run_eval.rule_vs_baseline("E8", self.agg(0.88), base)[0], "pass")
+        self.assertTrue(run_eval.rule_vs_baseline("E8", self.agg(0.80), base)[0].startswith("fail"))
+
+    def test_e9(self):
+        row = lambda r: {"evidence_recall": {"mean": r, "min": r, "max": r},  # noqa: E731
+                         "comparison_agree": {"mean": 1.0, "min": 1.0, "max": 1.0}, "labels": ["accepted"]}
+        base = self.agg(0.9, per_case={"case_01": {"evidence_recall": {"mean": 0.9, "min": 0.85, "max": 0.95},
+                                                   "comparison_agree": {"mean": 1.0, "min": 1.0, "max": 1.0}}})
+        self.assertEqual(run_eval.rule_vs_baseline("E9", self.agg(0.9, per_case={"case_01": row(0.9)}), base)[0],
+                         "pass")
+        self.assertTrue(run_eval.rule_vs_baseline("E9", self.agg(0.7, per_case={"case_01": row(0.7)}),
+                                                  base)[0].startswith("fail"))
 
 
 class ReferenceBackend:

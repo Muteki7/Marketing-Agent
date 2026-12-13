@@ -38,7 +38,7 @@ from eval.rundata import load_run  # noqa: E402
 from eval.score_t1 import REFERENCE_METRICS, INVARIANT_METRICS, score_run  # noqa: E402
 from eval.sets import resolve  # noqa: E402
 
-CLI_BATCH_CAP = 15            # E-D4. Raise to 30 only after the user confirms the session limit held (after E3).
+CLI_BATCH_CAP = 30            # E-D4: raised from 15 on 2026-12-13 after E3; the user confirmed the session limit held.
 RESULTS = CODE / "eval" / "results"
 EXPERIMENTS = {"E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10", "E11", "E12"}
 API_EXPERIMENTS = {"E9", "E10", "E11", "E12"}
@@ -236,31 +236,43 @@ def rule_vs_baseline(exp: str, agg: dict, base: dict | None) -> tuple[str, list[
         notes.append(f"{k}: {m} vs baseline {b} (baseline spread {spread})")
         return diff > spread
 
+    # E6, E8 and E9 rules rewritten 2026-12-13 before any of them ran (eval_plan S-13): with code computing the
+    # allocation (S-7) and exact metric copies (S-8), pair_f1, amount_err and metric_agree are always 1.0 on the
+    # labelled sets, so the rules now use the metrics that still measure the model.
     if exp == "E6":
-        better = [beats("pair_f1"), beats("metric_agree")]
+        better = [beats("evidence_recall"), beats("judge_reasoning")]
         vfs, vfs_b = _m(agg, "violations_first_submit"), _m(base, "violations_first_submit")
         worse = vfs is not None and vfs_b is not None and vfs > vfs_b
         notes.append(f"violations_first_submit: {vfs} vs baseline {vfs_b}")
+        if all(b is None for b in better):
+            return "needs metrics", notes + ["no evidence_recall or judge_reasoning in this run or the baseline"]
         return ("adopt" if any(better) and not worse else "do not adopt (tie or worse)"), notes
     if exp == "E8":
-        drops = []
-        for k in ("pair_f1", "metric_agree"):
+        drops, seen = [], 0
+        for k in ("evidence_recall", "comparison_agree", "judge_reasoning"):
             m, b, spread = _m(agg, k), _m(base, k), _m(base, k, "spread") or 0.0
             if m is not None and b is not None:
+                seen += 1
                 notes.append(f"{k}: held-out {m} vs dev10 {b} (spread {spread})")
                 if b - m > spread:
                     drops.append(k)
+        if not seen:
+            return "needs metrics", notes
         return ("fail: clear drop (overfitting), do not adopt" if drops else "pass"), notes
     if exp == "E9":
         ok = (_m(agg, "harness_errors") or 0) == 0
+        labels = [lab for row in agg["per_case"].values() for lab in row.get("labels", [])]
+        if "fallback" in labels:
+            ok = False
+            notes.append(f"fallback labels on the API: {labels}")
         for c, row in agg["per_case"].items():
-            bc = base["per_case"].get(c, {}).get("pair_f1")
-            g = row.get("pair_f1")
-            if bc and g:
-                inside = bc["min"] - 1e-9 <= g["mean"] <= bc["max"] + 1e-9
-                notes.append(f"{c}: api pair_f1 {g['mean']} vs cli range [{bc['min']}, {bc['max']}]"
-                             + ("" if inside else "  <- outside"))
-                ok = ok and inside
+            for k in ("evidence_recall", "comparison_agree"):
+                bc, g = base["per_case"].get(c, {}).get(k), row.get(k)
+                if bc and g:
+                    inside = bc["min"] - 1e-9 <= g["mean"] <= bc["max"] + 1e-9
+                    notes.append(f"{c}: api {k} {g['mean']} vs cli range [{bc['min']}, {bc['max']}]"
+                                 + ("" if inside else "  <- outside"))
+                    ok = ok and inside
         return ("pass" if ok else "fail: report the gap before going on"), notes
     if exp == "E7":
         # adopt only if the T2 Reasoning score rises on case_01, case_30 and case_34 without a drop on the others

@@ -2,9 +2,15 @@
 from __future__ import annotations
 
 import csv
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+CODE = ROOT / "code"
+if str(CODE) not in sys.path:
+    sys.path.insert(0, str(CODE))
+
+from db import DATASET  # noqa: E402
 
 DEV10 = ["case_01", "case_03", "case_06", "case_11", "case_12", "case_13", "case_16", "case_24", "case_30", "case_636"]
 DEV25 = DEV10 + ["case_02", "case_05", "case_07", "case_08", "case_09", "case_14", "case_15", "case_17", "case_19",
@@ -19,7 +25,7 @@ LABELLED = frozenset(DEV25 + HOLDOUT12)          # the 37 samples with a referen
 
 
 def _ids(fname: str) -> list[str]:
-    with open(ROOT / "dataset" / fname, encoding="utf-8", newline="") as fh:
+    with open(DATASET / fname, encoding="utf-8", newline="") as fh:
         return [r["case_id"] for r in csv.DictReader(fh)]
 
 

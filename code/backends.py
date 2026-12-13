@@ -131,7 +131,8 @@ class ApiBackend:
         self._anthropic = anthropic
         if client is None:
             load_env_file()
-        self.client = client or anthropic.Anthropic()   # credentials from the environment or .env; never logged
+        # credentials from the environment or .env, never logged; max_retries absorbs 429/529 at higher concurrency
+        self.client = client or anthropic.Anthropic(max_retries=6)
         self.model = model
         self.max_tokens = max_tokens
         self.effort = effort
@@ -318,6 +319,19 @@ def render_history(messages: list[Msg]) -> str:
     return "\n\n".join(out)
 
 
+def unwrap_structured_output(reply: CliReply) -> tuple[CliReply, bool]:
+    """E3 (case_12): the CLI model sometimes wraps its whole reply as one call to a tool named StructuredOutput,
+    with the real {"tool_calls": [...]} inside its args. Treat that inner list as the reply."""
+    if len(reply.tool_calls) == 1 and reply.tool_calls[0].name == "StructuredOutput":
+        inner = reply.tool_calls[0].args.get("tool_calls")
+        if isinstance(inner, list) and inner:
+            try:
+                return CliReply.model_validate({"tool_calls": inner}), True
+            except ValidationError:
+                pass
+    return reply, False
+
+
 def parse_cli_reply(text: str) -> CliReply:
     s = text.strip()
     s = re.sub(r"^```(?:json)?\s*|\s*```$", "", s)
@@ -398,8 +412,10 @@ class CliBackend:
         except (ValueError, ValidationError) as e:
             return Turn(text=text[:2000], stop="error", usage=usage, model=self.model, latency_ms=latency,
                         error=f"reply did not match the protocol: {str(e)[:300]}")
+        reply, unwrapped = unwrap_structured_output(reply)
         calls = [ToolCall(id=f"cli-{n}-{i}", name=c.name, args=c.args) for i, c in enumerate(reply.tool_calls)]
-        return Turn(tool_calls=calls, stop="tool_use", usage=usage, model=self.model, latency_ms=latency)
+        return Turn(tool_calls=calls, stop="tool_use", usage=usage, model=self.model, latency_ms=latency,
+                    text="[cli: unwrapped a StructuredOutput wrapper]" if unwrapped else "")
 
 
 # ------------------------------------------------------------------------------------------------

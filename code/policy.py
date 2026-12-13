@@ -189,13 +189,26 @@ def allocate(ctx: CaseContext) -> AllocationResult:
     return AllocationResult(allocations, unalloc, ranking, not_ranked)
 
 
+def merge_evidence(model_refs: list[EvidenceRef], code_refs: list[EvidenceRef]) -> list[EvidenceRef]:
+    """E3 (eval_plan S-10): the model's citations first, then every code citation it did not already make.
+    Deduplicated by source_id; where both cite an ID, the model's detail is kept."""
+    out, seen = [], set()
+    for e in list(model_refs) + list(code_refs):
+        if e.source_id not in seen:
+            seen.add(e.source_id)
+            out.append(e)
+    return out
+
+
 def complete_plan(body: PlanBody | FinalPlan, ctx: CaseContext) -> FinalPlan:
-    """The model's fields plus the code allocation. Nested models are passed through, so exclude_unset dumps
-    keep exactly what the model set."""
+    """The model's fields plus the code allocation (D13) and the code citations (S-10). Nested models are passed
+    through, so exclude_unset dumps keep exactly what the model set."""
     a = allocate(ctx)
     return FinalPlan(allocations=a.allocations, unallocated_budget_usd=a.unallocated_usd,
                      decision_metrics=body.decision_metrics, creative_recommendations=body.creative_recommendations,
-                     comparisons=body.comparisons, evidence_refs=body.evidence_refs, rationale=body.rationale)
+                     comparisons=body.comparisons, evidence_refs=merge_evidence(body.evidence_refs,
+                                                                                code_evidence(ctx, a)),
+                     rationale=body.rationale)
 
 
 # ------------------------------------------------------------------------------------------------

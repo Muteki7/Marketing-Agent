@@ -295,6 +295,20 @@ class CliOffline(unittest.TestCase):
             with self.assertRaises(Exception):
                 parse_cli_reply(badtext)
 
+    def test_unwraps_structured_output_wrapper(self):
+        """The exact shape from E3 traces/case_12.jsonl, S2 turn 1."""
+        from backends import unwrap_structured_output
+        inner = [{"name": "record_interpretation", "args": {"asks": ["fund"], "hard_stops": []}}]
+        wrapped = CliReply.model_validate({"tool_calls": [{"name": "StructuredOutput", "args": {"tool_calls": inner}}]})
+        reply, did = unwrap_structured_output(wrapped)
+        self.assertTrue(did)
+        self.assertEqual([c.name for c in reply.tool_calls], ["record_interpretation"])
+        self.assertEqual(reply.tool_calls[0].args["asks"], ["fund"])
+        plain = CliReply.model_validate({"tool_calls": inner})
+        self.assertEqual(unwrap_structured_output(plain), (plain, False))
+        odd = CliReply.model_validate({"tool_calls": [{"name": "StructuredOutput", "args": {"tool_calls": "x"}}]})
+        self.assertFalse(unwrap_structured_output(odd)[1])            # not a list: left for the loop to reject
+
     def test_history_is_marked_read_only(self):
         h = render_history([Msg(role="user", text="case"),
                             Msg(role="assistant", tool_calls=[ToolCall(id="cli-1-0", name="x", args={})]),
