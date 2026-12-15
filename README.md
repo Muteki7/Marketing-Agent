@@ -177,4 +177,4 @@ Git on Windows may convert line endings in the checked-out `output.csv`, which c
 
 ## Credits
 
-The problem statement, dataset, campaign briefs and starter files are from HackerRank Orchestrate, December 2026 ([upstream repository](https://github.com/interviewstreet/hackerrank-orchestrate-december26)), and remain the property of their owners. The performance figures in the dataset are synthetic. The agent, evaluator and analysis were built with Claude Code.
+The problem statement, dataset, campaign briefs and starter files are from HackerRank Orchestrate, December 2026 ([upstream repository](https://github.com/interviewstreet/hackerrank-orchestrate-december26)), and remain the property of their owners. The performance figures in the dataset are synthetic.
