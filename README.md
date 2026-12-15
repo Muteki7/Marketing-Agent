@@ -2,7 +2,7 @@
 
 An agent that decides where a marketing agency should spend its clients' remaining ad budgets. For each of 500 requests it picks which ads to fund, in which placements, and how much to spend. It cites the reports behind each decision and says what it left unspent and why. It reads eight SQLite databases and the campaign briefs, and comes with its own evaluator. Built for HackerRank Orchestrate, December 2026.
 
-**Status:** the solution and the full 500-case run were finished on 2026-12-13, but I missed the platform upload. There is **no official score**. The `output.csv` emailed to HackerRank is frozen in [Final_submission/](Final_submission/), with the hashes of all three files sent.
+**Status:** the solution and the full 500-case run were finished on 2026-12-13. The results below are from my own evaluation; there is no official score. The `output.csv` from that run is frozen in [Final_submission/](Final_submission/).
 
 | | |
 | --- | --- |
@@ -159,7 +159,7 @@ To redraw the charts from the saved results, run `pip install matplotlib`, then 
 | [evaluation/](evaluation/) | Verdicts and token report for the full run |
 | [schema_map/](schema_map/) | How the data connects ([plain-English guide](schema_map/guide.md)), the design, and the evaluation plan |
 | [docs/](docs/) | Chart and check scripts, and the [commit map](docs/sha-map.md) for older references |
-| [Final_submission/](Final_submission/) | The frozen `output.csv` and [hashes](Final_submission/README.md) of all three files sent. The two zips, including the run traces, are kept privately |
+| [Final_submission/](Final_submission/) | The frozen `output.csv` from the full run |
 | [dataset/](dataset/), [problem_statement.md](problem_statement.md), [AGENTS.md](AGENTS.md), [SUBMISSION.md](SUBMISSION.md) | Supplied by the organizers |
 
 ## License and credits

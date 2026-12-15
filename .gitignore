@@ -17,7 +17,7 @@
 /output.csv
 /chat_transcript.zip
 /submission-stage/
-# The emailed zips are kept privately in the local archive (see Final_submission/README.md).
+# The submission zips are kept privately, outside this repository.
 /Final_submission/*.zip
 
 # Local run outputs (traces, usage, policy logs) from code/run.py; the scored run's traces
