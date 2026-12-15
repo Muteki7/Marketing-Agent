@@ -21,7 +21,7 @@ python code/eval/verdicts.py --run <run_id>                 # evaluation/evaluat
 python code/eval/judge.py --run <run_id> --backend api --slice final --confirm-api   # optional LLM judge slice
 ```
 
-The vision descriptions of the creatives are shipped in `code/media_cache/descriptions.json`, so reproducing the run makes no vision calls. To rebuild them: `python code/media_pass.py --dry-run`, then `--max-usd 1.00`.
+The vision descriptions of the creatives, which only the judge reads, are shipped in `code/media_cache/descriptions.json`, so reproducing the run makes no vision calls. To rebuild them: `python code/media_pass.py --dry-run`, then `--max-usd 1.00`.
 
 ## How a case is solved
 
@@ -29,7 +29,7 @@ The vision descriptions of the creatives are shipped in `code/media_cache/descri
 | --- | --- | --- |
 | S1 | code (`db.py`) | Builds the **case file** from read-only, parameterized SQL. Only records reported on or before `as_of` count, and the latest snapshot per delivery is used. Primary metrics use `stage='outcome'` rows for the request's success event (funnel rows are excluded); secondary metrics are filtered by name. Counts are pooled, never rates. The ad-limit in force is the latest version effective and reported by `as_of`. Eligibility comes from `case_scopes`, never from city names. |
 | S2 | model + gate G2 | **Interprets** the request: what it asks for (fund, test, creative edit, new creative), per-ad values stated in the question, test prices and fees, the date a result is needed, and hard stops in ad-limit texts. Every quote must be an exact substring of its source and every number must appear in its quote; violations get one re-ask. |
-| Allocation | code (`policy.allocate`) | **Rule R1:** rank the pairs that are proven (confirmed primary result and a confirmed secondary that meets the limit), open, and not hard-stopped by value per dollar of past spend (outcomes per dollar, or net value per dollar for net-value requests). Fund each in order with min(budget left, ad-limit in force, scope room left). R1 reproduces all 37 worked-sample allocations exactly. |
+| Allocation | code (`policy.allocate`) | **Rule R1:** rank the pairs that are proven (confirmed primary result and a confirmed secondary that meets the limit), open, and not hard-stopped by value per dollar of past spend (outcomes per dollar, or net value per dollar for net-value requests). Fund each in order with min(budget left, ad-limit in force, scope room left). When a ranked pair is an indivisible block, replay the fill over every order of the ranked pairs (at most 8) and keep the largest projected total; ties keep R1's order. R1 reproduces all 37 worked-sample allocations exactly. |
 | S3 | model + gate G3 | **Writes the plan** around the given allocation: decision metrics (copied from code values), creative recommendations (only when asked), comparisons, citations and rationale. Read-only drill-down tools: outcome history, ad-limit versions, A/B tests, video segments, media info. |
 | G3 | code (`policy.check_plan`) | Checks P1–P9: candidate pairs, open scopes, proven results, caps, budget arithmetic, exact metric values, citations that belong to the case and are visible at `as_of`, well-formed comparisons with test costs, and an allocation equal to the code allocation. A rejected plan gets one retry, then a deterministic repair, then a code-only fallback row. |
 | S4 | code | Serializes one CSV row. Pending values are `null` and measured zeros are `0`. |
@@ -42,7 +42,7 @@ Code also adds the citations it can state itself (the request, every candidate's
 - Each arm reports spend, qualifying outcomes, the primary metric, the secondary counts and rate, and whether it meets the limit, so the plan can report both metrics for both arms.
 - The prompt credits a specific element only when the test isolates it, and weakens the conclusion when the arms are unbalanced.
 - A proposed test names its arms, what changes, what stays fixed, and a decision rule on both metrics. When the request gives prices, it carries `estimated_cost_usd`, `available_for_test_usd` (the budget left after rollout, given by code) and `fits_budget`, plus `fits_deadline` when a date is given. Test costs never reduce `unallocated_budget_usd`.
-- Video timestamps come from `video_segment_metrics` (milliseconds from the start of the original video). What is on screen comes from the cached vision descriptions.
+- Video timestamps come from `video_segment_metrics` (milliseconds from the start of the original video). The planning model does not see what is on screen: experiment E7 tested adding the cached vision descriptions and did not adopt them, so S3 runs with `media_descriptions: false`. Only the judge reads them.
 
 ## How the evaluator reviews decisions
 
@@ -57,7 +57,7 @@ Code also adds the citations it can state itself (the request, every candidate's
 
 ## Models, cost and nondeterminism
 
-- **Models:** `claude-haiku-5-5` for interpretation, planning, the judge and the vision pass. A case the model refuses is re-run from scratch on `claude-sonnet-5-5`; no other model is used.
+- **Models:** `claude-haiku-5-5` for interpretation, planning, the judge and the vision pass (whose cached descriptions feed only the judge). A case the model refuses is re-run from scratch on `claude-sonnet-5-5`; no other model is used.
 - **Cost:** `evaluation/usage_report.md` lists calls, input, output and cache tokens, and estimated cost per model and per request for the run that produced `output.csv`. The one-time vision pass cost about $0.10.
 - **What is deterministic:** the case file, the allocation and unallocated budget, the decision-metric values, the code citations, gate decisions, repairs and fallback rows. Re-running gives the same money and metrics.
 - **What can change:** the model's text (rationale, findings, creative recommendations, its own citations) can differ between runs. Sampling parameters are not available on these models. S2's reading of hard stops can occasionally change which pairs are eligible.
@@ -82,6 +82,9 @@ code/
 evaluation/       evaluation.md, usage_report.md
 ```
 
-**Known limitation, deliberately deferred:** R1 has no way to honour a request-specific exception. The planned fix, typed exclusions and caps read by S2 that `allocate()` obeys, run as a variant against the E4 baseline, is designed in `schema_map/eval_plan.md` §0.7 but was not built before submission. Today a creative requirement in an ad-limit text excludes a pair only when S2 records it as a hard stop.
+**Known limitation, deliberately deferred:** R1 has no way to honour a request-specific exception. The planned fix, typed exclusions and caps read by S2 that `allocate()` obeys, run as a variant against the E4 baseline, is designed in `schema_map/eval_plan.md` §0.7 but was not built before submission. Today:
+
+- A creative requirement in an ad-limit text excludes a pair only when S2 records it as a hard stop.
+- A shared cap across two ads that is stated only in the question is not applied, and G3 does not check it. In the submitted run, 9 of the 18 requests with such a cap are over it by $15 each, and their verdict is still `pass` (`python docs/check_shared_caps.py` in the repository lists them).
 
 `backends.py` also contains a CLI backend (`--backend cli`) used during development to run experiments on a personal Claude subscription. It is not used to produce `output.csv`, and `api` is the default.
