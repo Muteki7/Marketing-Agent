@@ -2,7 +2,7 @@
 
 An agent that decides where a marketing agency should spend its clients' remaining ad budgets. For each of 500 requests it picks which ads to fund, in which placements, and how much to spend. It cites the reports behind each decision and says what it left unspent and why. It reads eight SQLite databases and the campaign briefs, and comes with its own evaluator. Built for HackerRank Orchestrate, December 2026.
 
-**Status:** the solution and the full 500-case run were finished on 2026-12-13, but I missed the platform upload. There is **no official score**. The files as emailed to HackerRank are frozen in [Final_submission/](Final_submission/).
+**Status:** the solution and the full 500-case run were finished on 2026-12-13, but I missed the platform upload. There is **no official score**. The `output.csv` emailed to HackerRank is frozen in [Final_submission/](Final_submission/), with the hashes of all three files sent.
 
 | | |
 | --- | --- |
@@ -159,22 +159,11 @@ To redraw the charts from the saved results, run `pip install matplotlib`, then 
 | [evaluation/](evaluation/) | Verdicts and token report for the full run |
 | [schema_map/](schema_map/) | How the data connects ([plain-English guide](schema_map/guide.md)), the design, and the evaluation plan |
 | [docs/](docs/) | Chart and check scripts, and the [commit map](docs/sha-map.md) for older references |
-| [Final_submission/](Final_submission/) | The frozen files. The 500 run traces are inside `code.zip` |
+| [Final_submission/](Final_submission/) | The frozen `output.csv` and [hashes](Final_submission/README.md) of all three files sent. The two zips, including the run traces, are kept privately |
 | [dataset/](dataset/), [problem_statement.md](problem_statement.md), [AGENTS.md](AGENTS.md), [SUBMISSION.md](SUBMISSION.md) | Supplied by the organizers |
 
-<details>
-<summary>SHA-256 of the frozen files</summary>
+## License and credits
 
-```text
-f042c2028d1e9ec67f0452cb5ece1d0d0f76715117da1a712739d022d3a7532a  output.csv
-b580cd78157c364968cff8ff7312a190a605d20663c13079f333cf9f276d3845  code.zip
-843e4d7b2a3eb86da86c5a20c2ef44d90927a07afbe5b8b2de1ea4e79de86010  chat_transcript.zip
-```
-
-Git on Windows may convert line endings in the checked-out `output.csv`, which changes its hash. Check the committed copy instead, from Git Bash: `git show HEAD:Final_submission/output.csv | sha256sum`.
-
-</details>
-
-## Credits
+My own code and documentation are under the [MIT License](LICENSE). It does not cover `dataset/` or the organizers' files.
 
 The problem statement, dataset, campaign briefs and starter files are from HackerRank Orchestrate, December 2026 ([upstream repository](https://github.com/interviewstreet/hackerrank-orchestrate-december26)), and remain the property of their owners. The performance figures in the dataset are synthetic.

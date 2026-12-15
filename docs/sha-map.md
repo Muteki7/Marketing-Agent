@@ -1,6 +1,6 @@
 # Commit map: old to new
 
-The history was rewritten on 2026-12-15 so that this repository starts from one commit importing the organizers' starter kit. Documents written before then (`schema_map/eval_plan.md`, the experiment summaries, the development log) cite the **old** hashes. Use this table to find the matching commit here.
+The history was rewritten twice on 2026-12-15. The first rewrite made this repository start from one commit importing the organizers' starter kit, which changed every hash. Documents written before then (`schema_map/eval_plan.md`, the experiment summaries, the development log) cite the **old** hashes. Use this table to find the matching commit here.
 
 | Old | Here | Subject | Tag |
 | --- | --- | --- | --- |
@@ -20,7 +20,21 @@ The history was rewritten on 2026-12-15 so that this repository starts from one 
 | 866a601 | b7125c5 | E9 cleared, range check fixed, bare arm IDs | `E9-api-parity` |
 | 12cba0d | 227e22d | Held-out rule, bare arm IDs | `E10-ready` |
 | 805e6d9 | 31f6955 | E10 fixes: the code that produced the submitted `output.csv` | `E12-ready` |
-| 915dfd7 | c4908ea | Final submission | `submission-final` |
-| bb461db | d7a031a | Git-ignore zip files | |
+| 915dfd7 | 33557bd | Final submission | `submission-final` |
+| bb461db | 97a8421 | Git-ignore zip files | |
+
+## The second rewrite
+
+It removed `Final_submission/code.zip` and `Final_submission/chat_transcript.zip` from the history. Only the commit that added them and the commits after it got new hashes. Everything up to 31f6955 is unchanged. The hashes in the first column appear only in notes written between the two rewrites.
+
+| Between rewrites | Here | Subject |
+| --- | --- | --- |
+| c4908ea | 33557bd | Final submission |
+| d7a031a | 97a8421 | Git-ignore zip files |
+| b902b12 | 01e0879 | Git-ignore hand-off notes |
+| a43e55f | 2672e6d | Project README, charts, commit map |
+| c8d4021 | f922500 | README typo fix |
+
+## Tags
 
 The tag column gives the names those documents use. If a tag is missing from your clone, use the commit in the second column.
